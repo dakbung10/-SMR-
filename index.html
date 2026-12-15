@@ -6,30 +6,35 @@
   <title>나도 SMR 관리자!</title>
   <style>
     :root {
-      --bg: #08121e;
-      --panel: #102236;
-      --panel-2: #162e49;
-      --ink: #eef6ff;
-      --muted: #93b2d1;
-      --accent: #22d3ee;
-      --accent-2: #4ade80;
-      --warn: #fbbf24;
-      --danger: #fb7185;
-      --border: rgba(147, 178, 209, 0.22);
-      --radius: 16px;
+      --bg-0: #060e18;
+      --bg-1: #0c1b2d;
+      --card: rgba(14, 31, 51, 0.9);
+      --card-hi: rgba(24, 52, 84, 0.95);
+      --ink: #f1f7ff;
+      --muted: #8fb0d2;
+      --cyan: #22d3ee;
+      --mint: #34d399;
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --line: rgba(143, 176, 210, 0.22);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Hiragino Sans", sans-serif;
-      background: radial-gradient(circle at top, #132c47 0%, var(--bg) 62%);
-      color: var(--ink);
+      padding: 0;
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.12), transparent 38%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Hiragino Kaku Gothic ProN", sans-serif;
     }
 
-    button, input, select {
+    button, input {
       font-family: inherit;
       color: inherit;
     }
@@ -47,100 +52,101 @@
     #loading-screen {
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 28px 20px;
       text-align: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(34, 211, 238, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.4);
-      color: var(--accent);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      color: var(--cyan);
       font-weight: 800;
+      font-size: 0.82rem;
       letter-spacing: 0.08em;
-      font-size: 0.85rem;
     }
 
-    .game-title {
+    .title-hero {
       margin: 0;
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2.1rem, 5.4vw, 3.4rem);
       font-weight: 900;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .loader-core {
-      width: 116px;
-      height: 116px;
-      border-radius: 28px;
-      background: linear-gradient(145deg, #163757, #0b1c2e);
-      border: 2px solid var(--border);
+    .cartoon-loader {
+      width: 132px;
+      height: 132px;
+      border-radius: 32px;
+      background: linear-gradient(155deg, #17385c, #091727);
+      border: 2px solid var(--line);
+      position: relative;
       display: grid;
       place-items: center;
-      position: relative;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
     }
 
-    .ring {
+    .orbit {
       position: absolute;
       inset: 14px;
       border-radius: 50%;
       border: 3px dashed rgba(34, 211, 238, 0.65);
-      animation: spin 4.5s linear infinite;
+      animation: spin 4.2s linear infinite;
     }
 
-    .core-dot {
-      width: 34px;
-      height: 34px;
+    .core-orb {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: radial-gradient(circle, #a5f3fc 0%, #22d3ee 60%, #0284c7 100%);
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.9);
-      animation: pulse 1.4s ease-in-out infinite;
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #67e8f9 35%, #0284c7 100%);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.9);
+      animation: pulse 1.35s ease-in-out infinite;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulse {
-      0%, 100% { transform: scale(0.92); opacity: 0.85; }
-      50% { transform: scale(1.08); opacity: 1; }
+      0%, 100% { transform: scale(0.92); }
+      50% { transform: scale(1.08); }
     }
 
-    .progress-wrap {
-      width: min(360px, 86vw);
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
+    .meter {
+      width: min(380px, 88vw);
       height: 12px;
-      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      overflow: hidden;
     }
 
-    .progress-bar {
-      height: 100%;
+    .meter-fill {
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
       transition: width 0.16s ease;
     }
 
-    /* Top Bar & Layout */
+    /* Topbar & Shell */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 20px;
-      background: rgba(8, 18, 30, 0.82);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      padding: 13px 20px;
+      background: rgba(6, 14, 24, 0.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .brand-row {
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -148,47 +154,56 @@
     }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--panel);
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 11px;
       padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
       font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
-    .btn:hover { background: var(--panel-2); border-color: rgba(34, 211, 238, 0.45); }
+    .btn:hover {
+      background: var(--card-hi);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
     .btn:active { transform: scale(0.98); }
+
     .btn.primary {
-      background: linear-gradient(135deg, #06b6d4, #10b981);
-      color: #04121d;
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      color: #04131e;
       border: none;
     }
+    .btn.warn {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+    }
     .btn.danger {
-      background: rgba(251, 113, 133, 0.16);
-      border-color: rgba(251, 113, 133, 0.5);
+      background: rgba(251, 113, 133, 0.18);
+      border-color: rgba(251, 113, 133, 0.52);
       color: #fecdd3;
     }
-    .btn.active-chip {
-      background: rgba(34, 211, 238, 0.2);
-      border-color: var(--accent);
-      color: #a5f3fc;
+    .btn.active {
+      background: rgba(34, 211, 238, 0.22);
+      border-color: var(--cyan);
+      color: #cffafe;
     }
 
-    .container {
-      width: min(1240px, 100%);
+    .shell {
+      width: min(1260px, 100%);
       margin: 0 auto;
       padding: 20px;
       display: grid;
       gap: 18px;
     }
 
-    .hero-card, .card {
-      background: rgba(16, 34, 54, 0.86);
-      border: 1px solid var(--border);
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
     }
 
     .grid-2 {
@@ -197,84 +212,75 @@
       gap: 18px;
     }
 
-    .grid-3 {
+    .grid-5 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
     }
 
-    .site-btn {
+    .site-card {
       text-align: left;
-      padding: 14px;
+      padding: 13px;
       border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(10, 23, 38, 0.85);
+      border: 1px solid var(--line);
+      background: rgba(8, 19, 33, 0.85);
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .site-btn:hover, .site-btn.selected {
-      border-color: var(--accent);
+    .site-card:hover, .site-card.selected {
+      border-color: var(--cyan);
       background: rgba(34, 211, 238, 0.12);
       transform: translateY(-2px);
     }
 
-    .stats-strip {
+    .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
     }
 
-    .stat-box {
-      background: rgba(8, 20, 34, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .kpi {
+      background: rgba(7, 17, 30, 0.8);
+      border: 1px solid var(--line);
+      border-radius: 13px;
       padding: 12px;
     }
-    .stat-label { font-size: 0.78rem; color: var(--muted); }
-    .stat-val { font-size: 1.2rem; font-weight: 800; margin-top: 4px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); }
+    .kpi-val { font-size: 1.24rem; font-weight: 800; margin-top: 4px; }
 
-    /* Cartoon Reactor Canvas */
-    .reactor-stage {
-      position: relative;
-      background: linear-gradient(180deg, #0b1c30 0%, #07111d 100%);
-      border: 1px solid var(--border);
+    .stage {
+      background: linear-gradient(180deg, #0a1b2e 0%, #06101c 100%);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
+      position: relative;
       overflow: hidden;
     }
 
-    svg.reactor-svg {
-      width: 100%;
-      max-height: 250px;
-      display: block;
+    .stage.shake {
+      animation: tremor 0.42s ease-in-out infinite;
     }
-
-    .rod-group {
-      transition: transform 0.35s ease;
-    }
-
-    .bubble {
-      animation: rise 2.4s linear infinite;
-    }
-    @keyframes rise {
-      0% { transform: translateY(0); opacity: 0.85; }
-      100% { transform: translateY(-48px); opacity: 0; }
-    }
-
-    .shake {
-      animation: shakeAnim 0.45s ease-in-out infinite;
-    }
-    @keyframes shakeAnim {
+    @keyframes tremor {
       0%, 100% { transform: translate(0, 0); }
       25% { transform: translate(-4px, 2px); }
       50% { transform: translate(4px, -2px); }
       75% { transform: translate(-3px, -2px); }
     }
 
-    .control-row {
-      margin-bottom: 14px;
+    .rod-layer {
+      transition: transform 0.35s ease;
     }
-    .control-head {
+
+    .steam {
+      animation: floatUp 2.3s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0.85; }
+      100% { transform: translateY(-44px); opacity: 0; }
+    }
+
+    .slider-block { margin-bottom: 14px; }
+    .slider-top {
       display: flex;
       justify-content: space-between;
       font-size: 0.9rem;
@@ -282,58 +288,61 @@
     }
     input[type="range"] {
       width: 100%;
-      accent-color: var(--accent);
+      accent-color: var(--cyan);
       cursor: pointer;
     }
 
-    .log-box {
-      max-height: 180px;
+    .log-list {
+      max-height: 195px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       font-size: 0.86rem;
     }
-    .log-item {
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(8, 20, 34, 0.72);
-      border-left: 3px solid var(--accent);
+    .log-entry {
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: rgba(7, 17, 30, 0.78);
+      border-left: 3px solid var(--cyan);
     }
 
-    .modal-backdrop {
+    .logo-pad {
+      width: 100%;
+      max-width: 300px;
+      height: 124px;
+      border-radius: 12px;
+      background: #071423;
+      border: 1px solid var(--line);
+      touch-action: none;
+    }
+
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(3, 9, 17, 0.78);
+      background: rgba(3, 8, 15, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 60;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: min(520px, 100%);
-      background: var(--panel);
-      border: 1px solid var(--border);
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      width: min(540px, 100%);
+      background: var(--bg-1);
+      border: 1px solid var(--line);
       border-radius: 18px;
       padding: 22px;
       display: grid;
       gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
 
-    canvas.logo-canvas {
-      width: 100%;
-      max-width: 280px;
-      height: 120px;
-      border-radius: 12px;
-      background: #071322;
-      border: 1px solid var(--border);
-    }
-
-    .muted { color: var(--muted); font-size: 0.88rem; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .pill {
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .tag {
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -344,697 +353,686 @@
 </head>
 <body>
 
-  <!-- 1. LOADING SCREEN -->
+  <!-- LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
     <div class="badge">SMR SIM</div>
-    <h1 class="game-title">나도 SMR 관리자!</h1>
-    <div class="loader-core">
-      <div class="ring"></div>
-      <div class="core-dot"></div>
+    <h1 class="title-hero">나도 SMR 관리자!</h1>
+    <div class="cartoon-loader">
+      <div class="orbit"></div>
+      <div class="core-orb"></div>
     </div>
-    <div class="progress-wrap">
-      <div id="loading-bar" class="progress-bar"></div>
+    <div class="meter">
+      <div id="load-bar" class="meter-fill"></div>
     </div>
-    <div id="loading-text" class="muted">시스템 초기화 중... 0%</div>
-    <button id="enter-now-btn" class="btn primary">바로 입장</button>
+    <div id="load-status" class="muted">시스템 초기화 중... 0%</div>
+    <button id="skip-load-btn" class="btn primary">바로 입장</button>
   </section>
 
-  <!-- 2. MAIN / SETUP SCREEN -->
+  <!-- MAIN / SETUP SCREEN -->
   <section id="main-screen" class="screen">
     <header class="topbar">
-      <div class="brand-row">
+      <div class="brand-group">
         <span class="badge">SMR SIM</span>
         <strong>나도 SMR 관리자!</strong>
       </div>
-      <div class="row" id="lang-switcher">
-        <button class="btn active-chip" data-lang="ko">한국어</button>
+      <div class="row" id="lang-group">
+        <button class="btn active" data-lang="ko">한국어</button>
         <button class="btn" data-lang="en">English</button>
         <button class="btn" data-lang="jp">日本語</button>
       </div>
     </header>
 
-    <main class="container">
-      <div class="hero-card">
-        <h2 id="main-heading" style="margin:0 0 6px 0;">소형모듈원전(SMR) 운영 시뮬레이터</h2>
-        <p id="main-sub" class="muted" style="margin:0 0 16px 0;">부지를 선택하고 운영 기간(5~100년, 2026년 시작)을 정한 뒤 안전하고 효율적으로 전력을 생산하세요.</p>
+    <main class="shell">
+      <div class="panel">
+        <h2 id="ui-main-title" style="margin:0 0 6px 0;">소형모듈원전(SMR) 운영 시뮬레이터</h2>
+        <p id="ui-main-sub" class="muted" style="margin:0 0 16px 0;">부지와 운영 기간(5~100년, 2026년 시작)을 선택하고 발전·안전·재화를 관리하세요.</p>
 
-        <div class="grid-2">
-          <div>
-            <div style="font-weight:700; margin-bottom:8px;" id="label-site">1. 발전 부지 선택</div>
-            <div id="site-list" class="grid-3"></div>
-          </div>
+        <div style="font-weight:700; margin-bottom:8px;" id="ui-pick-site">1. 5개 후보 부지 선택</div>
+        <div id="site-grid" class="grid-5" style="margin-bottom:18px;"></div>
 
-          <div>
-            <div style="font-weight:700; margin-bottom:8px;" id="label-years">2. 운영 기간 설정 (년)</div>
-            <div class="row" style="margin-bottom:10px;">
-              <button class="btn preset-yr" data-yr="5">5년</button>
-              <button class="btn preset-yr active-chip" data-yr="10">10년</button>
-              <button class="btn preset-yr" data-yr="20">20년</button>
-              <button class="btn preset-yr" data-yr="30">30년</button>
-              <button class="btn preset-yr" data-yr="50">50년</button>
-              <button class="btn preset-yr" data-yr="100">100년</button>
-            </div>
-            <div class="row">
-              <label for="custom-years" class="muted" id="label-custom-yr">직접 입력 (5~100년):</label>
-              <input id="custom-years" type="number" min="5" max="100" value="10" style="width:90px; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#091829;" />
-              <span class="muted" id="yr-range-note">2026년 시작</span>
-            </div>
-          </div>
+        <div style="font-weight:700; margin-bottom:8px;" id="ui-pick-years">2. 운영 기간 설정 (년)</div>
+        <div class="row" style="margin-bottom:10px;">
+          <button class="btn yr-preset" data-yr="5">5년</button>
+          <button class="btn yr-preset active" data-yr="10">10년</button>
+          <button class="btn yr-preset" data-yr="20">20년</button>
+          <button class="btn yr-preset" data-yr="30">30년</button>
+          <button class="btn yr-preset" data-yr="50">50년</button>
+          <button class="btn yr-preset" data-yr="100">100년</button>
+        </div>
+        <div class="row">
+          <label for="yr-input" class="muted" id="ui-custom-yr">직접 입력 (5~100년):</label>
+          <input id="yr-input" type="number" min="5" max="100" value="10" style="width:92px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#081728;" />
+          <span class="muted" id="ui-start-note">2026년 시작</span>
         </div>
 
-        <div style="margin-top:18px; display:flex; justify-content:flex-end; gap:10px;">
-          <button id="start-sim-btn" class="btn primary" style="padding:12px 22px; font-size:1rem;">운영 시작</button>
+        <div style="margin-top:18px; display:flex; justify-content:flex-end;">
+          <button id="launch-sim-btn" class="btn primary" style="padding:12px 24px; font-size:1rem;">시뮬레이션 시작</button>
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="card">
-          <h3 style="margin:0 0 10px 0;" id="logo-studio-title">로고 스튜디오 (AI 프리셋 + 직접 그리기)</h3>
+        <div class="panel">
+          <h3 id="ui-logo-title" style="margin:0 0 10px 0;">로고 스튜디오 (AI 프리셋 + 직접 그리기)</h3>
           <div class="row" style="margin-bottom:10px;">
-            <button class="btn" id="preset-logo-1">코어 쉴드</button>
-            <button class="btn" id="preset-logo-2">그린 그리드</button>
-            <button class="btn" id="clear-logo-btn">지우기</button>
+            <button class="btn" id="logo-preset-a">AI 코어 쉴드</button>
+            <button class="btn" id="logo-preset-b">AI 그린 그리드</button>
+            <button class="btn" id="logo-clear">지우기</button>
           </div>
-          <canvas id="logo-canvas" class="logo-canvas" width="280" height="120"></canvas>
-          <div class="muted" style="margin-top:6px;" id="logo-hint">캔버스에 마우스나 터치로 직접 로고를 그려보세요.</div>
+          <canvas id="logo-canvas" class="logo-pad" width="300" height="124"></canvas>
+          <div id="ui-logo-tip" class="muted" style="margin-top:6px;">마우스나 터치로 직접 로고를 그려보세요.</div>
         </div>
 
-        <div class="card">
-          <h3 style="margin:0 0 10px 0;" id="guide-title">운영 핵심 규칙</h3>
-          <ul style="margin:0; padding-left:18px; line-height:1.65; color:var(--muted); font-size:0.92rem;" id="guide-list">
-            <li>출력·냉각·제어봉을 조절해 1년 단위로 시뮬레이션을 진행합니다.</li>
-            <li>위험도가 임계치에 도달한 채 누적되면 노심 과열 사고가 발생합니다.</li>
-            <li>CR(운영 자금)과 CRY(연구·혁신 크레딧)를 모아 마일스톤과 시나리오를 공략하세요.</li>
+        <div class="panel">
+          <h3 id="ui-rules-title" style="margin:0 0 10px 0;">운영 핵심 가이드</h3>
+          <ul id="ui-rules-list" style="margin:0; padding-left:18px; line-height:1.65; color:var(--muted); font-size:0.92rem;">
+            <li>1년 단위로 진행하며 출력·냉각·제어봉을 균형 있게 조절합니다.</li>
+            <li>위험도가 누적되어 임계치에 도달하면 사고 연출과 함께 재도전할 수 있습니다.</li>
+            <li>CR과 CRY를 모으고 2,500 / 5,000 / 8,500 GWh 마일스톤과 히든 시나리오에 도전하세요.</li>
           </ul>
         </div>
       </div>
     </main>
   </section>
 
-  <!-- 3. SIMULATION SCREEN -->
+  <!-- SIMULATION SCREEN -->
   <section id="sim-screen" class="screen">
     <header class="topbar">
-      <div class="brand-row">
-        <button id="home-btn" class="btn">홈</button>
+      <div class="brand-group">
+        <button id="back-main-btn" class="btn">홈</button>
         <strong>나도 SMR 관리자!</strong>
-        <span id="sim-site-pill" class="pill">동해 연안</span>
-        <span id="sim-year-pill" class="pill">2026년 (1/10년)</span>
+        <span id="hud-site" class="tag">동해 연안</span>
+        <span id="hud-year" class="tag">2026년 (1/10년)</span>
       </div>
       <div class="row">
-        <span id="playtime-pill" class="pill">체류: 0s</span>
-        <button id="advance-year-btn" class="btn primary">1년 진행</button>
-        <button id="dilemma-btn" class="btn">이슈/시나리오</button>
+        <span id="hud-timer" class="tag">체류: 0s</span>
+        <button id="step-year-btn" class="btn primary">1년 진행</button>
+        <button id="open-dilemma-btn" class="btn warn">이슈 & 시나리오</button>
       </div>
     </header>
 
-    <main class="container">
-      <div class="stats-strip">
-        <div class="stat-box">
-          <div class="stat-label" id="st-cr">운영 자금 (CR)</div>
-          <div class="stat-val" id="val-cr">1,000</div>
+    <main class="shell">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label" id="lbl-cr">운영 자금 (CR)</div>
+          <div id="val-cr" class="kpi-val">1,000</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label" id="st-cry">연구 크레딧 (CRY)</div>
-          <div class="stat-val" id="val-cry">100</div>
+        <div class="kpi">
+          <div class="kpi-label" id="lbl-cry">연구 크레딧 (CRY)</div>
+          <div id="val-cry" class="kpi-val">100</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label" id="st-gwh">누적 발전량 (GWh)</div>
-          <div class="stat-val" id="val-gwh">0</div>
+        <div class="kpi">
+          <div class="kpi-label" id="lbl-gwh">누적 발전량 (GWh)</div>
+          <div id="val-gwh" class="kpi-val">0</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label" id="st-temp">노심 온도 (°C)</div>
-          <div class="stat-val" id="val-temp">310°C</div>
+        <div class="kpi">
+          <div class="kpi-label" id="lbl-temp">노심 온도 (°C)</div>
+          <div id="val-temp" class="kpi-val">315°C</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label" id="st-risk">위험 누적도</div>
-          <div class="stat-val" id="val-risk">0 / 4</div>
+        <div class="kpi">
+          <div class="kpi-label" id="lbl-risk">위험 누적</div>
+          <div id="val-risk" class="kpi-val">0 / 4</div>
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="card">
-          <div class="reactor-stage" id="reactor-stage">
-            <svg class="reactor-svg" viewBox="0 0 420 220" aria-label="SMR Reactor Animation">
-              <rect x="115" y="35" width="190" height="155" rx="34" fill="#132b46" stroke="#38bdf8" stroke-width="3" />
-              <rect id="core-glow" x="145" y="95" width="130" height="72" rx="14" fill="#22d3ee" opacity="0.35" />
-              <circle cx="175" cy="135" r="5" fill="#bae6fd" class="bubble" />
-              <circle cx="210" cy="145" r="4" fill="#bae6fd" class="bubble" style="animation-delay:0.7s" />
-              <circle cx="245" cy="138" r="5" fill="#bae6fd" class="bubble" style="animation-delay:1.4s" />
-              <g id="control-rods" class="rod-group">
-                <rect x="165" y="45" width="12" height="58" rx="3" fill="#cbd5e1" />
-                <rect x="204" y="45" width="12" height="58" rx="3" fill="#cbd5e1" />
-                <rect x="243" y="45" width="12" height="58" rx="3" fill="#cbd5e1" />
+        <div class="panel">
+          <div id="reactor-stage" class="stage">
+            <svg viewBox="0 0 420 220" style="width:100%; max-height:245px; display:block;">
+              <rect x="115" y="34" width="190" height="156" rx="34" fill="#112842" stroke="#38bdf8" stroke-width="3" />
+              <rect id="core-zone" x="146" y="96" width="128" height="72" rx="14" fill="#22d3ee" opacity="0.38" />
+              <circle cx="176" cy="138" r="5" fill="#bae6fd" class="steam" />
+              <circle cx="210" cy="146" r="4" fill="#bae6fd" class="steam" style="animation-delay:0.65s" />
+              <circle cx="244" cy="140" r="5" fill="#bae6fd" class="steam" style="animation-delay:1.3s" />
+              <g id="rod-pack" class="rod-layer">
+                <rect x="166" y="44" width="12" height="58" rx="3" fill="#cbd5e1" />
+                <rect x="204" y="44" width="12" height="58" rx="3" fill="#cbd5e1" />
+                <rect x="242" y="44" width="12" height="58" rx="3" fill="#cbd5e1" />
               </g>
-              <text x="210" y="22" text-anchor="middle" fill="#93b2d1" font-size="12" font-weight="700">SMR CORE MODULE</text>
+              <text x="210" y="21" text-anchor="middle" fill="#8fb0d2" font-size="12" font-weight="700">SMR CORE UNIT</text>
             </svg>
           </div>
 
           <div style="margin-top:16px;">
-            <div class="control-row">
-              <div class="control-head">
-                <span id="lbl-power">출력 설정 (%)</span>
-                <strong id="out-power">55%</strong>
+            <div class="slider-block">
+              <div class="slider-top">
+                <span id="lbl-out">출력 설정 (%)</span>
+                <strong id="txt-out">55%</strong>
               </div>
-              <input id="sl-power" type="range" min="10" max="120" value="55" />
+              <input id="rng-out" type="range" min="10" max="120" value="55" />
             </div>
 
-            <div class="control-row">
-              <div class="control-head">
+            <div class="slider-block">
+              <div class="slider-top">
                 <span id="lbl-cool">냉각 펌프 (%)</span>
-                <strong id="out-cool">70%</strong>
+                <strong id="txt-cool">70%</strong>
               </div>
-              <input id="sl-cool" type="range" min="10" max="100" value="70" />
+              <input id="rng-cool" type="range" min="10" max="100" value="70" />
             </div>
 
-            <div class="control-row">
-              <div class="control-head">
+            <div class="slider-block">
+              <div class="slider-top">
                 <span id="lbl-rod">제어봉 삽입률 (%)</span>
-                <strong id="out-rod">45%</strong>
+                <strong id="txt-rod">45%</strong>
               </div>
-              <input id="sl-rod" type="range" min="0" max="100" value="45" />
+              <input id="rng-rod" type="range" min="0" max="100" value="45" />
             </div>
           </div>
         </div>
 
-        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="panel" style="display:flex; flex-direction:column; gap:14px;">
           <div>
-            <h3 style="margin:0 0 8px 0;" id="lbl-milestones">발전 마일스톤 & 스킨</h3>
+            <h3 id="lbl-custom" style="margin:0 0 8px 0;">설비 스킨 & 건설 업그레이드</h3>
             <div class="row">
-              <button class="btn" id="skin-btn">스킨 변경: 기본 블루</button>
-              <button class="btn" id="upgrade-btn">설비 업그레이드 (300 CR)</button>
+              <button class="btn" id="toggle-skin-btn">스킨: 사이버 블루</button>
+              <button class="btn" id="build-upgrade-btn">설비 확장 (300 CR)</button>
             </div>
-            <div id="milestone-status" class="muted" style="margin-top:8px;">목표: 2,500 / 5,000 / 8,500 GWh</div>
+            <div id="milestone-line" class="muted" style="margin-top:8px;">마일스톤: 2,500 / 5,000 / 8,500 GWh</div>
           </div>
 
           <div>
-            <h3 style="margin:0 0 8px 0;" id="lbl-logs">운영 로그</h3>
-            <div id="log-box" class="log-box"></div>
+            <h3 id="lbl-log" style="margin:0 0 8px 0;">운영 로그</h3>
+            <div id="log-list" class="log-list"></div>
           </div>
         </div>
       </div>
     </main>
   </section>
 
-  <!-- DILEMMA / FAILURE MODAL -->
-  <div id="modal-backdrop" class="modal-backdrop">
-    <div class="modal-card">
+  <!-- MODAL -->
+  <div id="modal-bg" class="modal-bg">
+    <div class="modal-box">
       <h3 id="modal-title" style="margin:0;">알림</h3>
-      <p id="modal-desc" class="muted" style="margin:0; line-height:1.55;"></p>
-      <div id="modal-actions" class="row" style="justify-content:flex-end;"></div>
+      <p id="modal-body" class="muted" style="margin:0; line-height:1.55;"></p>
+      <div id="modal-btns" class="row" style="justify-content:flex-end;"></div>
     </div>
   </div>
 
   <script>
-    const I18N = {
+    const COPY = {
       ko: {
-        enterNow: "바로 입장",
-        mainHeading: "소형모듈원전(SMR) 운영 시뮬레이터",
-        mainSub: "부지를 선택하고 운영 기간(5~100년, 2026년 시작)을 정한 뒤 안전하고 효율적으로 전력을 생산하세요.",
-        labelSite: "1. 발전 부지 선택",
-        labelYears: "2. 운영 기간 설정 (년)",
-        labelCustomYr: "직접 입력 (5~100년):",
-        yrRangeNote: "2026년 시작",
-        startSim: "운영 시작",
+        skip: "바로 입장",
+        mainTitle: "소형모듈원전(SMR) 운영 시뮬레이터",
+        mainSub: "부지와 운영 기간(5~100년, 2026년 시작)을 선택하고 발전·안전·재화를 관리하세요.",
+        pickSite: "1. 5개 후보 부지 선택",
+        pickYears: "2. 운영 기간 설정 (년)",
+        customYr: "직접 입력 (5~100년):",
+        startNote: "2026년 시작",
+        startBtn: "시뮬레이션 시작",
         logoTitle: "로고 스튜디오 (AI 프리셋 + 직접 그리기)",
-        logoHint: "캔버스에 마우스나 터치로 직접 로고를 그려보세요.",
-        guideTitle: "운영 핵심 규칙",
+        logoTip: "마우스나 터치로 직접 로고를 그려보세요.",
+        rulesTitle: "운영 핵심 가이드",
         home: "홈",
-        advanceYear: "1년 진행",
-        dilemmaBtn: "이슈/시나리오",
+        stepYear: "1년 진행",
+        dilemma: "이슈 & 시나리오",
         cr: "운영 자금 (CR)",
         cry: "연구 크레딧 (CRY)",
         gwh: "누적 발전량 (GWh)",
         temp: "노심 온도 (°C)",
-        risk: "위험 누적도",
-        power: "출력 설정 (%)",
+        risk: "위험 누적",
+        out: "출력 설정 (%)",
         cool: "냉각 펌프 (%)",
         rod: "제어봉 삽입률 (%)",
-        milestones: "발전 마일스톤 & 스킨",
-        logs: "운영 로그",
-        yrUnit: "년"
+        custom: "설비 스킨 & 건설 업그레이드",
+        log: "운영 로그"
       },
       en: {
-        enterNow: "Enter Now",
-        mainHeading: "Small Modular Reactor (SMR) Simulator",
-        mainSub: "Pick a site, choose your operating span (5–100 years starting 2026), and generate safe, steady power.",
-        labelSite: "1. Select Site",
-        labelYears: "2. Operating Duration (Years)",
-        labelCustomYr: "Custom (5–100 yrs):",
-        yrRangeNote: "Starts 2026",
-        startSim: "Start Operation",
+        skip: "Enter Now",
+        mainTitle: "Small Modular Reactor (SMR) Simulator",
+        mainSub: "Choose a site and operating span (5–100 years starting 2026), then manage power, safety, and funds.",
+        pickSite: "1. Select Site (5 Locations)",
+        pickYears: "2. Operating Duration (Years)",
+        customYr: "Custom (5–100 yrs):",
+        startNote: "Starts 2026",
+        startBtn: "Start Simulation",
         logoTitle: "Logo Studio (AI Presets + Freehand)",
-        logoHint: "Draw your custom emblem directly on the canvas.",
-        guideTitle: "Core Rules",
+        logoTip: "Draw your custom logo directly with mouse or touch.",
+        rulesTitle: "Core Guide",
         home: "Home",
-        advanceYear: "Advance 1 Yr",
-        dilemmaBtn: "Issues / Scenario",
-        cr: "Operating Funds (CR)",
-        cry: "Research Credit (CRY)",
-        gwh: "Total Output (GWh)",
+        stepYear: "Advance 1 Yr",
+        dilemma: "Issues & Scenario",
+        cr: "Funds (CR)",
+        cry: "Research (CRY)",
+        gwh: "Output (GWh)",
         temp: "Core Temp (°C)",
         risk: "Risk Strikes",
-        power: "Target Output (%)",
+        out: "Output Target (%)",
         cool: "Cooling Pump (%)",
-        rod: "Control Rod Insertion (%)",
-        milestones: "Milestones & Skins",
-        logs: "Operation Log",
-        yrUnit: " yrs"
+        rod: "Control Rods (%)",
+        custom: "Skins & Construction Upgrades",
+        log: "Operation Log"
       },
       jp: {
-        enterNow: "今すぐ入る",
-        mainHeading: "小型モジュール炉（SMR）運用シミュレーター",
-        mainSub: "サイトと運用期間（2026年開始・5〜100年）を設定し、安全かつ安定的に電力を供給しましょう。",
-        labelSite: "1. 建設サイト選択",
-        labelYears: "2. 運用期間設定（年）",
-        labelCustomYr: "直接入力（5〜100年）:",
-        yrRangeNote: "2026年開始",
-        startSim: "運用開始",
+        skip: "今すぐ入る",
+        mainTitle: "小型モジュール炉（SMR）運用シミュレーター",
+        mainSub: "サイトと運用期間（2026年開始・5〜100年）を選び、発電・安全性・資金を管理しましょう。",
+        pickSite: "1. 候補サイト選択（5箇所）",
+        pickYears: "2. 運用期間設定（年）",
+        customYr: "直接入力（5〜100年）:",
+        startNote: "2026年開始",
+        startBtn: "シミュレーション開始",
         logoTitle: "ロゴスタジオ（AIプリセット＋手描き）",
-        logoHint: "マウスやタッチで直接ロゴを描けます。",
-        guideTitle: "運用ルール",
+        logoTip: "マウスやタッチで直接ロゴを描けます。",
+        rulesTitle: "運用ガイド",
         home: "ホーム",
-        advanceYear: "1年進める",
-        dilemmaBtn: "課題 / シナリオ",
+        stepYear: "1年進める",
+        dilemma: "課題＆シナリオ",
         cr: "運用資金 (CR)",
         cry: "研究クレジット (CRY)",
         gwh: "累計発電量 (GWh)",
         temp: "炉心温度 (°C)",
-        risk: "危険累積度",
-        power: "出力設定 (%)",
+        risk: "危険累積",
+        out: "出力設定 (%)",
         cool: "冷却ポンプ (%)",
         rod: "制御棒挿入率 (%)",
-        milestones: "マイルストーン＆スキン",
-        logs: "運用ログ",
-        yrUnit: "年"
+        custom: "スキン＆設備拡張",
+        log: "運用ログ"
       }
     };
 
     const SITES = [
-      { id: "east", name: { ko: "동해 연안", en: "East Coast", jp: "東海岸" }, bonus: "냉각 유리" },
-      { id: "valley", name: { ko: "태백 산간", en: "Taebaek Highland", jp: "太白高地" }, bonus: "부지 안정" },
-      { id: "harbor", name: { ko: "남해 항만", en: "South Harbor", jp: "南港湾" }, bonus: "전력 수요" },
-      { id: "plains", name: { ko: "호남 평야", en: "Honam Plains", jp: "湖南平野" }, bonus: "확장 용이" },
-      { id: "island", name: { ko: "제주 마이크로그리드", en: "Jeju Microgrid", jp: "済州マイクログリッド" }, bonus: "신재생 연계" }
+      { id: "donghae", name: { ko: "동해 연안", en: "Donghae Coast", jp: "東海沿岸" }, note: "냉각 수월" },
+      { id: "taebaek", name: { ko: "태백 고원", en: "Taebaek Plateau", jp: "太白高原" }, note: "지반 안정" },
+      { id: "nampo", name: { ko: "남해 항만", en: "Namhae Harbor", jp: "南海港湾" }, note: "산업 수요" },
+      { id: "honam", name: { ko: "호남 평야", en: "Honam Plain", jp: "湖南平野" }, note: "부지 확장" },
+      { id: "jeju", name: { ko: "제주 그리드", en: "Jeju Grid", jp: "済州グリッド" }, note: "계통 연계" }
     ];
 
     const SKINS = [
-      { name: "기본 블루", color: "#22d3ee" },
-      { name: "에메랄드 그리드", color: "#34d399" },
-      { name: "솔라 골드", color: "#fbbf24" }
+      { label: "사이버 블루", hex: "#22d3ee" },
+      { label: "에코 민트", hex: "#34d399" },
+      { label: "선샤인 골드", hex: "#fbbf24" }
     ];
 
     const state = {
       lang: "ko",
-      siteId: "east",
-      totalYears: 10,
-      currentYearIdx: 1,
+      siteId: "donghae",
+      years: 10,
+      yearStep: 1,
       cr: 1000,
       cry: 100,
       gwh: 0,
-      temp: 310,
-      riskStrikes: 0,
-      power: 55,
-      cool: 70,
-      rod: 45,
+      temp: 315,
+      risk: 0,
+      outPct: 55,
+      coolPct: 70,
+      rodPct: 45,
       skinIdx: 0,
-      upgradeLv: 1,
-      playSec: 0,
-      rewardClaimed45: false,
-      hiddenUnlocked: false,
+      level: 1,
+      seconds: 0,
+      got45Reward: false,
+      hiddenDone: false,
       logs: []
     };
 
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+    function gotoScreen(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
     }
 
-    function addLog(msg) {
-      state.logs.unshift(`[${2026 + state.currentYearIdx - 1}] ${msg}`);
-      if (state.logs.length > 25) state.logs.pop();
-      renderLogs();
-    }
-
-    function renderLogs() {
-      const box = document.getElementById("log-box");
-      box.innerHTML = state.logs.map((l) => `<div class="log-item">${l}</div>`).join("");
-    }
-
-    function applyLanguage() {
-      const t = I18N[state.lang];
-      document.getElementById("enter-now-btn").textContent = t.enterNow;
-      document.getElementById("main-heading").textContent = t.mainHeading;
-      document.getElementById("main-sub").textContent = t.mainSub;
-      document.getElementById("label-site").textContent = t.labelSite;
-      document.getElementById("label-years").textContent = t.labelYears;
-      document.getElementById("label-custom-yr").textContent = t.labelCustomYr;
-      document.getElementById("yr-range-note").textContent = t.yrRangeNote;
-      document.getElementById("start-sim-btn").textContent = t.startSim;
-      document.getElementById("logo-studio-title").textContent = t.logoTitle;
-      document.getElementById("logo-hint").textContent = t.logoHint;
-      document.getElementById("guide-title").textContent = t.guideTitle;
-      document.getElementById("home-btn").textContent = t.home;
-      document.getElementById("advance-year-btn").textContent = t.advanceYear;
-      document.getElementById("dilemma-btn").textContent = t.dilemmaBtn;
-      document.getElementById("st-cr").textContent = t.cr;
-      document.getElementById("st-cry").textContent = t.cry;
-      document.getElementById("st-gwh").textContent = t.gwh;
-      document.getElementById("st-temp").textContent = t.temp;
-      document.getElementById("st-risk").textContent = t.risk;
-      document.getElementById("lbl-power").textContent = t.power;
-      document.getElementById("lbl-cool").textContent = t.cool;
-      document.getElementById("lbl-rod").textContent = t.rod;
-      document.getElementById("lbl-milestones").textContent = t.milestones;
-      document.getElementById("lbl-logs").textContent = t.logs;
-
-      document.querySelectorAll("#lang-switcher .btn").forEach((b) => {
-        b.classList.toggle("active-chip", b.dataset.lang === state.lang);
-      });
-
-      renderSites();
-      updateSimUI();
+    function pushLog(text) {
+      const yr = 2026 + state.yearStep - 1;
+      state.logs.unshift(`[${yr}] ${text}`);
+      if (state.logs.length > 30) state.logs.pop();
+      document.getElementById("log-list").innerHTML = state.logs
+        .map((item) => `<div class="log-entry">${item}</div>`)
+        .join("");
     }
 
     function renderSites() {
-      const wrap = document.getElementById("site-list");
-      wrap.innerHTML = SITES.map((s) => `
-        <button class="site-btn ${state.siteId === s.id ? "selected" : ""}" data-site="${s.id}">
+      const box = document.getElementById("site-grid");
+      box.innerHTML = SITES.map((s) => `
+        <button class="site-card ${state.siteId === s.id ? "selected" : ""}" data-id="${s.id}">
           <div style="font-weight:800;">${s.name[state.lang]}</div>
-          <div class="muted" style="font-size:0.78rem; margin-top:4px;">${s.bonus}</div>
+          <div class="muted" style="font-size:0.78rem; margin-top:4px;">${s.note}</div>
         </button>
       `).join("");
 
-      wrap.querySelectorAll(".site-btn").forEach((btn) => {
+      box.querySelectorAll(".site-card").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.siteId = btn.dataset.site;
+          state.siteId = btn.dataset.id;
           renderSites();
         });
       });
     }
 
-    function setYears(yr) {
-      const clamped = Math.max(5, Math.min(100, Number(yr) || 10));
-      state.totalYears = clamped;
-      document.getElementById("custom-years").value = clamped;
-      document.querySelectorAll(".preset-yr").forEach((b) => {
-        b.classList.toggle("active-chip", Number(b.dataset.yr) === clamped);
+    function applyLang() {
+      const c = COPY[state.lang];
+      document.getElementById("skip-load-btn").textContent = c.skip;
+      document.getElementById("ui-main-title").textContent = c.mainTitle;
+      document.getElementById("ui-main-sub").textContent = c.mainSub;
+      document.getElementById("ui-pick-site").textContent = c.pickSite;
+      document.getElementById("ui-pick-years").textContent = c.pickYears;
+      document.getElementById("ui-custom-yr").textContent = c.customYr;
+      document.getElementById("ui-start-note").textContent = c.startNote;
+      document.getElementById("launch-sim-btn").textContent = c.startBtn;
+      document.getElementById("ui-logo-title").textContent = c.logoTitle;
+      document.getElementById("ui-logo-tip").textContent = c.logoTip;
+      document.getElementById("ui-rules-title").textContent = c.rulesTitle;
+      document.getElementById("back-main-btn").textContent = c.home;
+      document.getElementById("step-year-btn").textContent = c.stepYear;
+      document.getElementById("open-dilemma-btn").textContent = c.dilemma;
+      document.getElementById("lbl-cr").textContent = c.cr;
+      document.getElementById("lbl-cry").textContent = c.cry;
+      document.getElementById("lbl-gwh").textContent = c.gwh;
+      document.getElementById("lbl-temp").textContent = c.temp;
+      document.getElementById("lbl-risk").textContent = c.risk;
+      document.getElementById("lbl-out").textContent = c.out;
+      document.getElementById("lbl-cool").textContent = c.cool;
+      document.getElementById("lbl-rod").textContent = c.rod;
+      document.getElementById("lbl-custom").textContent = c.custom;
+      document.getElementById("lbl-log").textContent = c.log;
+
+      document.querySelectorAll("#lang-group .btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === state.lang);
+      });
+
+      renderSites();
+      syncHud();
+    }
+
+    function setDuration(val) {
+      const n = Math.max(5, Math.min(100, Number(val) || 10));
+      state.years = n;
+      document.getElementById("yr-input").value = n;
+      document.querySelectorAll(".yr-preset").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.yr) === n);
       });
     }
 
-    function updateSimUI() {
+    function syncHud() {
       const site = SITES.find((s) => s.id === state.siteId) || SITES[0];
-      const calYear = 2026 + state.currentYearIdx - 1;
-      document.getElementById("sim-site-pill").textContent = site.name[state.lang];
-      document.getElementById("sim-year-pill").textContent = `${calYear}년 (${state.currentYearIdx}/${state.totalYears}년)`;
+      const calYr = 2026 + state.yearStep - 1;
+      document.getElementById("hud-site").textContent = site.name[state.lang];
+      document.getElementById("hud-year").textContent = `${calYr}년 (${state.yearStep}/${state.years}년)`;
       document.getElementById("val-cr").textContent = Math.round(state.cr).toLocaleString();
       document.getElementById("val-cry").textContent = Math.round(state.cry).toLocaleString();
       document.getElementById("val-gwh").textContent = Math.round(state.gwh).toLocaleString();
       document.getElementById("val-temp").textContent = `${Math.round(state.temp)}°C`;
-      document.getElementById("val-risk").textContent = `${state.riskStrikes} / 4`;
+      document.getElementById("val-risk").textContent = `${state.risk} / 4`;
 
-      document.getElementById("out-power").textContent = `${state.power}%`;
-      document.getElementById("out-cool").textContent = `${state.cool}%`;
-      document.getElementById("out-rod").textContent = `${state.rod}%`;
+      document.getElementById("txt-out").textContent = `${state.outPct}%`;
+      document.getElementById("txt-cool").textContent = `${state.coolPct}%`;
+      document.getElementById("txt-rod").textContent = `${state.rodPct}%`;
 
-      const rods = document.getElementById("control-rods");
-      const rodOffset = (state.rod / 100) * 34;
-      rods.style.transform = `translateY(${rodOffset}px)`;
+      document.getElementById("rod-pack").style.transform = `translateY(${(state.rodPct / 100) * 34}px)`;
 
       const skin = SKINS[state.skinIdx];
-      const glow = document.getElementById("core-glow");
-      glow.setAttribute("fill", state.temp > 460 ? "#fb7185" : skin.color);
-      glow.setAttribute("opacity", String(Math.min(0.85, 0.2 + (state.power / 140))));
+      const core = document.getElementById("core-zone");
+      core.setAttribute("fill", state.temp > 465 ? "#fb7185" : skin.hex);
+      core.setAttribute("opacity", String(Math.min(0.86, 0.22 + state.outPct / 145)));
 
-      const stage = document.getElementById("reactor-stage");
-      stage.classList.toggle("shake", state.temp > 470 || state.riskStrikes >= 2);
+      document.getElementById("reactor-stage").classList.toggle("shake", state.temp > 475 || state.risk >= 2);
+      document.getElementById("toggle-skin-btn").textContent = `스킨: ${skin.label}`;
 
-      document.getElementById("skin-btn").textContent = `스킨: ${skin.name}`;
-      const mList = [2500, 5000, 8500].map((m) => `${m.toLocaleString()} GWh (${state.gwh >= m ? "달성" : "진행중"})`).join(" · ");
-      document.getElementById("milestone-status").textContent = mList;
+      const ms = [2500, 5000, 8500]
+        .map((target) => `${target.toLocaleString()} GWh (${state.gwh >= target ? "완료" : "대기"})`)
+        .join(" / ");
+      document.getElementById("milestone-line").textContent = `마일스톤: ${ms}`;
     }
 
-    function openModal(title, desc, actions) {
+    function showModal(title, body, buttons) {
       document.getElementById("modal-title").textContent = title;
-      document.getElementById("modal-desc").textContent = desc;
-      const box = document.getElementById("modal-actions");
-      box.innerHTML = "";
-      actions.forEach((act) => {
-        const btn = document.createElement("button");
-        btn.className = `btn ${act.cls || ""}`;
-        btn.textContent = act.label;
-        btn.addEventListener("click", () => {
-          document.getElementById("modal-backdrop").classList.remove("open");
-          if (act.onClick) act.onClick();
+      document.getElementById("modal-body").textContent = body;
+      const wrap = document.getElementById("modal-btns");
+      wrap.innerHTML = "";
+      buttons.forEach((b) => {
+        const el = document.createElement("button");
+        el.className = `btn ${b.kind || ""}`;
+        el.textContent = b.label;
+        el.addEventListener("click", () => {
+          document.getElementById("modal-bg").classList.remove("open");
+          if (b.action) b.action();
         });
-        box.appendChild(btn);
+        wrap.appendChild(el);
       });
-      document.getElementById("modal-backdrop").classList.add("open");
+      document.getElementById("modal-bg").classList.add("open");
     }
 
-    function advanceOneYear() {
-      const heatGen = state.power * 3.8 - state.rod * 1.6;
-      const cooling = state.cool * 2.4 + (state.upgradeLv - 1) * 18;
-      state.temp = Math.max(260, Math.min(620, 290 + heatGen - cooling + (Math.random() * 16 - 8)));
+    function advanceYear() {
+      const heat = state.outPct * 3.7 - state.rodPct * 1.5;
+      const cool = state.coolPct * 2.4 + (state.level - 1) * 16;
+      state.temp = Math.max(260, Math.min(620, 292 + heat - cool + (Math.random() * 14 - 7)));
 
-      const outputGwh = Math.max(80, Math.round((state.power * (100 - state.rod * 0.45)) * 1.45 * (1 + (state.upgradeLv - 1) * 0.15)));
-      state.gwh += outputGwh;
-      state.cr += Math.round(outputGwh * 0.42);
-      state.cry += state.temp >= 295 && state.temp <= 440 ? 25 : 8;
+      const gen = Math.max(85, Math.round(state.outPct * (100 - state.rodPct * 0.42) * 1.48 * (1 + (state.level - 1) * 0.14)));
+      state.gwh += gen;
+      state.cr += Math.round(gen * 0.42);
+      state.cry += state.temp >= 295 && state.temp <= 445 ? 25 : 10;
 
       if (state.temp > 485) {
-        state.riskStrikes += 1;
-        addLog(`고온 경보(${Math.round(state.temp)}°C)! 위험 누적 ${state.riskStrikes}/4`);
+        state.risk += 1;
+        pushLog(`고온 경고(${Math.round(state.temp)}°C) — 위험 누적 ${state.risk}/4`);
       } else {
-        state.riskStrikes = Math.max(0, state.riskStrikes - 1);
-        addLog(`${outputGwh} GWh 생산 완료 (노심 ${Math.round(state.temp)}°C)`);
+        state.risk = Math.max(0, state.risk - 1);
+        pushLog(`${gen} GWh 발전 완료 (온도 ${Math.round(state.temp)}°C)`);
       }
 
-      if (state.riskStrikes >= 4) {
-        updateSimUI();
-        openModal(
+      if (state.risk >= 4) {
+        syncHud();
+        showModal(
           "노심 과열 사고 발생!",
-          "위험 누적도가 한계에 도달했습니다. 제어봉을 내리고 냉각 펌프를 높여 재도전하세요.",
+          "위험 누적이 한계에 도달했습니다. 제어봉과 냉각을 조정해 바로 재도전할 수 있습니다.",
           [
             {
               label: "현 상태 재도전",
-              cls: "primary",
-              onClick: () => {
-                state.riskStrikes = 1;
-                state.temp = 350;
-                state.rod = 75;
-                state.cool = 90;
-                document.getElementById("sl-rod").value = 75;
-                document.getElementById("sl-cool").value = 90;
-                addLog("비상 냉각 및 제어봉 삽입으로 재가동했습니다.");
-                updateSimUI();
+              kind: "primary",
+              action: () => {
+                state.risk = 1;
+                state.temp = 355;
+                state.rodPct = 75;
+                state.coolPct = 90;
+                document.getElementById("rng-rod").value = 75;
+                document.getElementById("rng-cool").value = 90;
+                pushLog("비상 안전 조치 후 재가동했습니다.");
+                syncHud();
               }
             },
-            { label: "홈으로", onClick: () => showScreen("main-screen") }
+            { label: "홈으로", action: () => gotoScreen("main-screen") }
           ]
         );
         return;
       }
 
-      if (state.currentYearIdx >= state.totalYears) {
-        updateSimUI();
-        openModal(
-          "설정된 운영 기간 완료!",
-          `${state.totalYears}년 운영을 마쳤습니다. 누적 발전량 ${state.gwh.toLocaleString()} GWh, 보유 자금 ${Math.round(state.cr).toLocaleString()} CR입니다.`,
+      if (state.yearStep >= state.years) {
+        syncHud();
+        showModal(
+          "설정 기간 운영 완료!",
+          `${state.years}년 운영을 마쳤습니다. 누적 발전 ${state.gwh.toLocaleString()} GWh, 보유 자금 ${Math.round(state.cr).toLocaleString()} CR입니다.`,
           [
-            { label: "새 운영 설정", cls: "primary", onClick: () => showScreen("main-screen") },
-            { label: "계속 운영 (+5년)", onClick: () => { state.totalYears += 5; state.currentYearIdx += 1; updateSimUI(); } }
+            { label: "새 설정으로 시작", kind: "primary", action: () => gotoScreen("main-screen") },
+            { label: "5년 연장", action: () => { state.years += 5; state.yearStep += 1; syncHud(); } }
           ]
         );
         return;
       }
 
-      state.currentYearIdx += 1;
-      updateSimUI();
+      state.yearStep += 1;
+      syncHud();
     }
 
     // Logo Studio
-    const logoCanvas = document.getElementById("logo-canvas");
-    const lctx = logoCanvas.getContext("2d");
-    let drawing = false;
+    const pad = document.getElementById("logo-canvas");
+    const ctx = pad.getContext("2d");
+    let isDrawing = false;
 
-    function drawPresetLogo(mode) {
-      lctx.clearRect(0, 0, logoCanvas.width, logoCanvas.height);
-      lctx.fillStyle = "#09192c";
-      lctx.fillRect(0, 0, logoCanvas.width, logoCanvas.height);
-      lctx.strokeStyle = mode === 1 ? "#22d3ee" : "#4ade80";
-      lctx.lineWidth = 4;
-      lctx.beginPath();
-      lctx.arc(62, 60, 32, 0, Math.PI * 2);
-      lctx.stroke();
-      lctx.fillStyle = "#eef6ff";
-      lctx.font = "bold 18px sans-serif";
-      lctx.fillText(mode === 1 ? "CORE SHIELD" : "GREEN GRID", 110, 66);
+    function paintPreset(variant) {
+      ctx.clearRect(0, 0, pad.width, pad.height);
+      ctx.fillStyle = "#081626";
+      ctx.fillRect(0, 0, pad.width, pad.height);
+      ctx.strokeStyle = variant === "a" ? "#22d3ee" : "#34d399";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(64, 62, 34, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#f1f7ff";
+      ctx.font = "800 18px sans-serif";
+      ctx.fillText(variant === "a" ? "CORE SHIELD" : "GREEN GRID", 114, 68);
     }
 
-    logoCanvas.addEventListener("pointerdown", (e) => {
-      drawing = true;
-      const rect = logoCanvas.getBoundingClientRect();
-      lctx.strokeStyle = "#22d3ee";
-      lctx.lineWidth = 3;
-      lctx.beginPath();
-      lctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    pad.addEventListener("pointerdown", (e) => {
+      isDrawing = true;
+      const r = pad.getBoundingClientRect();
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
     });
-    logoCanvas.addEventListener("pointermove", (e) => {
-      if (!drawing) return;
-      const rect = logoCanvas.getBoundingClientRect();
-      lctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
-      lctx.stroke();
+    pad.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      const r = pad.getBoundingClientRect();
+      ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+      ctx.stroke();
     });
-    window.addEventListener("pointerup", () => { drawing = false; });
+    window.addEventListener("pointerup", () => { isDrawing = false; });
 
-    document.getElementById("preset-logo-1").addEventListener("click", () => drawPresetLogo(1));
-    document.getElementById("preset-logo-2").addEventListener("click", () => drawPresetLogo(2));
-    document.getElementById("clear-logo-btn").addEventListener("click", () => {
-      lctx.clearRect(0, 0, logoCanvas.width, logoCanvas.height);
+    document.getElementById("logo-preset-a").addEventListener("click", () => paintPreset("a"));
+    document.getElementById("logo-preset-b").addEventListener("click", () => paintPreset("b"));
+    document.getElementById("logo-clear").addEventListener("click", () => {
+      ctx.clearRect(0, 0, pad.width, pad.height);
     });
-    drawPresetLogo(1);
+    paintPreset("a");
 
-    // Controls & Events
-    document.querySelectorAll("#lang-switcher .btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.lang = btn.dataset.lang;
-        applyLanguage();
+    // Events
+    document.querySelectorAll("#lang-group .btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.lang = b.dataset.lang;
+        applyLang();
       });
     });
 
-    document.querySelectorAll(".preset-yr").forEach((btn) => {
-      btn.addEventListener("click", () => setYears(btn.dataset.yr));
+    document.querySelectorAll(".yr-preset").forEach((b) => {
+      b.addEventListener("click", () => setDuration(b.dataset.yr));
     });
 
-    document.getElementById("custom-years").addEventListener("change", (e) => {
-      setYears(e.target.value);
+    document.getElementById("yr-input").addEventListener("change", (e) => {
+      setDuration(e.target.value);
     });
 
-    document.getElementById("start-sim-btn").addEventListener("click", () => {
-      state.currentYearIdx = 1;
+    document.getElementById("launch-sim-btn").addEventListener("click", () => {
+      state.yearStep = 1;
       state.cr = 1000;
       state.cry = 100;
       state.gwh = 0;
-      state.temp = 310;
-      state.riskStrikes = 0;
+      state.temp = 315;
+      state.risk = 0;
+      state.seconds = 0;
+      state.got45Reward = false;
       state.logs = [];
-      addLog(`시뮬레이션 시작 (${state.totalYears}년 계획)`);
-      showScreen("sim-screen");
-      updateSimUI();
+      pushLog(`${state.years}년 운영 시뮬레이션을 시작했습니다.`);
+      gotoScreen("sim-screen");
+      syncHud();
     });
 
-    document.getElementById("home-btn").addEventListener("click", () => showScreen("main-screen"));
-    document.getElementById("advance-year-btn").addEventListener("click", advanceOneYear);
+    document.getElementById("back-main-btn").addEventListener("click", () => gotoScreen("main-screen"));
+    document.getElementById("step-year-btn").addEventListener("click", advanceYear);
 
-    document.getElementById("sl-power").addEventListener("input", (e) => {
-      state.power = Number(e.target.value);
-      updateSimUI();
+    document.getElementById("rng-out").addEventListener("input", (e) => {
+      state.outPct = Number(e.target.value);
+      syncHud();
     });
-    document.getElementById("sl-cool").addEventListener("input", (e) => {
-      state.cool = Number(e.target.value);
-      updateSimUI();
+    document.getElementById("rng-cool").addEventListener("input", (e) => {
+      state.coolPct = Number(e.target.value);
+      syncHud();
     });
-    document.getElementById("sl-rod").addEventListener("input", (e) => {
-      state.rod = Number(e.target.value);
-      updateSimUI();
+    document.getElementById("rng-rod").addEventListener("input", (e) => {
+      state.rodPct = Number(e.target.value);
+      syncHud();
     });
 
-    document.getElementById("skin-btn").addEventListener("click", () => {
+    document.getElementById("toggle-skin-btn").addEventListener("click", () => {
       state.skinIdx = (state.skinIdx + 1) % SKINS.length;
-      updateSimUI();
+      syncHud();
     });
 
-    document.getElementById("upgrade-btn").addEventListener("click", () => {
+    document.getElementById("build-upgrade-btn").addEventListener("click", () => {
       if (state.cr < 300) {
-        addLog("운영 자금(300 CR)이 부족합니다.");
+        pushLog("자금(300 CR)이 부족합니다.");
         return;
       }
       state.cr -= 300;
-      state.upgradeLv += 1;
-      addLog(`설비 업그레이드 완료 (Lv.${state.upgradeLv})`);
-      updateSimUI();
+      state.level += 1;
+      pushLog(`설비 확장 완료 (Lv.${state.level})`);
+      syncHud();
     });
 
-    document.getElementById("dilemma-btn").addEventListener("click", () => {
-      const choices = [
+    document.getElementById("open-dilemma-btn").addEventListener("click", () => {
+      const opts = [
         {
           label: "안전 점검 강화 (-150 CR, +30 CRY)",
-          cls: "primary",
-          onClick: () => {
+          kind: "primary",
+          action: () => {
             if (state.cr >= 150) {
               state.cr -= 150;
               state.cry += 30;
-              state.riskStrikes = Math.max(0, state.riskStrikes - 1);
-              addLog("안전 점검 강화 완료: 위험도 감소 및 CRY 획득");
+              state.risk = Math.max(0, state.risk - 1);
+              pushLog("안전 점검 완료: 위험 감소 및 +30 CRY");
             } else {
-              addLog("자금 부족으로 안전 점검을 취소했습니다.");
+              pushLog("자금이 부족해 안전 점검을 진행하지 못했습니다.");
             }
-            updateSimUI();
+            syncHud();
           }
         },
         {
-          label: "지역 전력 연계 (+250 CR, 온도 +15°C)",
-          onClick: () => {
+          label: "전력 계통 연계 (+250 CR, 온도 +15°C)",
+          action: () => {
             state.cr += 250;
             state.temp = Math.min(620, state.temp + 15);
-            addLog("지역 전력 연계 계약 체결 (+250 CR)");
-            updateSimUI();
+            pushLog("전력 계통 연계 체결 (+250 CR)");
+            syncHud();
           }
         }
       ];
 
-      if (state.gwh >= 2500 && !state.hiddenUnlocked) {
-        state.hiddenUnlocked = true;
-        choices.push({
+      if (state.gwh >= 2500 && !state.hiddenDone) {
+        state.hiddenDone = true;
+        opts.push({
           label: "히든 시나리오: 초안전 모듈 해금 (+100 CRY)",
-          cls: "primary",
-          onClick: () => {
+          kind: "primary",
+          action: () => {
             state.cry += 100;
-            state.upgradeLv += 1;
-            addLog("히든 시나리오 달성! 초안전 모듈 적용");
-            updateSimUI();
+            state.level += 1;
+            pushLog("히든 시나리오 해금! 초안전 모듈 활성화");
+            syncHud();
           }
         });
       }
 
-      openModal("운영 의사결정", "현재 운영 상황에 맞는 선택지를 고르세요.", choices);
+      showModal("운영 이슈 & 시나리오", "선택지에 따라 운영 지표와 자원이 달라집니다.", opts);
     });
 
-    // Playtime counter (45s reward)
     setInterval(() => {
       if (document.getElementById("sim-screen").classList.contains("active")) {
-        state.playSec += 1;
-        document.getElementById("playtime-pill").textContent = `체류: ${state.playSec}s`;
-        if (state.playSec >= 45 && !state.rewardClaimed45) {
-          state.rewardClaimed45 = true;
+        state.seconds += 1;
+        document.getElementById("hud-timer").textContent = `체류: ${state.seconds}s`;
+        if (state.seconds >= 45 && !state.got45Reward) {
+          state.got45Reward = true;
           state.cry += 50;
-          addLog("45초 집중 운영 보상! +50 CRY 지급");
-          updateSimUI();
+          pushLog("45초 집중 운영 보상! +50 CRY 지급");
+          syncHud();
         }
       }
     }, 1000);
 
-    // Loading animation + safe auto-enter
-    let pct = 0;
-    const bar = document.getElementById("loading-bar");
-    const ltxt = document.getElementById("loading-text");
+    // Loading flow
+    let progress = 0;
+    const barEl = document.getElementById("load-bar");
+    const statusEl = document.getElementById("load-status");
 
-    function finishLoading() {
-      showScreen("main-screen");
-      applyLanguage();
+    function enterMain() {
+      gotoScreen("main-screen");
+      applyLang();
     }
 
-    document.getElementById("enter-now-btn").addEventListener("click", finishLoading);
+    document.getElementById("skip-load-btn").addEventListener("click", enterMain);
 
-    const loadTimer = setInterval(() => {
-      pct += 25;
-      bar.style.width = `${pct}%`;
-      ltxt.textContent = `시스템 초기화 중... ${pct}%`;
-      if (pct >= 100) {
-        clearInterval(loadTimer);
-        setTimeout(finishLoading, 180);
+    const timer = setInterval(() => {
+      progress += 25;
+      barEl.style.width = `${progress}%`;
+      statusEl.textContent = `시스템 초기화 중... ${progress}%`;
+      if (progress >= 100) {
+        clearInterval(timer);
+        setTimeout(enterMain, 180);
       }
-    }, 220);
+    }, 200);
   </script>
 </body>
 </html>
