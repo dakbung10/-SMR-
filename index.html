@@ -3,14 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>나도 SMR 관리자! - 소형모듈원전 운영 시뮬레이터</title>
-  <meta name="description" content="부지를 선택하고 5~100년 동안 소형모듈원전(SMR)을 안전하고 효율적으로 운영하는 시뮬레이션 게임입니다." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="나도 SMR 관리자!" />
-  <meta property="og:description" content="부지 선택, 연차 운영, 로고 스튜디오, 이슈 대응까지 직접 해보는 SMR 운영 시뮬레이터" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="나도 SMR 관리자!" />
-  <meta name="twitter:description" content="소형모듈원전(SMR)을 직접 운영하며 발전량과 안전을 관리해 보세요." />
+  <title>나도 SMR 관리자!</title>
   <style>
     :root {
       --bg: #08121e;
@@ -200,13 +193,13 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 18px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
 
@@ -291,7 +284,6 @@
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
-      touch-action: none;
     }
 
     .log-box {
@@ -337,7 +329,6 @@
       border-radius: 12px;
       background: #071322;
       border: 1px solid var(--border);
-      touch-action: none;
     }
 
     .muted { color: var(--muted); font-size: 0.88rem; }
@@ -422,7 +413,6 @@
           <div class="row" style="margin-bottom:10px;">
             <button class="btn" id="preset-logo-1">코어 쉴드</button>
             <button class="btn" id="preset-logo-2">그린 그리드</button>
-            <button class="btn" id="save-logo-btn">PNG 저장</button>
             <button class="btn" id="clear-logo-btn">지우기</button>
           </div>
           <canvas id="logo-canvas" class="logo-canvas" width="280" height="120"></canvas>
@@ -452,7 +442,6 @@
       </div>
       <div class="row">
         <span id="playtime-pill" class="pill">체류: 0s</span>
-        <button id="share-btn" class="btn">링크 공유</button>
         <button id="advance-year-btn" class="btn primary">1년 진행</button>
         <button id="dilemma-btn" class="btn">이슈/시나리오</button>
       </div>
@@ -531,10 +520,10 @@
           <div>
             <h3 style="margin:0 0 8px 0;" id="lbl-milestones">발전 마일스톤 & 스킨</h3>
             <div class="row">
-              <button class="btn" id="skin-btn">스킨: 기본 블루</button>
+              <button class="btn" id="skin-btn">스킨 변경: 기본 블루</button>
               <button class="btn" id="upgrade-btn">설비 업그레이드 (300 CR)</button>
             </div>
-            <div id="milestone-status" class="muted" style="margin-top:8px;">2,500 GWh (진행중) · 5,000 GWh (진행중) · 8,500 GWh (진행중)</div>
+            <div id="milestone-status" class="muted" style="margin-top:8px;">목표: 2,500 / 5,000 / 8,500 GWh</div>
           </div>
 
           <div>
@@ -572,8 +561,6 @@
         home: "홈",
         advanceYear: "1년 진행",
         dilemmaBtn: "이슈/시나리오",
-        shareBtn: "링크 공유",
-        saveLogoBtn: "PNG 저장",
         cr: "운영 자금 (CR)",
         cry: "연구 크레딧 (CRY)",
         gwh: "누적 발전량 (GWh)",
@@ -583,7 +570,8 @@
         cool: "냉각 펌프 (%)",
         rod: "제어봉 삽입률 (%)",
         milestones: "발전 마일스톤 & 스킨",
-        logs: "운영 로그"
+        logs: "운영 로그",
+        yrUnit: "년"
       },
       en: {
         enterNow: "Enter Now",
@@ -600,8 +588,6 @@
         home: "Home",
         advanceYear: "Advance 1 Yr",
         dilemmaBtn: "Issues / Scenario",
-        shareBtn: "Share Link",
-        saveLogoBtn: "Save PNG",
         cr: "Operating Funds (CR)",
         cry: "Research Credit (CRY)",
         gwh: "Total Output (GWh)",
@@ -611,7 +597,8 @@
         cool: "Cooling Pump (%)",
         rod: "Control Rod Insertion (%)",
         milestones: "Milestones & Skins",
-        logs: "Operation Log"
+        logs: "Operation Log",
+        yrUnit: " yrs"
       },
       jp: {
         enterNow: "今すぐ入る",
@@ -628,8 +615,6 @@
         home: "ホーム",
         advanceYear: "1年進める",
         dilemmaBtn: "課題 / シナリオ",
-        shareBtn: "リンク共有",
-        saveLogoBtn: "PNG保存",
         cr: "運用資金 (CR)",
         cry: "研究クレジット (CRY)",
         gwh: "累計発電量 (GWh)",
@@ -639,7 +624,8 @@
         cool: "冷却ポンプ (%)",
         rod: "制御棒挿入率 (%)",
         milestones: "マイルストーン＆スキン",
-        logs: "運用ログ"
+        logs: "運用ログ",
+        yrUnit: "年"
       }
     };
 
@@ -655,55 +641,6 @@
       { name: "기본 블루", color: "#22d3ee" },
       { name: "에메랄드 그리드", color: "#34d399" },
       { name: "솔라 골드", color: "#fbbf24" }
-    ];
-
-    const DILEMMAS = [
-      {
-        title: "계절별 전력 피크 수요 증가",
-        desc: "여름철 전력 수요가 급증했습니다. 출력을 높여 수익을 노릴지, 안전 냉각을 유지할지 선택하세요.",
-        choices: [
-          {
-            label: "출력 상향 (+220 CR, 온도 +25°C)",
-            cls: "primary",
-            apply: () => {
-              state.cr += 220;
-              state.temp += 25;
-              addLog("피크 대응 가동: +220 CR 확보, 노심 온도 +25°C");
-            }
-          },
-          {
-            label: "안전 우선 냉각 (+20 CRY, 온도 -15°C)",
-            apply: () => {
-              state.cry += 20;
-              state.temp = Math.max(260, state.temp - 15);
-              addLog("안전 냉각 유지: +20 CRY 연구 크레딧 획득");
-            }
-          }
-        ]
-      },
-      {
-        title: "차세대 모듈 진단 테스트",
-        desc: "운영 데이터를 분석해 냉각 효율을 개선할 수 있는 연구 기회가 열렸습니다.",
-        choices: [
-          {
-            label: "연구 투자 (-120 CR, +45 CRY)",
-            cls: "primary",
-            apply: () => {
-              if (state.cr >= 120) {
-                state.cr -= 120;
-                state.cry += 45;
-                addLog("모듈 진단 연구 완료: -120 CR, +45 CRY");
-              } else {
-                addLog("운영 자금(CR)이 부족해 연구를 보류했습니다.");
-              }
-            }
-          },
-          {
-            label: "현행 유지",
-            apply: () => addLog("현행 운영 체제를 유지했습니다.")
-          }
-        ]
-      }
     ];
 
     const state = {
@@ -723,6 +660,7 @@
       upgradeLv: 1,
       playSec: 0,
       rewardClaimed45: false,
+      hiddenUnlocked: false,
       logs: []
     };
 
@@ -758,8 +696,6 @@
       document.getElementById("home-btn").textContent = t.home;
       document.getElementById("advance-year-btn").textContent = t.advanceYear;
       document.getElementById("dilemma-btn").textContent = t.dilemmaBtn;
-      document.getElementById("share-btn").textContent = t.shareBtn;
-      document.getElementById("save-logo-btn").textContent = t.saveLogoBtn;
       document.getElementById("st-cr").textContent = t.cr;
       document.getElementById("st-cry").textContent = t.cry;
       document.getElementById("st-gwh").textContent = t.gwh;
@@ -833,12 +769,7 @@
       stage.classList.toggle("shake", state.temp > 470 || state.riskStrikes >= 2);
 
       document.getElementById("skin-btn").textContent = `스킨: ${skin.name}`;
-      const upgradeCost = 300 * state.upgradeLv;
-      document.getElementById("upgrade-btn").textContent = `설비 업그레이드 Lv.${state.upgradeLv} (${upgradeCost} CR)`;
-
-      const mList = [2500, 5000, 8500]
-        .map((m) => `${m.toLocaleString()} GWh (${state.gwh >= m ? "달성" : "진행중"})`)
-        .join(" · ");
+      const mList = [2500, 5000, 8500].map((m) => `${m.toLocaleString()} GWh (${state.gwh >= m ? "달성" : "진행중"})`).join(" · ");
       document.getElementById("milestone-status").textContent = mList;
     }
 
@@ -865,10 +796,7 @@
       const cooling = state.cool * 2.4 + (state.upgradeLv - 1) * 18;
       state.temp = Math.max(260, Math.min(620, 290 + heatGen - cooling + (Math.random() * 16 - 8)));
 
-      const outputGwh = Math.max(
-        80,
-        Math.round((state.power * (100 - state.rod * 0.45)) * 1.45 * (1 + (state.upgradeLv - 1) * 0.15))
-      );
+      const outputGwh = Math.max(80, Math.round((state.power * (100 - state.rod * 0.45)) * 1.45 * (1 + (state.upgradeLv - 1) * 0.15)));
       state.gwh += outputGwh;
       state.cr += Math.round(outputGwh * 0.42);
       state.cry += state.temp >= 295 && state.temp <= 440 ? 25 : 8;
@@ -914,14 +842,7 @@
           `${state.totalYears}년 운영을 마쳤습니다. 누적 발전량 ${state.gwh.toLocaleString()} GWh, 보유 자금 ${Math.round(state.cr).toLocaleString()} CR입니다.`,
           [
             { label: "새 운영 설정", cls: "primary", onClick: () => showScreen("main-screen") },
-            {
-              label: "계속 운영 (+5년)",
-              onClick: () => {
-                state.totalYears += 5;
-                state.currentYearIdx += 1;
-                updateSimUI();
-              }
-            }
+            { label: "계속 운영 (+5년)", onClick: () => { state.totalYears += 5; state.currentYearIdx += 1; updateSimUI(); } }
           ]
         );
         return;
@@ -953,19 +874,15 @@
     logoCanvas.addEventListener("pointerdown", (e) => {
       drawing = true;
       const rect = logoCanvas.getBoundingClientRect();
-      const scaleX = logoCanvas.width / rect.width;
-      const scaleY = logoCanvas.height / rect.height;
       lctx.strokeStyle = "#22d3ee";
       lctx.lineWidth = 3;
       lctx.beginPath();
-      lctx.moveTo((e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY);
+      lctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
     });
     logoCanvas.addEventListener("pointermove", (e) => {
       if (!drawing) return;
       const rect = logoCanvas.getBoundingClientRect();
-      const scaleX = logoCanvas.width / rect.width;
-      const scaleY = logoCanvas.height / rect.height;
-      lctx.lineTo((e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY);
+      lctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
       lctx.stroke();
     });
     window.addEventListener("pointerup", () => { drawing = false; });
@@ -974,12 +891,6 @@
     document.getElementById("preset-logo-2").addEventListener("click", () => drawPresetLogo(2));
     document.getElementById("clear-logo-btn").addEventListener("click", () => {
       lctx.clearRect(0, 0, logoCanvas.width, logoCanvas.height);
-    });
-    document.getElementById("save-logo-btn").addEventListener("click", () => {
-      const link = document.createElement("a");
-      link.download = "smr-logo.png";
-      link.href = logoCanvas.toDataURL("image/png");
-      link.click();
     });
     drawPresetLogo(1);
 
@@ -1006,7 +917,6 @@
       state.gwh = 0;
       state.temp = 310;
       state.riskStrikes = 0;
-      state.upgradeLv = 1;
       state.logs = [];
       addLog(`시뮬레이션 시작 (${state.totalYears}년 계획)`);
       showScreen("sim-screen");
@@ -1031,95 +941,100 @@
 
     document.getElementById("skin-btn").addEventListener("click", () => {
       state.skinIdx = (state.skinIdx + 1) % SKINS.length;
-      addLog(`원자로 스킨을 '${SKINS[state.skinIdx].name}'(으)로 변경했습니다.`);
       updateSimUI();
     });
 
     document.getElementById("upgrade-btn").addEventListener("click", () => {
-      const cost = 300 * state.upgradeLv;
-      if (state.cr < cost) {
-        addLog(`자금 부족! 업그레이드에 ${cost} CR이 필요합니다.`);
+      if (state.cr < 300) {
+        addLog("운영 자금(300 CR)이 부족합니다.");
         return;
       }
-      state.cr -= cost;
+      state.cr -= 300;
       state.upgradeLv += 1;
-      addLog(`설비 업그레이드 완료! 현재 Lv.${state.upgradeLv}`);
+      addLog(`설비 업그레이드 완료 (Lv.${state.upgradeLv})`);
       updateSimUI();
     });
 
     document.getElementById("dilemma-btn").addEventListener("click", () => {
-      const item = DILEMMAS[Math.floor(Math.random() * DILEMMAS.length)];
-      openModal(
-        item.title,
-        item.desc,
-        item.choices.map((c) => ({
-          label: c.label,
-          cls: c.cls,
+      const choices = [
+        {
+          label: "안전 점검 강화 (-150 CR, +30 CRY)",
+          cls: "primary",
           onClick: () => {
-            c.apply();
+            if (state.cr >= 150) {
+              state.cr -= 150;
+              state.cry += 30;
+              state.riskStrikes = Math.max(0, state.riskStrikes - 1);
+              addLog("안전 점검 강화 완료: 위험도 감소 및 CRY 획득");
+            } else {
+              addLog("자금 부족으로 안전 점검을 취소했습니다.");
+            }
             updateSimUI();
           }
-        }))
-      );
-    });
-
-    document.getElementById("share-btn").addEventListener("click", async () => {
-      const site = SITES.find((s) => s.id === state.siteId) || SITES[0];
-      const summary = `나도 SMR 관리자! | 부지: ${site.name[state.lang]}, ${state.currentYearIdx}/${state.totalYears}년차, 누적 ${Math.round(state.gwh).toLocaleString()} GWh`;
-      const url = window.location.href;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "나도 SMR 관리자!", text: summary, url });
-          addLog("공유 창을 열었습니다.");
-          return;
-        } catch (_) {}
-      }
-
-      const clipText = `${summary}\n${url}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(clipText);
-          addLog("현황 요약과 링크를 클립보드에 복사했습니다.");
-          return;
-        } catch (_) {}
-      }
-      addLog(`공유 문구: ${clipText}`);
-    });
-
-    // Loading Bar & Playtime Timer
-    let loadPct = 0;
-    const loadTimer = setInterval(() => {
-      loadPct = Math.min(100, loadPct + 20);
-      document.getElementById("loading-bar").style.width = `${loadPct}%`;
-      document.getElementById("loading-text").textContent = `시스템 초기화 중... ${loadPct}%`;
-      if (loadPct >= 100) {
-        clearInterval(loadTimer);
-        if (document.getElementById("loading-screen").classList.contains("active")) {
-          showScreen("main-screen");
+        },
+        {
+          label: "지역 전력 연계 (+250 CR, 온도 +15°C)",
+          onClick: () => {
+            state.cr += 250;
+            state.temp = Math.min(620, state.temp + 15);
+            addLog("지역 전력 연계 계약 체결 (+250 CR)");
+            updateSimUI();
+          }
         }
-      }
-    }, 180);
+      ];
 
-    document.getElementById("enter-now-btn").addEventListener("click", () => {
-      clearInterval(loadTimer);
-      showScreen("main-screen");
+      if (state.gwh >= 2500 && !state.hiddenUnlocked) {
+        state.hiddenUnlocked = true;
+        choices.push({
+          label: "히든 시나리오: 초안전 모듈 해금 (+100 CRY)",
+          cls: "primary",
+          onClick: () => {
+            state.cry += 100;
+            state.upgradeLv += 1;
+            addLog("히든 시나리오 달성! 초안전 모듈 적용");
+            updateSimUI();
+          }
+        });
+      }
+
+      openModal("운영 의사결정", "현재 운영 상황에 맞는 선택지를 고르세요.", choices);
     });
 
+    // Playtime counter (45s reward)
     setInterval(() => {
-      if (!document.getElementById("sim-screen").classList.contains("active")) return;
-      state.playSec += 1;
-      document.getElementById("playtime-pill").textContent = `체류: ${state.playSec}s`;
-      if (state.playSec >= 45 && !state.rewardClaimed45) {
-        state.rewardClaimed45 = true;
-        state.cr += 150;
-        state.cry += 30;
-        addLog("45초 집중 운영 보상! +150 CR, +30 CRY 지급");
-        updateSimUI();
+      if (document.getElementById("sim-screen").classList.contains("active")) {
+        state.playSec += 1;
+        document.getElementById("playtime-pill").textContent = `체류: ${state.playSec}s`;
+        if (state.playSec >= 45 && !state.rewardClaimed45) {
+          state.rewardClaimed45 = true;
+          state.cry += 50;
+          addLog("45초 집중 운영 보상! +50 CRY 지급");
+          updateSimUI();
+        }
       }
     }, 1000);
 
-    applyLanguage();
+    // Loading animation + safe auto-enter
+    let pct = 0;
+    const bar = document.getElementById("loading-bar");
+    const ltxt = document.getElementById("loading-text");
+
+    function finishLoading() {
+      showScreen("main-screen");
+      applyLanguage();
+    }
+
+    document.getElementById("enter-now-btn").addEventListener("click", finishLoading);
+
+    const loadTimer = setInterval(() => {
+      pct += 25;
+      bar.style.width = `${pct}%`;
+      ltxt.textContent = `시스템 초기화 중... ${pct}%`;
+      if (pct >= 100) {
+        clearInterval(loadTimer);
+        setTimeout(finishLoading, 180);
+      }
+    }, 220);
   </script>
 </body>
-      </html>
+</html>
