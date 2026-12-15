@@ -593,6 +593,7 @@
             <li>난이도(상/중/하)에 따라 초기 자원, 열 발생, 위험 누적 속도가 달라집니다.</li>
             <li>위험도가 한계까지 누적되면 과열 사고 연출 후 현 상태 재도전을 선택할 수 있습니다.</li>
             <li>주민 호감이 65%에서 시작하며, 10% 미만으로 떨어지면 지역 지지 붕괴로 파산합니다.</li>
+            <li>상점에서 1,000 CR당 30 CRY로 교환하고, 크리스탈(20 CRY)로 발전량 버프를 강화하세요.</li>
             <li>2,500 / 5,000 / 8,500 GWh 마일스톤, 45초 체류 보상, 일일 보상, 퀘스트, 히든 시나리오를 공략하세요.</li>
           </ul>
         </div>
@@ -703,10 +704,10 @@
             <div class="sub-box">
               <h4 style="margin:0 0 8px 0;">상점: CR → 크리스탈 교환 & 발전량 버프</h4>
               <div class="row" style="margin-bottom:8px;">
-                <button class="btn" id="buy-cry-btn">크리스탈 +20 교환 (250 CR)</button>
-                <button class="btn primary" id="buy-buff-btn">발전량 버프 강화 (30 CRY)</button>
+                <button class="btn" id="buy-cry-btn">크리스탈 +30 교환 (1,000 CR)</button>
+                <button class="btn primary" id="buy-buff-btn">발전량 버프 강화 (20 CRY)</button>
               </div>
-              <div id="buff-status-txt" class="muted">현재 발전량 버프: +0% (Lv.0)</div>
+              <div id="buff-status-txt" class="muted">현재 크리스탈 발전량 버프: +0% (Lv.0)</div>
             </div>
 
             <div class="sub-box">
@@ -1457,22 +1458,22 @@
     });
 
     document.getElementById("buy-cry-btn").addEventListener("click", () => {
-      if (state.cr < 250) {
-        pushLog("자금(250 CR)이 부족해 크리스탈을 교환할 수 없습니다.");
+      if (state.cr < 1000) {
+        pushLog("자금(1,000 CR)이 부족해 크리스탈을 교환할 수 없습니다.");
         return;
       }
-      state.cr -= 250;
-      state.cry += 20;
-      pushLog("상점 교환 완료: -250 CR → +20 CRY");
+      state.cr -= 1000;
+      state.cry += 30;
+      pushLog("상점 교환 완료: -1,000 CR → +30 CRY");
       syncHud();
     });
 
     document.getElementById("buy-buff-btn").addEventListener("click", () => {
-      if (state.cry < 30) {
-        pushLog("크리스탈(30 CRY)이 부족해 발전량 버프를 강화할 수 없습니다.");
+      if (state.cry < 20) {
+        pushLog("크리스탈(20 CRY)이 부족해 발전량 버프를 강화할 수 없습니다.");
         return;
       }
-      state.cry -= 30;
+      state.cry -= 20;
       state.buffLv += 1;
       pushLog(`크리스탈 발전량 버프 강화! (Lv.${state.buffLv}, 총 +${state.buffLv * 15}%)`);
       syncHud();
