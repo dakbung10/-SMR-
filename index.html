@@ -6,11 +6,11 @@
   <title>나도 SMR 관리자!</title>
   <style>
     :root {
-      --bg-0: #060e18;
-      --bg-1: #0c1b2d;
-      --card: rgba(14, 31, 51, 0.9);
-      --card-hi: rgba(24, 52, 84, 0.95);
-      --ink: #f1f7ff;
+      --bg-0: #050c15;
+      --bg-1: #0b1828;
+      --card: rgba(13, 29, 48, 0.9);
+      --card-hi: rgba(22, 49, 79, 0.96);
+      --ink: #f2f8ff;
       --muted: #8fb0d2;
       --cyan: #22d3ee;
       --mint: #34d399;
@@ -27,8 +27,8 @@
       padding: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.14), transparent 36%),
-        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.12), transparent 38%),
+        radial-gradient(circle at 14% 10%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 14%, rgba(52, 211, 153, 0.12), transparent 38%),
         linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Hiragino Kaku Gothic ProN", sans-serif;
@@ -141,7 +141,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 13px 20px;
-      background: rgba(6, 14, 24, 0.84);
+      background: rgba(5, 12, 21, 0.86);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -191,7 +191,7 @@
     }
 
     .shell {
-      width: min(1260px, 100%);
+      width: min(1280px, 100%);
       margin: 0 auto;
       padding: 20px;
       display: grid;
@@ -208,7 +208,7 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
       gap: 18px;
     }
 
@@ -218,12 +218,72 @@
       gap: 10px;
     }
 
+    .input-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #071525;
+      font-size: 0.95rem;
+    }
+
+    /* World Map */
+    .world-wrap {
+      background: linear-gradient(180deg, #07192c 0%, #05111f 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    svg.world-svg {
+      width: 100%;
+      max-height: 310px;
+      display: block;
+    }
+
+    .landmass {
+      fill: #1b3a59;
+      stroke: #3c6b96;
+      stroke-width: 1.1;
+    }
+
+    .graticule {
+      stroke: rgba(143, 176, 210, 0.14);
+      stroke-width: 0.7;
+      stroke-dasharray: 3 3;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .map-pin circle.pin-dot {
+      fill: #22d3ee;
+      stroke: #ffffff;
+      stroke-width: 2;
+    }
+    .map-pin.selected circle.pin-dot {
+      fill: #fbbf24;
+      r: 8.5;
+    }
+    .map-pin text {
+      font-size: 10.5px;
+      font-weight: 800;
+      fill: #f2f8ff;
+      paint-order: stroke;
+      stroke: #050c15;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+
     .site-card {
       text-align: left;
-      padding: 13px;
+      padding: 12px;
       border-radius: 14px;
       border: 1px solid var(--line);
-      background: rgba(8, 19, 33, 0.85);
+      background: rgba(7, 17, 30, 0.85);
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -235,21 +295,21 @@
 
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
     }
 
     .kpi {
-      background: rgba(7, 17, 30, 0.8);
+      background: rgba(7, 17, 30, 0.82);
       border: 1px solid var(--line);
       border-radius: 13px;
       padding: 12px;
     }
     .kpi-label { font-size: 0.78rem; color: var(--muted); }
-    .kpi-val { font-size: 1.24rem; font-weight: 800; margin-top: 4px; }
+    .kpi-val { font-size: 1.22rem; font-weight: 800; margin-top: 4px; }
 
     .stage {
-      background: linear-gradient(180deg, #0a1b2e 0%, #06101c 100%);
+      background: linear-gradient(180deg, #091a2d 0%, #050f1b 100%);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px;
@@ -292,8 +352,17 @@
       cursor: pointer;
     }
 
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
     .log-list {
-      max-height: 195px;
+      max-height: 205px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -353,7 +422,7 @@
 </head>
 <body>
 
-  <!-- LOADING SCREEN -->
+  <!-- 1. LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
     <div class="badge">SMR SIM</div>
     <h1 class="title-hero">나도 SMR 관리자!</h1>
@@ -368,7 +437,7 @@
     <button id="skip-load-btn" class="btn primary">바로 입장</button>
   </section>
 
-  <!-- MAIN / SETUP SCREEN -->
+  <!-- 2. MAIN / SETUP SCREEN -->
   <section id="main-screen" class="screen">
     <header class="topbar">
       <div class="brand-group">
@@ -385,12 +454,88 @@
     <main class="shell">
       <div class="panel">
         <h2 id="ui-main-title" style="margin:0 0 6px 0;">소형모듈원전(SMR) 운영 시뮬레이터</h2>
-        <p id="ui-main-sub" class="muted" style="margin:0 0 16px 0;">부지와 운영 기간(5~100년, 2026년 시작)을 선택하고 발전·안전·재화를 관리하세요.</p>
+        <p id="ui-main-sub" class="muted" style="margin:0 0 16px 0;">기업 이름과 난이도(하/중/상), 세계지도 건설 부지, 운영 기간(2026년 시작·5~100년)을 설정하세요.</p>
 
-        <div style="font-weight:700; margin-bottom:8px;" id="ui-pick-site">1. 5개 후보 부지 선택</div>
-        <div id="site-grid" class="grid-5" style="margin-bottom:18px;"></div>
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div>
+            <label for="company-input" id="ui-company-label" style="display:block; font-weight:700; margin-bottom:8px;">1. 기업 이름 설정</label>
+            <input id="company-input" class="input-box" type="text" maxlength="28" value="넥스트코어 SMR" />
+          </div>
 
-        <div style="font-weight:700; margin-bottom:8px;" id="ui-pick-years">2. 운영 기간 설정 (년)</div>
+          <div>
+            <div id="ui-diff-label" style="font-weight:700; margin-bottom:8px;">2. 운영 난이도 선택 (상/중/하)</div>
+            <div class="row" id="diff-group">
+              <button class="btn diff-btn" data-diff="low">하 (여유)</button>
+              <button class="btn diff-btn active" data-diff="mid">중 (표준)</button>
+              <button class="btn diff-btn" data-diff="high">상 (도전)</button>
+            </div>
+            <div id="ui-diff-desc" class="muted" style="margin-top:6px;">표준 자원 지급과 균형 잡힌 열·안전 밸런스입니다.</div>
+          </div>
+        </div>
+
+        <div id="ui-map-label" style="font-weight:700; margin-bottom:8px;">3. 세계지도에서 건설 부지 선택</div>
+        <div class="world-wrap">
+          <svg id="world-map" class="world-svg" viewBox="0 0 800 380" role="img" aria-label="World Map for SMR Site Selection">
+            <!-- Latitude / Longitude Grid -->
+            <line x1="0" y1="95" x2="800" y2="95" class="graticule" />
+            <line x1="0" y1="190" x2="800" y2="190" class="graticule" />
+            <line x1="0" y1="285" x2="800" y2="285" class="graticule" />
+            <line x1="160" y1="0" x2="160" y2="380" class="graticule" />
+            <line x1="320" y1="0" x2="320" y2="380" class="graticule" />
+            <line x1="480" y1="0" x2="480" y2="380" class="graticule" />
+            <line x1="640" y1="0" x2="640" y2="380" class="graticule" />
+
+            <!-- North America & Greenland -->
+            <path class="landmass" d="M 55 58 L 135 42 L 218 48 L 252 78 L 228 118 L 195 148 L 154 166 L 122 156 L 96 125 L 62 96 Z" />
+            <path class="landmass" d="M 244 26 L 308 18 L 335 44 L 296 72 L 252 62 Z" />
+
+            <!-- South America -->
+            <path class="landmass" d="M 192 184 L 236 184 L 278 214 L 288 256 L 254 316 L 224 358 L 208 352 L 214 294 L 192 238 Z" />
+
+            <!-- Europe & British Isles -->
+            <path class="landmass" d="M 366 64 L 418 50 L 456 64 L 468 98 L 438 122 L 386 124 L 364 102 Z" />
+            <path class="landmass" d="M 346 78 L 362 74 L 364 96 L 348 98 Z" />
+
+            <!-- Africa & Madagascar -->
+            <path class="landmass" d="M 366 142 L 434 136 L 478 162 L 492 214 L 466 278 L 434 304 L 412 288 L 402 224 L 362 194 Z" />
+            <path class="landmass" d="M 494 252 L 508 250 L 504 286 L 490 282 Z" />
+
+            <!-- Asia, Japan & Maritime SE Asia -->
+            <path class="landmass" d="M 468 58 L 575 44 L 682 56 L 728 88 L 692 132 L 642 152 L 598 182 L 552 174 L 512 146 L 474 116 Z" />
+            <path class="landmass" d="M 696 112 L 724 106 L 732 136 L 704 142 Z" />
+            <path class="landmass" d="M 614 206 L 656 212 L 688 228 L 658 242 L 614 226 Z" />
+
+            <!-- Australia & New Zealand -->
+            <path class="landmass" d="M 622 256 L 698 250 L 726 282 L 712 318 L 642 320 L 616 292 Z" />
+            <path class="landmass" d="M 744 316 L 762 326 L 748 348 L 734 340 Z" />
+
+            <!-- Clickable Site Pins -->
+            <g class="map-pin selected" data-site="korea" transform="translate(668, 122)">
+              <circle class="pin-dot" cx="0" cy="0" r="7" />
+              <text x="11" y="4">동해·한반도</text>
+            </g>
+            <g class="map-pin" data-site="na" transform="translate(152, 98)">
+              <circle class="pin-dot" cx="0" cy="0" r="7" />
+              <text x="11" y="4">북미 그리드</text>
+            </g>
+            <g class="map-pin" data-site="eu" transform="translate(405, 86)">
+              <circle class="pin-dot" cx="0" cy="0" r="7" />
+              <text x="11" y="4">북유럽 연안</text>
+            </g>
+            <g class="map-pin" data-site="sa" transform="translate(242, 242)">
+              <circle class="pin-dot" cx="0" cy="0" r="7" />
+              <text x="11" y="4">안데스 고원</text>
+            </g>
+            <g class="map-pin" data-site="au" transform="translate(676, 286)">
+              <circle class="pin-dot" cx="0" cy="0" r="7" />
+              <text x="-78" y="4">오세아니아</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="site-cards" class="grid-5" style="margin-bottom:18px;"></div>
+
+        <div id="ui-years-label" style="font-weight:700; margin-bottom:8px;">4. 운영 기간 설정 (2026년 시작 · 5~100년)</div>
         <div class="row" style="margin-bottom:10px;">
           <button class="btn yr-preset" data-yr="5">5년</button>
           <button class="btn yr-preset active" data-yr="10">10년</button>
@@ -401,52 +546,54 @@
         </div>
         <div class="row">
           <label for="yr-input" class="muted" id="ui-custom-yr">직접 입력 (5~100년):</label>
-          <input id="yr-input" type="number" min="5" max="100" value="10" style="width:92px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#081728;" />
-          <span class="muted" id="ui-start-note">2026년 시작</span>
+          <input id="yr-input" type="number" min="5" max="100" value="10" style="width:92px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#071525;" />
+          <span class="muted" id="ui-start-yr">2026년 시작</span>
         </div>
 
         <div style="margin-top:18px; display:flex; justify-content:flex-end;">
-          <button id="launch-sim-btn" class="btn primary" style="padding:12px 24px; font-size:1rem;">시뮬레이션 시작</button>
+          <button id="start-btn" class="btn primary" style="padding:12px 24px; font-size:1rem;">운영 시작</button>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="panel">
-          <h3 id="ui-logo-title" style="margin:0 0 10px 0;">로고 스튜디오 (AI 프리셋 + 직접 그리기)</h3>
+          <h3 id="ui-logo-heading" style="margin:0 0 10px 0;">로고 스튜디오 (AI 프리셋 + 직접 그리기)</h3>
           <div class="row" style="margin-bottom:10px;">
-            <button class="btn" id="logo-preset-a">AI 코어 쉴드</button>
-            <button class="btn" id="logo-preset-b">AI 그린 그리드</button>
+            <button class="btn" id="logo-ai-1">AI 코어 쉴드</button>
+            <button class="btn" id="logo-ai-2">AI 그린 그리드</button>
             <button class="btn" id="logo-clear">지우기</button>
           </div>
           <canvas id="logo-canvas" class="logo-pad" width="300" height="124"></canvas>
-          <div id="ui-logo-tip" class="muted" style="margin-top:6px;">마우스나 터치로 직접 로고를 그려보세요.</div>
+          <div id="ui-logo-guide" class="muted" style="margin-top:6px;">마우스나 터치로 직접 기업 로고를 그려보세요.</div>
         </div>
 
         <div class="panel">
-          <h3 id="ui-rules-title" style="margin:0 0 10px 0;">운영 핵심 가이드</h3>
+          <h3 id="ui-rules-heading" style="margin:0 0 10px 0;">운영 핵심 규칙</h3>
           <ul id="ui-rules-list" style="margin:0; padding-left:18px; line-height:1.65; color:var(--muted); font-size:0.92rem;">
-            <li>1년 단위로 진행하며 출력·냉각·제어봉을 균형 있게 조절합니다.</li>
-            <li>위험도가 누적되어 임계치에 도달하면 사고 연출과 함께 재도전할 수 있습니다.</li>
-            <li>CR과 CRY를 모으고 2,500 / 5,000 / 8,500 GWh 마일스톤과 히든 시나리오에 도전하세요.</li>
+            <li>난이도(하/중/상)에 따라 초기 자원, 열 발생, 위험 누적 속도가 달라집니다.</li>
+            <li>위험도가 한계까지 누적되면 과열 사고 연출 후 현 상태 재도전을 선택할 수 있습니다.</li>
+            <li>2,500 / 5,000 / 8,500 GWh 마일스톤, 45초 체류 보상, 일일 보상, 히든 시나리오를 공략하세요.</li>
           </ul>
         </div>
       </div>
     </main>
   </section>
 
-  <!-- SIMULATION SCREEN -->
+  <!-- 3. SIMULATION SCREEN -->
   <section id="sim-screen" class="screen">
     <header class="topbar">
       <div class="brand-group">
-        <button id="back-main-btn" class="btn">홈</button>
+        <button id="home-btn" class="btn">홈</button>
         <strong>나도 SMR 관리자!</strong>
-        <span id="hud-site" class="tag">동해 연안</span>
+        <span id="hud-company" class="tag">넥스트코어 SMR</span>
+        <span id="hud-diff" class="tag">난이도: 중</span>
+        <span id="hud-site" class="tag">동해·한반도</span>
         <span id="hud-year" class="tag">2026년 (1/10년)</span>
       </div>
       <div class="row">
         <span id="hud-timer" class="tag">체류: 0s</span>
         <button id="step-year-btn" class="btn primary">1년 진행</button>
-        <button id="open-dilemma-btn" class="btn warn">이슈 & 시나리오</button>
+        <button id="dilemma-btn" class="btn warn">이슈 & 시나리오</button>
       </div>
     </header>
 
@@ -519,18 +666,37 @@
           </div>
         </div>
 
-        <div class="panel" style="display:flex; flex-direction:column; gap:14px;">
-          <div>
-            <h3 id="lbl-custom" style="margin:0 0 8px 0;">설비 스킨 & 건설 업그레이드</h3>
-            <div class="row">
-              <button class="btn" id="toggle-skin-btn">스킨: 사이버 블루</button>
-              <button class="btn" id="build-upgrade-btn">설비 확장 (300 CR)</button>
-            </div>
-            <div id="milestone-line" class="muted" style="margin-top:8px;">마일스톤: 2,500 / 5,000 / 8,500 GWh</div>
+        <div class="panel">
+          <div class="tab-bar">
+            <button class="btn active" data-tab="custom">커스터마이즈</button>
+            <button class="btn" data-tab="daily">일일 보상</button>
+            <button class="btn" data-tab="log">운영 로그</button>
           </div>
 
-          <div>
-            <h3 id="lbl-log" style="margin:0 0 8px 0;">운영 로그</h3>
+          <!-- Tab 1: Customize -->
+          <div id="tab-custom" class="sim-tab">
+            <h3 style="margin:0 0 8px 0;">설비 스킨 & 건설 업그레이드</h3>
+            <div class="row" style="margin-bottom:10px;">
+              <button class="btn" id="skin-btn">스킨: 사이버 블루</button>
+              <button class="btn" id="upgrade-btn">설비 확장 (300 CR)</button>
+            </div>
+            <div id="milestone-line" class="muted" style="margin-bottom:14px;">마일스톤: 2,500 / 5,000 / 8,500 GWh</div>
+
+            <h4 style="margin:0 0 8px 0;">기업 로고 미리보기</h4>
+            <canvas id="mini-logo-canvas" class="logo-pad" width="300" height="96" style="height:96px; max-width:100%;"></canvas>
+          </div>
+
+          <!-- Tab 2: Daily Reward -->
+          <div id="tab-daily" class="sim-tab" style="display:none;">
+            <h3 style="margin:0 0 8px 0;">일일 운영 지원 보상</h3>
+            <p class="muted" style="margin:0 0 12px 0;">오늘 날짜 기준으로 1일 1회 운영 자금(+250 CR)과 연구 크레딧(+35 CRY)을 받을 수 있습니다.</p>
+            <button id="claim-daily-btn" class="btn primary">오늘의 일일 보상 수령</button>
+            <div id="daily-status-txt" class="muted" style="margin-top:10px;">수령 가능</div>
+          </div>
+
+          <!-- Tab 3: Operation Log -->
+          <div id="tab-log" class="sim-tab" style="display:none;">
+            <h3 style="margin:0 0 8px 0;">운영 로그</h3>
             <div id="log-list" class="log-list"></div>
           </div>
         </div>
@@ -548,19 +714,60 @@
   </div>
 
   <script>
+    const DIFF_CONFIG = {
+      low: {
+        label: { ko: "하", en: "Low", jp: "低" },
+        desc: {
+          ko: "초기 자금·크레딧이 넉넉하고 열·위험 누적이 완만한 입문 난이도입니다.",
+          en: "Generous starting resources with gentler heat and risk accumulation.",
+          jp: "初期資金・クレジットが多く、発熱や危険蓄積が緩やかな入門難易度です。"
+        },
+        cr: 1400,
+        cry: 150,
+        heatMult: 0.85,
+        riskStep: 1
+      },
+      mid: {
+        label: { ko: "중", en: "Mid", jp: "中" },
+        desc: {
+          ko: "표준 자원 지급과 균형 잡힌 열·안전 밸런스입니다.",
+          en: "Balanced starting resources and standard thermal/safety dynamics.",
+          jp: "標準的な初期リソースとバランスの取れた熱・安全バランスです。"
+        },
+        cr: 1000,
+        cry: 100,
+        heatMult: 1.0,
+        riskStep: 1
+      },
+      high: {
+        label: { ko: "상", en: "High", jp: "高" },
+        desc: {
+          ko: "초기 여유 자원이 적고 열·위험 누적이 빠른 도전 난이도입니다.",
+          en: "Tighter starting funds with faster heat buildup and risk accumulation.",
+          jp: "初期資金が抑えられ、発熱や危険蓄積が速い挑戦難易度です。"
+        },
+        cr: 750,
+        cry: 70,
+        heatMult: 1.22,
+        riskStep: 1
+      }
+    };
+
     const COPY = {
       ko: {
         skip: "바로 입장",
         mainTitle: "소형모듈원전(SMR) 운영 시뮬레이터",
-        mainSub: "부지와 운영 기간(5~100년, 2026년 시작)을 선택하고 발전·안전·재화를 관리하세요.",
-        pickSite: "1. 5개 후보 부지 선택",
-        pickYears: "2. 운영 기간 설정 (년)",
+        mainSub: "기업 이름과 난이도(하/중/상), 세계지도 건설 부지, 운영 기간(2026년 시작·5~100년)을 설정하세요.",
+        companyLabel: "1. 기업 이름 설정",
+        diffLabel: "2. 운영 난이도 선택 (상/중/하)",
+        mapLabel: "3. 세계지도에서 건설 부지 선택",
+        yearsLabel: "4. 운영 기간 설정 (2026년 시작 · 5~100년)",
         customYr: "직접 입력 (5~100년):",
-        startNote: "2026년 시작",
-        startBtn: "시뮬레이션 시작",
-        logoTitle: "로고 스튜디오 (AI 프리셋 + 직접 그리기)",
-        logoTip: "마우스나 터치로 직접 로고를 그려보세요.",
-        rulesTitle: "운영 핵심 가이드",
+        startYr: "2026년 시작",
+        startBtn: "운영 시작",
+        logoHeading: "로고 스튜디오 (AI 프리셋 + 직접 그리기)",
+        logoGuide: "마우스나 터치로 직접 기업 로고를 그려보세요.",
+        rulesHeading: "운영 핵심 규칙",
         home: "홈",
         stepYear: "1년 진행",
         dilemma: "이슈 & 시나리오",
@@ -571,22 +778,22 @@
         risk: "위험 누적",
         out: "출력 설정 (%)",
         cool: "냉각 펌프 (%)",
-        rod: "제어봉 삽입률 (%)",
-        custom: "설비 스킨 & 건설 업그레이드",
-        log: "운영 로그"
+        rod: "제어봉 삽입률 (%)"
       },
       en: {
         skip: "Enter Now",
         mainTitle: "Small Modular Reactor (SMR) Simulator",
-        mainSub: "Choose a site and operating span (5–100 years starting 2026), then manage power, safety, and funds.",
-        pickSite: "1. Select Site (5 Locations)",
-        pickYears: "2. Operating Duration (Years)",
+        mainSub: "Set your company name, difficulty (Low/Mid/High), world map site, and 2026-start duration (5–100 yrs).",
+        companyLabel: "1. Company Name",
+        diffLabel: "2. Difficulty (High / Mid / Low)",
+        mapLabel: "3. Select Site on World Map",
+        yearsLabel: "4. Operating Span (Starts 2026 · 5–100 yrs)",
         customYr: "Custom (5–100 yrs):",
-        startNote: "Starts 2026",
-        startBtn: "Start Simulation",
-        logoTitle: "Logo Studio (AI Presets + Freehand)",
-        logoTip: "Draw your custom logo directly with mouse or touch.",
-        rulesTitle: "Core Guide",
+        startYr: "Starts 2026",
+        startBtn: "Start Operation",
+        logoHeading: "Logo Studio (AI Presets + Freehand)",
+        logoGuide: "Draw your custom emblem directly with mouse or touch.",
+        rulesHeading: "Core Rules",
         home: "Home",
         stepYear: "Advance 1 Yr",
         dilemma: "Issues & Scenario",
@@ -597,22 +804,22 @@
         risk: "Risk Strikes",
         out: "Output Target (%)",
         cool: "Cooling Pump (%)",
-        rod: "Control Rods (%)",
-        custom: "Skins & Construction Upgrades",
-        log: "Operation Log"
+        rod: "Control Rods (%)"
       },
       jp: {
         skip: "今すぐ入る",
         mainTitle: "小型モジュール炉（SMR）運用シミュレーター",
-        mainSub: "サイトと運用期間（2026年開始・5〜100年）を選び、発電・安全性・資金を管理しましょう。",
-        pickSite: "1. 候補サイト選択（5箇所）",
-        pickYears: "2. 運用期間設定（年）",
+        mainSub: "企業名・難易度（上/中/下）・世界地図サイト・運用期間（2026年開始・5〜100年）を設定しましょう。",
+        companyLabel: "1. 企業名設定",
+        diffLabel: "2. 運用難易度選択（上/中/下）",
+        mapLabel: "3. 世界地図から建設サイトを選択",
+        yearsLabel: "4. 運用期間設定（2026年開始・5〜100年）",
         customYr: "直接入力（5〜100年）:",
-        startNote: "2026年開始",
-        startBtn: "シミュレーション開始",
-        logoTitle: "ロゴスタジオ（AIプリセット＋手描き）",
-        logoTip: "マウスやタッチで直接ロゴを描けます。",
-        rulesTitle: "運用ガイド",
+        startYr: "2026年開始",
+        startBtn: "運用開始",
+        logoHeading: "ロゴスタジオ（AIプリセット＋手描き）",
+        logoGuide: "マウスやタッチで直接企業ロゴを描けます。",
+        rulesHeading: "運用ルール",
         home: "ホーム",
         stepYear: "1年進める",
         dilemma: "課題＆シナリオ",
@@ -623,18 +830,16 @@
         risk: "危険累積",
         out: "出力設定 (%)",
         cool: "冷却ポンプ (%)",
-        rod: "制御棒挿入率 (%)",
-        custom: "スキン＆設備拡張",
-        log: "運用ログ"
+        rod: "制御棒挿入率 (%)"
       }
     };
 
     const SITES = [
-      { id: "donghae", name: { ko: "동해 연안", en: "Donghae Coast", jp: "東海沿岸" }, note: "냉각 수월" },
-      { id: "taebaek", name: { ko: "태백 고원", en: "Taebaek Plateau", jp: "太白高原" }, note: "지반 안정" },
-      { id: "nampo", name: { ko: "남해 항만", en: "Namhae Harbor", jp: "南海港湾" }, note: "산업 수요" },
-      { id: "honam", name: { ko: "호남 평야", en: "Honam Plain", jp: "湖南平野" }, note: "부지 확장" },
-      { id: "jeju", name: { ko: "제주 그리드", en: "Jeju Grid", jp: "済州グリッド" }, note: "계통 연계" }
+      { id: "korea", name: { ko: "동해·한반도", en: "East Sea / Korea", jp: "東海・韓半島" }, note: "냉각 효율 우수" },
+      { id: "na", name: { ko: "북미 그리드", en: "North America Grid", jp: "北米グリッド" }, note: "대규모 계통" },
+      { id: "eu", name: { ko: "북유럽 연안", en: "North Sea Coast", jp: "北海沿岸" }, note: "저온 해수 냉각" },
+      { id: "sa", name: { ko: "안데스 고원", en: "Andes Highland", jp: "アンデス高原" }, note: "산업 전력 수요" },
+      { id: "au", name: { ko: "오세아니아", en: "Oceania Hub", jp: "オセアニア拠点" }, note: "광역 전력 공급" }
     ];
 
     const SKINS = [
@@ -645,7 +850,9 @@
 
     const state = {
       lang: "ko",
-      siteId: "donghae",
+      company: "넥스트코어 SMR",
+      difficulty: "mid",
+      siteId: "korea",
       years: 10,
       yearStep: 1,
       cr: 1000,
@@ -669,30 +876,41 @@
       document.getElementById(id).classList.add("active");
     }
 
-    function pushLog(text) {
+    function pushLog(msg) {
       const yr = 2026 + state.yearStep - 1;
-      state.logs.unshift(`[${yr}] ${text}`);
-      if (state.logs.length > 30) state.logs.pop();
+      state.logs.unshift(`[${yr}] ${msg}`);
+      if (state.logs.length > 35) state.logs.pop();
       document.getElementById("log-list").innerHTML = state.logs
         .map((item) => `<div class="log-entry">${item}</div>`)
         .join("");
     }
 
-    function renderSites() {
-      const box = document.getElementById("site-grid");
-      box.innerHTML = SITES.map((s) => `
-        <button class="site-card ${state.siteId === s.id ? "selected" : ""}" data-id="${s.id}">
+    function syncSiteSelection() {
+      document.querySelectorAll(".map-pin").forEach((pin) => {
+        pin.classList.toggle("selected", pin.dataset.site === state.siteId);
+      });
+
+      const cards = document.getElementById("site-cards");
+      cards.innerHTML = SITES.map((s) => `
+        <button class="site-card ${state.siteId === s.id ? "selected" : ""}" data-site="${s.id}">
           <div style="font-weight:800;">${s.name[state.lang]}</div>
           <div class="muted" style="font-size:0.78rem; margin-top:4px;">${s.note}</div>
         </button>
       `).join("");
 
-      box.querySelectorAll(".site-card").forEach((btn) => {
+      cards.querySelectorAll(".site-card").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.siteId = btn.dataset.id;
-          renderSites();
+          state.siteId = btn.dataset.site;
+          syncSiteSelection();
         });
       });
+    }
+
+    function syncDifficultyUI() {
+      document.querySelectorAll(".diff-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.diff === state.difficulty);
+      });
+      document.getElementById("ui-diff-desc").textContent = DIFF_CONFIG[state.difficulty].desc[state.lang];
     }
 
     function applyLang() {
@@ -700,17 +918,19 @@
       document.getElementById("skip-load-btn").textContent = c.skip;
       document.getElementById("ui-main-title").textContent = c.mainTitle;
       document.getElementById("ui-main-sub").textContent = c.mainSub;
-      document.getElementById("ui-pick-site").textContent = c.pickSite;
-      document.getElementById("ui-pick-years").textContent = c.pickYears;
+      document.getElementById("ui-company-label").textContent = c.companyLabel;
+      document.getElementById("ui-diff-label").textContent = c.diffLabel;
+      document.getElementById("ui-map-label").textContent = c.mapLabel;
+      document.getElementById("ui-years-label").textContent = c.yearsLabel;
       document.getElementById("ui-custom-yr").textContent = c.customYr;
-      document.getElementById("ui-start-note").textContent = c.startNote;
-      document.getElementById("launch-sim-btn").textContent = c.startBtn;
-      document.getElementById("ui-logo-title").textContent = c.logoTitle;
-      document.getElementById("ui-logo-tip").textContent = c.logoTip;
-      document.getElementById("ui-rules-title").textContent = c.rulesTitle;
-      document.getElementById("back-main-btn").textContent = c.home;
+      document.getElementById("ui-start-yr").textContent = c.startYr;
+      document.getElementById("start-btn").textContent = c.startBtn;
+      document.getElementById("ui-logo-heading").textContent = c.logoHeading;
+      document.getElementById("ui-logo-guide").textContent = c.logoGuide;
+      document.getElementById("ui-rules-heading").textContent = c.rulesHeading;
+      document.getElementById("home-btn").textContent = c.home;
       document.getElementById("step-year-btn").textContent = c.stepYear;
-      document.getElementById("open-dilemma-btn").textContent = c.dilemma;
+      document.getElementById("dilemma-btn").textContent = c.dilemma;
       document.getElementById("lbl-cr").textContent = c.cr;
       document.getElementById("lbl-cry").textContent = c.cry;
       document.getElementById("lbl-gwh").textContent = c.gwh;
@@ -719,18 +939,18 @@
       document.getElementById("lbl-out").textContent = c.out;
       document.getElementById("lbl-cool").textContent = c.cool;
       document.getElementById("lbl-rod").textContent = c.rod;
-      document.getElementById("lbl-custom").textContent = c.custom;
-      document.getElementById("lbl-log").textContent = c.log;
 
       document.querySelectorAll("#lang-group .btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.lang === state.lang);
       });
 
-      renderSites();
+      syncDifficultyUI();
+      syncSiteSelection();
       syncHud();
+      refreshDailyStatus();
     }
 
-    function setDuration(val) {
+    function setYears(val) {
       const n = Math.max(5, Math.min(100, Number(val) || 10));
       state.years = n;
       document.getElementById("yr-input").value = n;
@@ -742,8 +962,11 @@
     function syncHud() {
       const site = SITES.find((s) => s.id === state.siteId) || SITES[0];
       const calYr = 2026 + state.yearStep - 1;
+      document.getElementById("hud-company").textContent = state.company || "넥스트코어 SMR";
+      document.getElementById("hud-diff").textContent = `난이도: ${DIFF_CONFIG[state.difficulty].label[state.lang]}`;
       document.getElementById("hud-site").textContent = site.name[state.lang];
       document.getElementById("hud-year").textContent = `${calYr}년 (${state.yearStep}/${state.years}년)`;
+
       document.getElementById("val-cr").textContent = Math.round(state.cr).toLocaleString();
       document.getElementById("val-cry").textContent = Math.round(state.cry).toLocaleString();
       document.getElementById("val-gwh").textContent = Math.round(state.gwh).toLocaleString();
@@ -762,7 +985,7 @@
       core.setAttribute("opacity", String(Math.min(0.86, 0.22 + state.outPct / 145)));
 
       document.getElementById("reactor-stage").classList.toggle("shake", state.temp > 475 || state.risk >= 2);
-      document.getElementById("toggle-skin-btn").textContent = `스킨: ${skin.label}`;
+      document.getElementById("skin-btn").textContent = `스킨: ${skin.label}`;
 
       const ms = [2500, 5000, 8500]
         .map((target) => `${target.toLocaleString()} GWh (${state.gwh >= target ? "완료" : "대기"})`)
@@ -789,7 +1012,8 @@
     }
 
     function advanceYear() {
-      const heat = state.outPct * 3.7 - state.rodPct * 1.5;
+      const cfg = DIFF_CONFIG[state.difficulty];
+      const heat = (state.outPct * 3.7 - state.rodPct * 1.5) * cfg.heatMult;
       const cool = state.coolPct * 2.4 + (state.level - 1) * 16;
       state.temp = Math.max(260, Math.min(620, 292 + heat - cool + (Math.random() * 14 - 7)));
 
@@ -799,7 +1023,7 @@
       state.cry += state.temp >= 295 && state.temp <= 445 ? 25 : 10;
 
       if (state.temp > 485) {
-        state.risk += 1;
+        state.risk += cfg.riskStep;
         pushLog(`고온 경고(${Math.round(state.temp)}°C) — 위험 누적 ${state.risk}/4`);
       } else {
         state.risk = Math.max(0, state.risk - 1);
@@ -836,7 +1060,7 @@
         syncHud();
         showModal(
           "설정 기간 운영 완료!",
-          `${state.years}년 운영을 마쳤습니다. 누적 발전 ${state.gwh.toLocaleString()} GWh, 보유 자금 ${Math.round(state.cr).toLocaleString()} CR입니다.`,
+          `${state.company}의 ${state.years}년 운영이 끝났습니다. 누적 발전 ${state.gwh.toLocaleString()} GWh, 보유 자금 ${Math.round(state.cr).toLocaleString()} CR입니다.`,
           [
             { label: "새 설정으로 시작", kind: "primary", action: () => gotoScreen("main-screen") },
             { label: "5년 연장", action: () => { state.years += 5; state.yearStep += 1; syncHud(); } }
@@ -849,10 +1073,19 @@
       syncHud();
     }
 
-    // Logo Studio
+    // Logo Studio + Mini Preview Sync
     const pad = document.getElementById("logo-canvas");
     const ctx = pad.getContext("2d");
+    const miniPad = document.getElementById("mini-logo-canvas");
+    const miniCtx = miniPad.getContext("2d");
     let isDrawing = false;
+
+    function syncMiniLogo() {
+      miniCtx.clearRect(0, 0, miniPad.width, miniPad.height);
+      miniCtx.fillStyle = "#071423";
+      miniCtx.fillRect(0, 0, miniPad.width, miniPad.height);
+      miniCtx.drawImage(pad, 0, 0, miniPad.width, miniPad.height);
+    }
 
     function paintPreset(variant) {
       ctx.clearRect(0, 0, pad.width, pad.height);
@@ -863,35 +1096,90 @@
       ctx.beginPath();
       ctx.arc(64, 62, 34, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = "#f1f7ff";
+      ctx.fillStyle = "#f2f8ff";
       ctx.font = "800 18px sans-serif";
       ctx.fillText(variant === "a" ? "CORE SHIELD" : "GREEN GRID", 114, 68);
+      syncMiniLogo();
     }
 
     pad.addEventListener("pointerdown", (e) => {
       isDrawing = true;
       const r = pad.getBoundingClientRect();
+      const sx = pad.width / r.width;
+      const sy = pad.height / r.height;
       ctx.strokeStyle = "#22d3ee";
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+      ctx.moveTo((e.clientX - r.left) * sx, (e.clientY - r.top) * sy);
     });
     pad.addEventListener("pointermove", (e) => {
       if (!isDrawing) return;
       const r = pad.getBoundingClientRect();
-      ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+      const sx = pad.width / r.width;
+      const sy = pad.height / r.height;
+      ctx.lineTo((e.clientX - r.left) * sx, (e.clientY - r.top) * sy);
       ctx.stroke();
+      syncMiniLogo();
     });
-    window.addEventListener("pointerup", () => { isDrawing = false; });
+    window.addEventListener("pointerup", () => {
+      if (isDrawing) {
+        isDrawing = false;
+        syncMiniLogo();
+      }
+    });
 
-    document.getElementById("logo-preset-a").addEventListener("click", () => paintPreset("a"));
-    document.getElementById("logo-preset-b").addEventListener("click", () => paintPreset("b"));
+    document.getElementById("logo-ai-1").addEventListener("click", () => paintPreset("a"));
+    document.getElementById("logo-ai-2").addEventListener("click", () => paintPreset("b"));
     document.getElementById("logo-clear").addEventListener("click", () => {
       ctx.clearRect(0, 0, pad.width, pad.height);
+      syncMiniLogo();
     });
     paintPreset("a");
 
-    // Events
+    // Daily Reward Tab Logic
+    function todayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    }
+
+    function refreshDailyStatus() {
+      const claimed = localStorage.getItem("smr_daily_claimed_date") === todayKey();
+      const btn = document.getElementById("claim-daily-btn");
+      const txt = document.getElementById("daily-status-txt");
+      btn.disabled = claimed;
+      txt.textContent = claimed ? "오늘의 일일 보상을 이미 수령했습니다." : "오늘 수령 가능 (+250 CR, +35 CRY)";
+    }
+
+    document.getElementById("claim-daily-btn").addEventListener("click", () => {
+      if (localStorage.getItem("smr_daily_claimed_date") === todayKey()) return;
+      localStorage.setItem("smr_daily_claimed_date", todayKey());
+      state.cr += 250;
+      state.cry += 35;
+      pushLog("일일 보상 수령 완료 (+250 CR, +35 CRY)");
+      syncHud();
+      refreshDailyStatus();
+    });
+
+    // Sub-tabs
+    document.querySelectorAll(".tab-bar .btn").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-bar .btn").forEach((b) => b.classList.remove("active"));
+        tabBtn.classList.add("active");
+        const target = tabBtn.dataset.tab;
+        document.querySelectorAll(".sim-tab").forEach((panel) => {
+          panel.style.display = panel.id === `tab-${target}` ? "block" : "none";
+        });
+      });
+    });
+
+    // Map & Main Events
+    document.querySelectorAll(".map-pin").forEach((pin) => {
+      pin.addEventListener("click", () => {
+        state.siteId = pin.dataset.site;
+        syncSiteSelection();
+      });
+    });
+
     document.querySelectorAll("#lang-group .btn").forEach((b) => {
       b.addEventListener("click", () => {
         state.lang = b.dataset.lang;
@@ -899,30 +1187,43 @@
       });
     });
 
+    document.querySelectorAll(".diff-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.difficulty = b.dataset.diff;
+        syncDifficultyUI();
+      });
+    });
+
     document.querySelectorAll(".yr-preset").forEach((b) => {
-      b.addEventListener("click", () => setDuration(b.dataset.yr));
+      b.addEventListener("click", () => setYears(b.dataset.yr));
     });
 
     document.getElementById("yr-input").addEventListener("change", (e) => {
-      setDuration(e.target.value);
+      setYears(e.target.value);
     });
 
-    document.getElementById("launch-sim-btn").addEventListener("click", () => {
+    document.getElementById("start-btn").addEventListener("click", () => {
+      const typedName = document.getElementById("company-input").value.trim();
+      state.company = typedName || "넥스트코어 SMR";
+      const cfg = DIFF_CONFIG[state.difficulty];
       state.yearStep = 1;
-      state.cr = 1000;
-      state.cry = 100;
+      state.cr = cfg.cr;
+      state.cry = cfg.cry;
       state.gwh = 0;
       state.temp = 315;
       state.risk = 0;
       state.seconds = 0;
       state.got45Reward = false;
+      state.hiddenDone = false;
       state.logs = [];
-      pushLog(`${state.years}년 운영 시뮬레이션을 시작했습니다.`);
+      syncMiniLogo();
+      pushLog(`${state.company} (${state.years}년·난이도 ${cfg.label[state.lang]}) 운영 시작`);
       gotoScreen("sim-screen");
       syncHud();
+      refreshDailyStatus();
     });
 
-    document.getElementById("back-main-btn").addEventListener("click", () => gotoScreen("main-screen"));
+    document.getElementById("home-btn").addEventListener("click", () => gotoScreen("main-screen"));
     document.getElementById("step-year-btn").addEventListener("click", advanceYear);
 
     document.getElementById("rng-out").addEventListener("input", (e) => {
@@ -938,12 +1239,12 @@
       syncHud();
     });
 
-    document.getElementById("toggle-skin-btn").addEventListener("click", () => {
+    document.getElementById("skin-btn").addEventListener("click", () => {
       state.skinIdx = (state.skinIdx + 1) % SKINS.length;
       syncHud();
     });
 
-    document.getElementById("build-upgrade-btn").addEventListener("click", () => {
+    document.getElementById("upgrade-btn").addEventListener("click", () => {
       if (state.cr < 300) {
         pushLog("자금(300 CR)이 부족합니다.");
         return;
@@ -954,7 +1255,7 @@
       syncHud();
     });
 
-    document.getElementById("open-dilemma-btn").addEventListener("click", () => {
+    document.getElementById("dilemma-btn").addEventListener("click", () => {
       const opts = [
         {
           label: "안전 점검 강화 (-150 CR, +30 CRY)",
@@ -966,7 +1267,7 @@
               state.risk = Math.max(0, state.risk - 1);
               pushLog("안전 점검 완료: 위험 감소 및 +30 CRY");
             } else {
-              pushLog("자금이 부족해 안전 점검을 진행하지 못했습니다.");
+              pushLog("자금이 부족해 안전 점검을 취소했습니다.");
             }
             syncHud();
           }
@@ -1012,7 +1313,7 @@
       }
     }, 1000);
 
-    // Loading flow
+    // Loading animation + safe auto-enter
     let progress = 0;
     const barEl = document.getElementById("load-bar");
     const statusEl = document.getElementById("load-status");
