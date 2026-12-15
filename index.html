@@ -592,7 +592,7 @@
           <ul id="ui-rules-list" style="margin:0; padding-left:18px; line-height:1.65; color:var(--muted); font-size:0.92rem;">
             <li>난이도(상/중/하)에 따라 초기 자원, 열 발생, 위험 누적 속도가 달라집니다.</li>
             <li>위험도가 한계까지 누적되면 과열 사고 연출 후 현 상태 재도전을 선택할 수 있습니다.</li>
-            <li>주민 반감이 10% 미만으로 떨어지면 지역 신뢰 붕괴로 파산합니다.</li>
+            <li>주민 호감이 65%에서 시작하며, 10% 미만으로 떨어지면 지역 지지 붕괴로 파산합니다.</li>
             <li>2,500 / 5,000 / 8,500 GWh 마일스톤, 45초 체류 보상, 일일 보상, 퀘스트, 히든 시나리오를 공략하세요.</li>
           </ul>
         </div>
@@ -641,8 +641,8 @@
           <div id="val-risk" class="kpi-val">0 / 4</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" id="lbl-opp">주민 반감 (%)</div>
-          <div id="val-opp" class="kpi-val">35%</div>
+          <div class="kpi-label" id="lbl-favor">주민 호감 (%)</div>
+          <div id="val-favor" class="kpi-val">65%</div>
         </div>
       </div>
 
@@ -710,12 +710,12 @@
             </div>
 
             <div class="sub-box">
-              <h4 style="margin:0 0 8px 0;">지역 정책 & 주민 반감 관리 (10% 미만 파산)</h4>
+              <h4 style="margin:0 0 8px 0;">지역 정책 & 주민 호감 관리 (10% 미만 파산)</h4>
               <div class="row" style="margin-bottom:8px;">
-                <button class="btn" id="policy-welfare-btn">지역 상생 사업 (-200 CR, 반감 -10%)</button>
-                <button class="btn" id="policy-grid-btn">전력 계통 투자 (-250 CR, 반감 +6%·발전 +12%)</button>
+                <button class="btn" id="policy-welfare-btn">지역 상생 사업 (-200 CR, 호감 +10%)</button>
+                <button class="btn" id="policy-grid-btn">전력 계통 투자 (-250 CR, 호감 -6%·발전 +12%)</button>
               </div>
-              <div id="policy-status-txt" class="muted">주민 반감 10% 미만 시 파산 · 계통 투자 보너스: +0%</div>
+              <div id="policy-status-txt" class="muted">주민 호감 10% 미만 시 파산 · 계통 투자 보너스: +0%</div>
             </div>
 
             <div class="sub-box">
@@ -824,7 +824,7 @@
         gwh: "누적 발전량 (GWh)",
         temp: "노심 온도 (°C)",
         risk: "위험 누적",
-        opp: "주민 반감 (%)",
+        favor: "주민 호감 (%)",
         out: "출력 설정 (%)",
         cool: "냉각 펌프 (%)",
         rod: "제어봉 삽입률 (%)"
@@ -851,7 +851,7 @@
         gwh: "Output (GWh)",
         temp: "Core Temp (°C)",
         risk: "Risk Strikes",
-        opp: "Opposition (%)",
+        favor: "Favor (%)",
         out: "Output Target (%)",
         cool: "Cooling Pump (%)",
         rod: "Control Rods (%)"
@@ -878,7 +878,7 @@
         gwh: "累計発電量 (GWh)",
         temp: "炉心温度 (°C)",
         risk: "危険累積",
-        opp: "住民反感 (%)",
+        favor: "住民好感 (%)",
         out: "出力設定 (%)",
         cool: "冷却ポンプ (%)",
         rod: "制御棒挿入率 (%)"
@@ -916,11 +916,11 @@
         check: (s) => s.level >= 2
       },
       {
-        id: "q_opp_safe",
-        title: "지역 신뢰 관리 (주민 반감 25% 이하 유지)",
+        id: "q_favor_75",
+        title: "지역 신뢰 굳히기 (주민 호감 75% 이상)",
         rewardCr: 300,
         rewardCry: 40,
-        check: (s) => s.opposition <= 25
+        check: (s) => s.favor >= 75
       },
       {
         id: "q_gwh_2500",
@@ -943,7 +943,7 @@
       gwh: 0,
       temp: 315,
       risk: 0,
-      opposition: 35,
+      favor: 65,
       buffLv: 0,
       gridBonusPct: 0,
       outPct: 55,
@@ -1030,7 +1030,7 @@
       document.getElementById("lbl-gwh").textContent = c.gwh;
       document.getElementById("lbl-temp").textContent = c.temp;
       document.getElementById("lbl-risk").textContent = c.risk;
-      document.getElementById("lbl-opp").textContent = c.opp;
+      document.getElementById("lbl-favor").textContent = c.favor;
       document.getElementById("lbl-out").textContent = c.out;
       document.getElementById("lbl-cool").textContent = c.cool;
       document.getElementById("lbl-rod").textContent = c.rod;
@@ -1133,9 +1133,9 @@
       document.getElementById("val-gwh").textContent = Math.round(state.gwh).toLocaleString();
       document.getElementById("val-temp").textContent = `${Math.round(state.temp)}°C`;
       document.getElementById("val-risk").textContent = `${state.risk} / 4`;
-      const oppVal = document.getElementById("val-opp");
-      oppVal.textContent = `${Math.round(state.opposition)}%`;
-      oppVal.style.color = state.opposition < 15 ? "var(--rose)" : "var(--ink)";
+      const favorVal = document.getElementById("val-favor");
+      favorVal.textContent = `${Math.round(state.favor)}%`;
+      favorVal.style.color = state.favor < 15 ? "var(--rose)" : "var(--ink)";
 
       document.getElementById("txt-out").textContent = `${state.outPct}%`;
       document.getElementById("txt-cool").textContent = `${state.coolPct}%`;
@@ -1150,7 +1150,7 @@
 
       document.getElementById("reactor-stage").classList.toggle("shake", state.temp > 475 || state.risk >= 2);
       document.getElementById("buff-status-txt").textContent = `현재 크리스탈 발전량 버프: +${state.buffLv * 15}% (Lv.${state.buffLv})`;
-      document.getElementById("policy-status-txt").textContent = `주민 반감 10% 미만 시 파산 · 계통 투자 보너스: +${state.gridBonusPct}%`;
+      document.getElementById("policy-status-txt").textContent = `주민 호감 10% 미만 시 파산 · 계통 투자 보너스: +${state.gridBonusPct}%`;
 
       const ms = [2500, 5000, 8500]
         .map((target) => `${target.toLocaleString()} GWh (${state.gwh >= target ? "완료" : "대기"})`)
@@ -1195,26 +1195,26 @@
 
       if (state.temp > 485) {
         state.risk += cfg.riskStep;
-        state.opposition = Math.min(100, state.opposition + 5);
-        pushLog(`고온 경고(${Math.round(state.temp)}°C) — 위험 누적 ${state.risk}/4, 주민 반감 +5%`);
+        state.favor = Math.max(0, Math.min(100, state.favor - 5));
+        pushLog(`고온 경고(${Math.round(state.temp)}°C) — 위험 누적 ${state.risk}/4, 주민 호감 -5%`);
       } else {
         state.risk = Math.max(0, state.risk - 1);
-        state.opposition = Math.max(0, Math.min(100, state.opposition - 2));
-        pushLog(`${gen} GWh 발전 완료 (온도 ${Math.round(state.temp)}°C, 주민 반감 ${Math.round(state.opposition)}%)`);
+        state.favor = Math.max(0, Math.min(100, state.favor + 2));
+        pushLog(`${gen} GWh 발전 완료 (온도 ${Math.round(state.temp)}°C, 주민 호감 ${Math.round(state.favor)}%)`);
       }
 
-      if (state.opposition < 10) {
+      if (state.favor < 10) {
         syncHud();
         showModal(
-          "주민 반감 10% 미만 — 프로젝트 파산!",
-          `주변 지역 주민 반감이 ${Math.round(state.opposition)}%로 떨어지며 지역 갈등·사업 철수 압박이 한계에 달해 파산했습니다.`,
+          "주민 호감 10% 미만 — 프로젝트 파산!",
+          `주변 지역 주민 호감이 ${Math.round(state.favor)}%로 떨어지며 지지 철회·반대 여론이 한계에 달해 파산했습니다.`,
           [
             { label: "새 설정으로 시작", kind: "primary", action: () => gotoScreen("main-screen") },
             {
-              label: "상생 사업 긴급 복구 (반감 22%)",
+              label: "상생 사업 긴급 복구 (호감 25%)",
               action: () => {
-                state.opposition = 22;
-                pushLog("긴급 지역 조정으로 주민 반감을 22%로 복구했습니다.");
+                state.favor = 25;
+                pushLog("긴급 지역 상생 조치로 주민 호감을 25%로 복구했습니다.");
                 syncHud();
               }
             }
@@ -1422,7 +1422,7 @@
       state.gwh = 0;
       state.temp = 315;
       state.risk = 0;
-      state.opposition = 35;
+      state.favor = 65;
       state.buffLv = 0;
       state.gridBonusPct = 0;
       state.skinIdx = 0;
@@ -1484,8 +1484,8 @@
         return;
       }
       state.cr -= 200;
-      state.opposition = Math.max(0, state.opposition - 10);
-      pushLog(`지역 상생 사업 집행 (-200 CR, 주민 반감 ${Math.round(state.opposition)}%)`);
+      state.favor = Math.min(100, state.favor + 10);
+      pushLog(`지역 상생 사업 집행 (-200 CR, 주민 호감 ${Math.round(state.favor)}%)`);
       syncHud();
     });
 
@@ -1496,8 +1496,8 @@
       }
       state.cr -= 250;
       state.gridBonusPct += 12;
-      state.opposition = Math.min(100, state.opposition + 6);
-      pushLog(`전력 계통 투자 완료 (-250 CR, 발전 +12%, 주민 반감 ${Math.round(state.opposition)}%)`);
+      state.favor = Math.max(0, state.favor - 6);
+      pushLog(`전력 계통 투자 완료 (-250 CR, 발전 +12%, 주민 호감 ${Math.round(state.favor)}%)`);
       syncHud();
     });
 
@@ -1515,15 +1515,15 @@
     document.getElementById("dilemma-btn").addEventListener("click", () => {
       const opts = [
         {
-          label: "안전 점검 강화 (-150 CR, +30 CRY, 반감 -4%)",
+          label: "안전 점검 강화 (-150 CR, +30 CRY, 호감 +4%)",
           kind: "primary",
           action: () => {
             if (state.cr >= 150) {
               state.cr -= 150;
               state.cry += 30;
               state.risk = Math.max(0, state.risk - 1);
-              state.opposition = Math.max(0, state.opposition - 4);
-              pushLog("안전 점검 완료: 위험·반감 감소 및 +30 CRY");
+              state.favor = Math.min(100, state.favor + 4);
+              pushLog("안전 점검 완료: 위험 감소, 호감 +4%, +30 CRY");
             } else {
               pushLog("자금이 부족해 안전 점검을 취소했습니다.");
             }
@@ -1531,12 +1531,12 @@
           }
         },
         {
-          label: "전력 계통 연계 (+250 CR, 온도 +15°C, 반감 +4%)",
+          label: "전력 계통 연계 (+250 CR, 온도 +15°C, 호감 -4%)",
           action: () => {
             state.cr += 250;
             state.temp = Math.min(620, state.temp + 15);
-            state.opposition = Math.min(100, state.opposition + 4);
-            pushLog("전력 계통 연계 체결 (+250 CR)");
+            state.favor = Math.max(0, state.favor - 4);
+            pushLog("전력 계통 연계 체결 (+250 CR, 호감 -4%)");
             syncHud();
           }
         }
@@ -1545,12 +1545,12 @@
       if (state.gwh >= 2500 && !state.hiddenDone) {
         state.hiddenDone = true;
         opts.push({
-          label: "히든 시나리오: 초안전 모듈 해금 (+100 CRY, 반감 -8%)",
+          label: "히든 시나리오: 초안전 모듈 해금 (+100 CRY, 호감 +8%)",
           kind: "primary",
           action: () => {
             state.cry += 100;
             state.level += 1;
-            state.opposition = Math.max(0, state.opposition - 8);
+            state.favor = Math.min(100, state.favor + 8);
             pushLog("히든 시나리오 해금! 초안전 모듈 활성화");
             syncHud();
           }
