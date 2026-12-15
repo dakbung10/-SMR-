@@ -285,7 +285,7 @@
 
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
     }
 
@@ -360,6 +360,14 @@
       border-radius: 9px;
       background: rgba(7, 17, 30, 0.78);
       border-left: 3px solid var(--cyan);
+    }
+
+    .sub-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(7, 17, 30, 0.78);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
     }
 
     .logo-pad {
@@ -584,7 +592,8 @@
           <ul id="ui-rules-list" style="margin:0; padding-left:18px; line-height:1.65; color:var(--muted); font-size:0.92rem;">
             <li>난이도(상/중/하)에 따라 초기 자원, 열 발생, 위험 누적 속도가 달라집니다.</li>
             <li>위험도가 한계까지 누적되면 과열 사고 연출 후 현 상태 재도전을 선택할 수 있습니다.</li>
-            <li>2,500 / 5,000 / 8,500 GWh 마일스톤, 45초 체류 보상, 일일 보상, 히든 시나리오를 공략하세요.</li>
+            <li>주민 반감이 10% 미만으로 떨어지면 지역 신뢰 붕괴로 파산합니다.</li>
+            <li>2,500 / 5,000 / 8,500 GWh 마일스톤, 45초 체류 보상, 일일 보상, 퀘스트, 히든 시나리오를 공략하세요.</li>
           </ul>
         </div>
       </div>
@@ -616,7 +625,7 @@
           <div id="val-cr" class="kpi-val">1,000</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" id="lbl-cry">연구 크레딧 (CRY)</div>
+          <div class="kpi-label" id="lbl-cry">크리스탈 (CRY)</div>
           <div id="val-cry" class="kpi-val">100</div>
         </div>
         <div class="kpi">
@@ -630,6 +639,10 @@
         <div class="kpi">
           <div class="kpi-label" id="lbl-risk">위험 누적</div>
           <div id="val-risk" class="kpi-val">0 / 4</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" id="lbl-opp">주민 반감 (%)</div>
+          <div id="val-opp" class="kpi-val">35%</div>
         </div>
       </div>
 
@@ -680,26 +693,52 @@
 
         <div class="panel">
           <div class="tab-bar">
-            <button class="btn active" data-tab="custom">커스터마이즈</button>
+            <button class="btn active" data-tab="custom">상점·스킨·정책</button>
+            <button class="btn" data-tab="quest">퀘스트</button>
             <button class="btn" data-tab="daily">일일 보상</button>
             <button class="btn" data-tab="log">운영 로그</button>
           </div>
 
           <div id="tab-custom" class="sim-tab">
-            <h3 style="margin:0 0 8px 0;">설비 스킨 & 건설 업그레이드</h3>
-            <div class="row" style="margin-bottom:10px;">
-              <button class="btn" id="skin-btn">스킨: 사이버 블루</button>
-              <button class="btn" id="upgrade-btn">설비 확장 (300 CR)</button>
+            <div class="sub-box">
+              <h4 style="margin:0 0 8px 0;">상점: CR → 크리스탈 교환 & 발전량 버프</h4>
+              <div class="row" style="margin-bottom:8px;">
+                <button class="btn" id="buy-cry-btn">크리스탈 +20 교환 (250 CR)</button>
+                <button class="btn primary" id="buy-buff-btn">발전량 버프 강화 (30 CRY)</button>
+              </div>
+              <div id="buff-status-txt" class="muted">현재 발전량 버프: +0% (Lv.0)</div>
             </div>
-            <div id="milestone-line" class="muted" style="margin-bottom:14px;">마일스톤: 2,500 / 5,000 / 8,500 GWh</div>
+
+            <div class="sub-box">
+              <h4 style="margin:0 0 8px 0;">지역 정책 & 주민 반감 관리 (10% 미만 파산)</h4>
+              <div class="row" style="margin-bottom:8px;">
+                <button class="btn" id="policy-welfare-btn">지역 상생 사업 (-200 CR, 반감 -10%)</button>
+                <button class="btn" id="policy-grid-btn">전력 계통 투자 (-250 CR, 반감 +6%·발전 +12%)</button>
+              </div>
+              <div id="policy-status-txt" class="muted">주민 반감 10% 미만 시 파산 · 계통 투자 보너스: +0%</div>
+            </div>
+
+            <div class="sub-box">
+              <h4 style="margin:0 0 8px 0;">설비 스킨 (기본 2종 + 구매 2종) & 확장</h4>
+              <div id="skin-list" class="row" style="margin-bottom:8px;"></div>
+              <div class="row">
+                <button class="btn" id="upgrade-btn">설비 확장 (300 CR)</button>
+                <span id="milestone-line" class="muted">마일스톤: 2,500 / 5,000 / 8,500 GWh</span>
+              </div>
+            </div>
 
             <h4 style="margin:0 0 8px 0;">기업 로고 미리보기</h4>
             <canvas id="mini-logo-canvas" class="mini-logo-square" width="180" height="180"></canvas>
           </div>
 
+          <div id="tab-quest" class="sim-tab" style="display:none;">
+            <h3 style="margin:0 0 8px 0;">운영 퀘스트 (CR + 크리스탈 보상)</h3>
+            <div id="quest-list" style="display:grid; gap:8px;"></div>
+          </div>
+
           <div id="tab-daily" class="sim-tab" style="display:none;">
             <h3 style="margin:0 0 8px 0;">일일 운영 지원 보상</h3>
-            <p class="muted" style="margin:0 0 12px 0;">오늘 날짜 기준으로 1일 1회 운영 자금(+250 CR)과 연구 크레딧(+35 CRY)을 받을 수 있습니다.</p>
+            <p class="muted" style="margin:0 0 12px 0;">오늘 날짜 기준으로 1일 1회 운영 자금(+250 CR)과 크리스탈(+35 CRY)을 받을 수 있습니다.</p>
             <button id="claim-daily-btn" class="btn primary">오늘의 일일 보상 수령</button>
             <div id="daily-status-txt" class="muted" style="margin-top:10px;">수령 가능</div>
           </div>
@@ -727,9 +766,9 @@
       low: {
         label: { ko: "하", en: "Low", jp: "低" },
         desc: {
-          ko: "초기 자금·크레딧이 넉넉하고 열·위험 누적이 완만한 난이도입니다.",
+          ko: "초기 자금·크리스탈이 넉넉하고 열·위험 누적이 완만한 난이도입니다.",
           en: "Generous starting resources with gentler heat and risk accumulation.",
-          jp: "初期資金・クレジットが多く、発熱や危険蓄積が緩やかな難易度です。"
+          jp: "初期資金・クリスタルが多く、発熱や危険蓄積が緩やかな難易度です。"
         },
         cr: 1400,
         cry: 150,
@@ -781,10 +820,11 @@
         stepYear: "1년 진행",
         dilemma: "이슈 & 시나리오",
         cr: "운영 자금 (CR)",
-        cry: "연구 크레딧 (CRY)",
+        cry: "크리스탈 (CRY)",
         gwh: "누적 발전량 (GWh)",
         temp: "노심 온도 (°C)",
         risk: "위험 누적",
+        opp: "주민 반감 (%)",
         out: "출력 설정 (%)",
         cool: "냉각 펌프 (%)",
         rod: "제어봉 삽입률 (%)"
@@ -807,10 +847,11 @@
         stepYear: "Advance 1 Yr",
         dilemma: "Issues & Scenario",
         cr: "Funds (CR)",
-        cry: "Research (CRY)",
+        cry: "Crystal (CRY)",
         gwh: "Output (GWh)",
         temp: "Core Temp (°C)",
         risk: "Risk Strikes",
+        opp: "Opposition (%)",
         out: "Output Target (%)",
         cool: "Cooling Pump (%)",
         rod: "Control Rods (%)"
@@ -833,10 +874,11 @@
         stepYear: "1年進める",
         dilemma: "課題＆シナリオ",
         cr: "運用資金 (CR)",
-        cry: "研究クレジット (CRY)",
+        cry: "クリスタル (CRY)",
         gwh: "累計発電量 (GWh)",
         temp: "炉心温度 (°C)",
         risk: "危険累積",
+        opp: "住民反感 (%)",
         out: "出力設定 (%)",
         cool: "冷却ポンプ (%)",
         rod: "制御棒挿入率 (%)"
@@ -852,9 +894,41 @@
     ];
 
     const SKINS = [
-      { label: "사이버 블루", hex: "#22d3ee" },
-      { label: "에코 민트", hex: "#34d399" },
-      { label: "선샤인 골드", hex: "#fbbf24" }
+      { id: "cyber_blue", label: "사이버 블루", hex: "#22d3ee", costCr: 0, unlocked: true },
+      { id: "eco_mint", label: "에코 민트", hex: "#34d399", costCr: 0, unlocked: true },
+      { id: "solar_gold", label: "솔라 골드", hex: "#fbbf24", costCr: 450, unlocked: false },
+      { id: "crimson_core", label: "크림슨 코어", hex: "#fb7185", costCr: 750, unlocked: false }
+    ];
+
+    const QUESTS = [
+      {
+        id: "q_gwh_800",
+        title: "첫 전력 성과 (누적 800 GWh)",
+        rewardCr: 200,
+        rewardCry: 25,
+        check: (s) => s.gwh >= 800
+      },
+      {
+        id: "q_upgrade_2",
+        title: "설비 확장 추진 (설비 Lv.2 이상)",
+        rewardCr: 250,
+        rewardCry: 30,
+        check: (s) => s.level >= 2
+      },
+      {
+        id: "q_opp_safe",
+        title: "지역 신뢰 관리 (주민 반감 25% 이하 유지)",
+        rewardCr: 300,
+        rewardCry: 40,
+        check: (s) => s.opposition <= 25
+      },
+      {
+        id: "q_gwh_2500",
+        title: "광역 전력 달성 (누적 2,500 GWh)",
+        rewardCr: 500,
+        rewardCry: 60,
+        check: (s) => s.gwh >= 2500
+      }
     ];
 
     const state = {
@@ -869,10 +943,15 @@
       gwh: 0,
       temp: 315,
       risk: 0,
+      opposition: 35,
+      buffLv: 0,
+      gridBonusPct: 0,
       outPct: 55,
       coolPct: 70,
       rodPct: 45,
       skinIdx: 0,
+      unlockedSkins: ["cyber_blue", "eco_mint"],
+      claimedQuests: [],
       level: 1,
       seconds: 0,
       got45Reward: false,
@@ -894,6 +973,10 @@
       document.getElementById("log-list").innerHTML = state.logs
         .map((item) => `<div class="log-entry">${item}</div>`)
         .join("");
+    }
+
+    function getGenBuffRate() {
+      return 1 + state.buffLv * 0.15 + state.gridBonusPct / 100;
     }
 
     function syncSiteSelection() {
@@ -947,6 +1030,7 @@
       document.getElementById("lbl-gwh").textContent = c.gwh;
       document.getElementById("lbl-temp").textContent = c.temp;
       document.getElementById("lbl-risk").textContent = c.risk;
+      document.getElementById("lbl-opp").textContent = c.opp;
       document.getElementById("lbl-out").textContent = c.out;
       document.getElementById("lbl-cool").textContent = c.cool;
       document.getElementById("lbl-rod").textContent = c.rod;
@@ -970,6 +1054,72 @@
       });
     }
 
+    function renderSkins() {
+      const wrap = document.getElementById("skin-list");
+      wrap.innerHTML = SKINS.map((sk, idx) => {
+        const owned = sk.unlocked || state.unlockedSkins.includes(sk.id);
+        const active = state.skinIdx === idx;
+        if (owned) {
+          return `<button type="button" class="btn ${active ? "active" : ""}" data-skin-idx="${idx}">${active ? "✓ " : ""}${sk.label}</button>`;
+        }
+        return `<button type="button" class="btn" data-buy-skin="${idx}">${sk.label} 구매 (${sk.costCr} CR)</button>`;
+      }).join("");
+
+      wrap.querySelectorAll("[data-skin-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.skinIdx = Number(btn.dataset.skinIdx);
+          syncHud();
+        });
+      });
+
+      wrap.querySelectorAll("[data-buy-skin]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.buySkin);
+          const sk = SKINS[idx];
+          if (state.cr < sk.costCr) {
+            pushLog(`자금(${sk.costCr} CR)이 부족해 ${sk.label} 스킨을 구매할 수 없습니다.`);
+            return;
+          }
+          state.cr -= sk.costCr;
+          state.unlockedSkins.push(sk.id);
+          state.skinIdx = idx;
+          pushLog(`${sk.label} 스킨 구매 및 장착 완료 (-${sk.costCr} CR)`);
+          syncHud();
+        });
+      });
+    }
+
+    function renderQuests() {
+      const wrap = document.getElementById("quest-list");
+      wrap.innerHTML = QUESTS.map((q) => {
+        const claimed = state.claimedQuests.includes(q.id);
+        const done = q.check(state);
+        const btnLabel = claimed ? "수령 완료" : done ? "보상 받기" : "진행 중";
+        const disabled = claimed || !done;
+        return `
+          <div class="sub-box" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">${q.title}</div>
+              <div class="muted" style="font-size:0.78rem; margin-top:2px;">보상: +${q.rewardCr} CR, +${q.rewardCry} CRY</div>
+            </div>
+            <button type="button" class="btn ${done && !claimed ? "primary" : ""}" data-quest="${q.id}" ${disabled ? "disabled" : ""}>${btnLabel}</button>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-quest]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const q = QUESTS.find((item) => item.id === btn.dataset.quest);
+          if (!q || state.claimedQuests.includes(q.id) || !q.check(state)) return;
+          state.claimedQuests.push(q.id);
+          state.cr += q.rewardCr;
+          state.cry += q.rewardCry;
+          pushLog(`퀘스트 완료 [${q.title}] → +${q.rewardCr} CR, +${q.rewardCry} CRY`);
+          syncHud();
+        });
+      });
+    }
+
     function syncHud() {
       const site = SITES.find((s) => s.id === state.siteId) || SITES[0];
       const calYr = 2026 + state.yearStep - 1;
@@ -983,6 +1133,9 @@
       document.getElementById("val-gwh").textContent = Math.round(state.gwh).toLocaleString();
       document.getElementById("val-temp").textContent = `${Math.round(state.temp)}°C`;
       document.getElementById("val-risk").textContent = `${state.risk} / 4`;
+      const oppVal = document.getElementById("val-opp");
+      oppVal.textContent = `${Math.round(state.opposition)}%`;
+      oppVal.style.color = state.opposition < 15 ? "var(--rose)" : "var(--ink)";
 
       document.getElementById("txt-out").textContent = `${state.outPct}%`;
       document.getElementById("txt-cool").textContent = `${state.coolPct}%`;
@@ -990,18 +1143,22 @@
 
       document.getElementById("rod-pack").style.transform = `translateY(${(state.rodPct / 100) * 34}px)`;
 
-      const skin = SKINS[state.skinIdx];
+      const skin = SKINS[state.skinIdx] || SKINS[0];
       const core = document.getElementById("core-zone");
       core.setAttribute("fill", state.temp > 465 ? "#fb7185" : skin.hex);
       core.setAttribute("opacity", String(Math.min(0.86, 0.22 + state.outPct / 145)));
 
       document.getElementById("reactor-stage").classList.toggle("shake", state.temp > 475 || state.risk >= 2);
-      document.getElementById("skin-btn").textContent = `스킨: ${skin.label}`;
+      document.getElementById("buff-status-txt").textContent = `현재 크리스탈 발전량 버프: +${state.buffLv * 15}% (Lv.${state.buffLv})`;
+      document.getElementById("policy-status-txt").textContent = `주민 반감 10% 미만 시 파산 · 계통 투자 보너스: +${state.gridBonusPct}%`;
 
       const ms = [2500, 5000, 8500]
         .map((target) => `${target.toLocaleString()} GWh (${state.gwh >= target ? "완료" : "대기"})`)
         .join(" / ");
       document.getElementById("milestone-line").textContent = `마일스톤: ${ms}`;
+
+      renderSkins();
+      renderQuests();
     }
 
     function showModal(title, body, buttons) {
@@ -1028,17 +1185,42 @@
       const cool = state.coolPct * 2.4 + (state.level - 1) * 16;
       state.temp = Math.max(260, Math.min(620, 292 + heat - cool + (Math.random() * 14 - 7)));
 
-      const gen = Math.max(85, Math.round(state.outPct * (100 - state.rodPct * 0.42) * 1.48 * (1 + (state.level - 1) * 0.14)));
+      const gen = Math.max(
+        85,
+        Math.round(state.outPct * (100 - state.rodPct * 0.42) * 1.48 * (1 + (state.level - 1) * 0.14) * getGenBuffRate())
+      );
       state.gwh += gen;
       state.cr += Math.round(gen * 0.42);
       state.cry += state.temp >= 295 && state.temp <= 445 ? 25 : 10;
 
       if (state.temp > 485) {
         state.risk += cfg.riskStep;
-        pushLog(`고온 경고(${Math.round(state.temp)}°C) — 위험 누적 ${state.risk}/4`);
+        state.opposition = Math.min(100, state.opposition + 5);
+        pushLog(`고온 경고(${Math.round(state.temp)}°C) — 위험 누적 ${state.risk}/4, 주민 반감 +5%`);
       } else {
         state.risk = Math.max(0, state.risk - 1);
-        pushLog(`${gen} GWh 발전 완료 (온도 ${Math.round(state.temp)}°C)`);
+        state.opposition = Math.max(0, Math.min(100, state.opposition - 2));
+        pushLog(`${gen} GWh 발전 완료 (온도 ${Math.round(state.temp)}°C, 주민 반감 ${Math.round(state.opposition)}%)`);
+      }
+
+      if (state.opposition < 10) {
+        syncHud();
+        showModal(
+          "주민 반감 10% 미만 — 프로젝트 파산!",
+          `주변 지역 주민 반감이 ${Math.round(state.opposition)}%로 떨어지며 지역 갈등·사업 철수 압박이 한계에 달해 파산했습니다.`,
+          [
+            { label: "새 설정으로 시작", kind: "primary", action: () => gotoScreen("main-screen") },
+            {
+              label: "상생 사업 긴급 복구 (반감 22%)",
+              action: () => {
+                state.opposition = 22;
+                pushLog("긴급 지역 조정으로 주민 반감을 22%로 복구했습니다.");
+                syncHud();
+              }
+            }
+          ]
+        );
+        return;
       }
 
       if (state.risk >= 4) {
@@ -1071,7 +1253,7 @@
         syncHud();
         showModal(
           "설정 기간 운영 완료!",
-          `${state.company}의 ${state.years}년 운영이 끝났습니다. 누적 발전 ${state.gwh.toLocaleString()} GWh, 보유 자금 ${Math.round(state.cr).toLocaleString()} CR입니다.`,
+          `${state.company}의 ${state.years}년 운영이 끝났습니다. 누적 발전 ${state.gwh.toLocaleString()} GWh, 보유 자금 ${Math.round(state.cr).toLocaleString()} CR, 크리스탈 ${Math.round(state.cry).toLocaleString()} CRY입니다.`,
           [
             { label: "새 설정으로 시작", kind: "primary", action: () => gotoScreen("main-screen") },
             { label: "5년 연장", action: () => { state.years += 5; state.yearStep += 1; syncHud(); } }
@@ -1240,6 +1422,13 @@
       state.gwh = 0;
       state.temp = 315;
       state.risk = 0;
+      state.opposition = 35;
+      state.buffLv = 0;
+      state.gridBonusPct = 0;
+      state.skinIdx = 0;
+      state.unlockedSkins = ["cyber_blue", "eco_mint"];
+      state.claimedQuests = [];
+      state.level = 1;
       state.seconds = 0;
       state.got45Reward = false;
       state.hiddenDone = false;
@@ -1267,8 +1456,48 @@
       syncHud();
     });
 
-    document.getElementById("skin-btn").addEventListener("click", () => {
-      state.skinIdx = (state.skinIdx + 1) % SKINS.length;
+    document.getElementById("buy-cry-btn").addEventListener("click", () => {
+      if (state.cr < 250) {
+        pushLog("자금(250 CR)이 부족해 크리스탈을 교환할 수 없습니다.");
+        return;
+      }
+      state.cr -= 250;
+      state.cry += 20;
+      pushLog("상점 교환 완료: -250 CR → +20 CRY");
+      syncHud();
+    });
+
+    document.getElementById("buy-buff-btn").addEventListener("click", () => {
+      if (state.cry < 30) {
+        pushLog("크리스탈(30 CRY)이 부족해 발전량 버프를 강화할 수 없습니다.");
+        return;
+      }
+      state.cry -= 30;
+      state.buffLv += 1;
+      pushLog(`크리스탈 발전량 버프 강화! (Lv.${state.buffLv}, 총 +${state.buffLv * 15}%)`);
+      syncHud();
+    });
+
+    document.getElementById("policy-welfare-btn").addEventListener("click", () => {
+      if (state.cr < 200) {
+        pushLog("자금(200 CR)이 부족해 지역 상생 사업을 진행할 수 없습니다.");
+        return;
+      }
+      state.cr -= 200;
+      state.opposition = Math.max(0, state.opposition - 10);
+      pushLog(`지역 상생 사업 집행 (-200 CR, 주민 반감 ${Math.round(state.opposition)}%)`);
+      syncHud();
+    });
+
+    document.getElementById("policy-grid-btn").addEventListener("click", () => {
+      if (state.cr < 250) {
+        pushLog("자금(250 CR)이 부족해 전력 계통 투자를 진행할 수 없습니다.");
+        return;
+      }
+      state.cr -= 250;
+      state.gridBonusPct += 12;
+      state.opposition = Math.min(100, state.opposition + 6);
+      pushLog(`전력 계통 투자 완료 (-250 CR, 발전 +12%, 주민 반감 ${Math.round(state.opposition)}%)`);
       syncHud();
     });
 
@@ -1286,14 +1515,15 @@
     document.getElementById("dilemma-btn").addEventListener("click", () => {
       const opts = [
         {
-          label: "안전 점검 강화 (-150 CR, +30 CRY)",
+          label: "안전 점검 강화 (-150 CR, +30 CRY, 반감 -4%)",
           kind: "primary",
           action: () => {
             if (state.cr >= 150) {
               state.cr -= 150;
               state.cry += 30;
               state.risk = Math.max(0, state.risk - 1);
-              pushLog("안전 점검 완료: 위험 감소 및 +30 CRY");
+              state.opposition = Math.max(0, state.opposition - 4);
+              pushLog("안전 점검 완료: 위험·반감 감소 및 +30 CRY");
             } else {
               pushLog("자금이 부족해 안전 점검을 취소했습니다.");
             }
@@ -1301,10 +1531,11 @@
           }
         },
         {
-          label: "전력 계통 연계 (+250 CR, 온도 +15°C)",
+          label: "전력 계통 연계 (+250 CR, 온도 +15°C, 반감 +4%)",
           action: () => {
             state.cr += 250;
             state.temp = Math.min(620, state.temp + 15);
+            state.opposition = Math.min(100, state.opposition + 4);
             pushLog("전력 계통 연계 체결 (+250 CR)");
             syncHud();
           }
@@ -1314,11 +1545,12 @@
       if (state.gwh >= 2500 && !state.hiddenDone) {
         state.hiddenDone = true;
         opts.push({
-          label: "히든 시나리오: 초안전 모듈 해금 (+100 CRY)",
+          label: "히든 시나리오: 초안전 모듈 해금 (+100 CRY, 반감 -8%)",
           kind: "primary",
           action: () => {
             state.cry += 100;
             state.level += 1;
+            state.opposition = Math.max(0, state.opposition - 8);
             pushLog("히든 시나리오 해금! 초안전 모듈 활성화");
             syncHud();
           }
