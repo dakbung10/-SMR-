@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나도 SMR 관리자! - 소형모듈원전 운영 시뮬레이터</title>
+  <meta name="description" content="부지를 선택하고 5~100년 동안 소형모듈원전(SMR)을 안전하고 효율적으로 운영하는 시뮬레이션 게임입니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="나도 SMR 관리자!" />
+  <meta property="og:description" content="부지 선택, 연차 운영, 로고 스튜디오, 이슈 대응까지 직접 해보는 SMR 운영 시뮬레이터" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="나도 SMR 관리자!" />
+  <meta name="twitter:description" content="소형모듈원전(SMR)을 직접 운영하며 발전량과 안전을 관리해 보세요." />
+  <style>
+    :root {
+      --bg: #08121e;
+      --panel: #102236;
+      --panel-2: #162e49;
+      --ink: #eef6ff;
+      --muted: #93b2d1;
+      --accent: #22d3ee;
+      --accent-2: #4ade80;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --border: rgba(147, 178, 209, 0.22);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Hiragino Sans", sans-serif;
+      background: radial-gradient(circle at top, #132c47 0%, var(--bg) 62%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Loading Screen */
+    #loading-screen {
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+    }
+
+    .game-title {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .loader-core {
+      width: 116px;
+      height: 116px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #163757, #0b1c2e);
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 3px dashed rgba(34, 211, 238, 0.65);
+      animation: spin 4.5s linear infinite;
+    }
+
+    .core-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #a5f3fc 0%, #22d3ee 60%, #0284c7 100%);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.9);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .progress-wrap {
+      width: min(360px, 86vw);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.16s ease;
+    }
+
+    /* Top Bar & Layout */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(8, 18, 30, 0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
