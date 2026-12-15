@@ -372,6 +372,16 @@
       touch-action: none;
     }
 
+    .mini-logo-square {
+      width: 180px;
+      height: 180px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background: #071423;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
     .swatch {
       width: 26px;
       height: 26px;
@@ -684,7 +694,7 @@
             <div id="milestone-line" class="muted" style="margin-bottom:14px;">마일스톤: 2,500 / 5,000 / 8,500 GWh</div>
 
             <h4 style="margin:0 0 8px 0;">기업 로고 미리보기</h4>
-            <canvas id="mini-logo-canvas" class="logo-pad" width="380" height="144" style="height:144px; max-width:100%;"></canvas>
+            <canvas id="mini-logo-canvas" class="mini-logo-square" width="180" height="180"></canvas>
           </div>
 
           <div id="tab-daily" class="sim-tab" style="display:none;">
@@ -1084,7 +1094,12 @@
       miniCtx.clearRect(0, 0, miniPad.width, miniPad.height);
       miniCtx.fillStyle = "#071423";
       miniCtx.fillRect(0, 0, miniPad.width, miniPad.height);
-      miniCtx.drawImage(pad, 0, 0, miniPad.width, miniPad.height);
+      const scale = Math.min(miniPad.width / pad.width, miniPad.height / pad.height);
+      const dw = pad.width * scale;
+      const dh = pad.height * scale;
+      const dx = (miniPad.width - dw) / 2;
+      const dy = (miniPad.height - dh) / 2;
+      miniCtx.drawImage(pad, dx, dy, dw, dh);
     }
 
     function paintPreset(variant) {
