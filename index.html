@@ -915,7 +915,7 @@
 
           <div id="tab-sites" class="sim-tab" style="display:none;">
             <h3 style="margin:0 0 6px 0;">계정 로그인 & 다중 부지 저장</h3>
-            <p class="muted" style="margin:0 0 12px 0;">계정 ID를 설정하고 여러 부지 슬롯에 현재 SMR 건설·운영 상태를 저장하거나 불러올 수 있습니다.</p>
+            <p class="muted" style="margin:0 0 12px 0;">계정 ID를 설정하고 부지를 저장·불러오기할 수 있습니다. 부지를 선택한 뒤 <strong>지우기</strong> 버튼으로 삭제하세요.</p>
 
             <div class="sub-box">
               <div class="row">
@@ -923,6 +923,16 @@
                 <button id="sim-login-btn" class="btn primary">계정 적용</button>
               </div>
               <div id="sim-user-info" class="muted" style="margin-top:6px;">현재 프로필: 게스트</div>
+            </div>
+
+            <div class="sub-box">
+              <div class="row" style="justify-content:space-between;">
+                <span id="selected-slot-status" class="muted">선택된 부지: 없음</span>
+                <div class="row">
+                  <button type="button" class="btn" id="clear-slot-selection-btn">선택 해제</button>
+                  <button type="button" class="btn danger" id="delete-selected-slot-btn" disabled>지우기</button>
+                </div>
+              </div>
             </div>
 
             <div id="site-slots-list" style="display:grid; gap:10px;"></div>
@@ -1189,6 +1199,8 @@
       logs: []
     };
 
+    let selectedSlotIndex = null;
+
     /* ==================== WEB AUDIO BGM & SFX ==================== */
     const AudioEngine = {
       ctx: null,
@@ -1438,9 +1450,30 @@
     function deleteSlot(slotIndex) {
       const slots = readUserSlots(state.user);
       if (!slots[slotIndex]) return;
+      const removedName = slots[slotIndex].slotName || `부지 #${slotIndex + 1}`;
       slots[slotIndex] = null;
       writeUserSlots(state.user, slots);
+      if (selectedSlotIndex === slotIndex) {
+        selectedSlotIndex = null;
+      }
+      pushLog(`[${state.user}] '${removedName}' 부지 삭제 완료`);
       renderSiteSlots();
+    }
+
+    function syncSelectedSlotToolbar() {
+      const slots = readUserSlots(state.user);
+      const statusEl = document.getElementById("selected-slot-status");
+      const delBtn = document.getElementById("delete-selected-slot-btn");
+
+      if (selectedSlotIndex !== null && slots[selectedSlotIndex]?.snapshot) {
+        const name = slots[selectedSlotIndex].slotName || `부지 #${selectedSlotIndex + 1}`;
+        if (statusEl) statusEl.textContent = `선택된 부지: ${name}`;
+        if (delBtn) delBtn.disabled = false;
+      } else {
+        selectedSlotIndex = null;
+        if (statusEl) statusEl.textContent = "선택된 부지: 없음";
+        if (delBtn) delBtn.disabled = true;
+      }
     }
 
     function renderSiteSlots() {
@@ -1455,14 +1488,15 @@
       let html = "";
       for (let i = 0; i < totalSlots; i++) {
         const s = slots[i];
+        const isSelected = selectedSlotIndex === i;
         if (s && s.snapshot) {
           const sp = s.snapshot;
           const calYr = 2026 + (sp.yearStep || 1) - 1;
           html += `
-            <div class="sub-box" style="margin-bottom:0;">
+            <div class="sub-box" data-select-slot="${i}" style="margin-bottom:0; cursor:pointer; ${isSelected ? "border-color: var(--cyan); background: rgba(34, 211, 238, 0.14);" : ""}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <div>
-                  <strong>${s.slotName}</strong> · <span class="muted">${sp.company} (${calYr}년)</span>
+                  <strong>${isSelected ? "✓ " : ""}${s.slotName}</strong> · <span class="muted">${sp.company} (${calYr}년)</span>
                   <div class="muted" style="font-size:0.78rem; margin-top:2px;">
                     자금 ${Math.round(sp.cr).toLocaleString()} CR · 경고 ${Math.round(sp.warnPct || 0)}% · 호감 ${Math.round(sp.favor)}% · 저장: ${sp.savedAt || "-"}
                   </div>
@@ -1470,7 +1504,6 @@
                 <div class="row">
                   <button type="button" class="btn primary" data-load-slot="${i}">불러오기</button>
                   <button type="button" class="btn" data-save-slot="${i}">덮어쓰기</button>
-                  <button type="button" class="btn danger" data-del-slot="${i}">삭제</button>
                 </div>
               </div>
             </div>
@@ -1490,21 +1523,38 @@
       }
       if (wrap) {
         wrap.innerHTML = html;
+        wrap.querySelectorAll("[data-select-slot]").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            if (e.target.closest("button")) return;
+            const idx = Number(card.dataset.selectSlot);
+            selectedSlotIndex = selectedSlotIndex === idx ? null : idx;
+            renderSiteSlots();
+          });
+        });
         wrap.querySelectorAll("[data-save-slot]").forEach((btn) => {
           btn.addEventListener("click", () => saveToSlot(Number(btn.dataset.saveSlot)));
         });
         wrap.querySelectorAll("[data-load-slot]").forEach((btn) => {
           btn.addEventListener("click", () => loadFromSlot(Number(btn.dataset.loadSlot)));
         });
-        wrap.querySelectorAll("[data-del-slot]").forEach((btn) => {
-          btn.addEventListener("click", () => deleteSlot(Number(btn.dataset.delSlot)));
-        });
       }
+      syncSelectedSlotToolbar();
     }
+
+    document.getElementById("clear-slot-selection-btn").addEventListener("click", () => {
+      selectedSlotIndex = null;
+      renderSiteSlots();
+    });
+
+    document.getElementById("delete-selected-slot-btn").addEventListener("click", () => {
+      if (selectedSlotIndex === null) return;
+      deleteSlot(selectedSlotIndex);
+    });
 
     function setActiveUser(newName) {
       const cleaned = (newName || "").trim() || "게스트";
       state.user = cleaned;
+      selectedSlotIndex = null;
       localStorage.setItem("smr_active_user", cleaned);
       document.getElementById("main-user-badge").textContent = `프로필: ${cleaned}`;
       document.getElementById("hud-user").textContent = `프로필: ${cleaned}`;
@@ -2265,6 +2315,7 @@
       state.got45Reward = false;
       state.hiddenDone = false;
       state.logs = [];
+      selectedSlotIndex = null;
       syncMiniLogo();
       pushLog(`${state.company} (${state.years}년·난이도 ${cfg.label[state.lang]}) 운영 시작 · 프로필 ${state.user}`);
       gotoScreen("sim-screen");
