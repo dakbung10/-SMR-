@@ -371,9 +371,13 @@
     #map-blast-group {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.15s ease;
     }
     #map-blast-group.is-playing {
+      opacity: 1;
+    }
+    #map-blast-group.is-playing .blast-wave,
+    #map-blast-group.is-playing .blast-fire,
+    #map-blast-group.is-playing .blast-smoke {
       opacity: 1;
     }
     .blast-wave {
@@ -1805,9 +1809,8 @@
       if (!group) return;
 
       if (group._rafId) cancelAnimationFrame(group._rafId);
-      clearTimeout(group._endTimer);
-
       group.classList.add("is-playing");
+      group.style.opacity = "1";
 
       const duration = isIncident ? 1100 : 1700;
       const start = performance.now();
@@ -1818,36 +1821,35 @@
 
         if (outerRing) {
           outerRing.setAttribute("r", String(16 + easeOut * 78));
-          outerRing.setAttribute("opacity", String(Math.max(0, (1 - t) * 0.9)));
+          outerRing.setAttribute("opacity", String(Math.max(0.01, (1 - t) * 0.9)));
         }
         if (innerRing) {
           innerRing.setAttribute("r", String(12 + easeOut * 54));
-          innerRing.setAttribute("opacity", String(Math.max(0, (1 - t * 1.15) * 0.95)));
+          innerRing.setAttribute("opacity", String(Math.max(0.01, (1 - t * 1.15) * 0.95)));
         }
         if (fireball) {
-          const scale = isIncident ? 0.6 + easeOut * 1.1 : 0.7 + easeOut * 1.9;
-          fireball.setAttribute("transform", `scale(${scale.toFixed(2)}) translate(0, ${(-easeOut * 10).toFixed(1)})`);
-          fireball.setAttribute("opacity", String(t < 0.75 ? 0.95 : Math.max(0, (1 - (t - 0.75) / 0.25) * 0.95)));
+          const scale = isIncident ? 0.65 + easeOut * 1.05 : 0.75 + easeOut * 1.85;
+          const lift = (-easeOut * 10).toFixed(1);
+          fireball.setAttribute("transform", `translate(0, ${lift}) scale(${scale.toFixed(2)})`);
+          fireball.setAttribute("opacity", String(t < 0.75 ? 0.95 : Math.max(0.01, (1 - (t - 0.75) / 0.25) * 0.95)));
         }
         if (flash) {
-          const flashAlpha = t < 0.25 ? 1 - t * 2 : Math.max(0, (1 - t) * 0.5);
+          const flashAlpha = t < 0.25 ? 1 - t * 2 : Math.max(0.01, (1 - t) * 0.5);
           flash.setAttribute("r", String(10 + t * 28));
           flash.setAttribute("opacity", String(flashAlpha));
         }
         if (smoke) {
-          smoke.setAttribute("transform", `scale(${(0.8 + easeOut * 1.6).toFixed(2)}) translate(0, ${(-easeOut * 22).toFixed(1)})`);
-          smoke.setAttribute("opacity", String(t < 0.2 ? t * 3.5 : Math.max(0, (1 - (t - 0.2) / 0.8) * 0.75)));
+          const scale = (0.85 + easeOut * 1.55).toFixed(2);
+          const lift = (-easeOut * 22).toFixed(1);
+          smoke.setAttribute("transform", `translate(0, ${lift}) scale(${scale})`);
+          smoke.setAttribute("opacity", String(t < 0.2 ? Math.max(0.1, t * 3.5) : Math.max(0.01, (1 - (t - 0.2) / 0.8) * 0.75)));
         }
 
         if (t < 1) {
           group._rafId = requestAnimationFrame(tick);
         } else {
           group.classList.remove("is-playing");
-          if (outerRing) outerRing.setAttribute("opacity", "0");
-          if (innerRing) innerRing.setAttribute("opacity", "0");
-          if (fireball) fireball.setAttribute("opacity", "0");
-          if (flash) flash.setAttribute("opacity", "0");
-          if (smoke) smoke.setAttribute("opacity", "0");
+          group.style.opacity = "0";
         }
       }
 
