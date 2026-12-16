@@ -343,7 +343,7 @@
       100% { transform: translateY(-44px); opacity: 0; }
     }
 
-    /* 상공 조감 뷰 프레임 & 반복 재생 폭발/사고 이펙트 */
+    /* 상공 조감 뷰 프레임 & 100% 경고/미리보기 전용 폭발 이펙트 */
     .aerial-frame {
       border-radius: 14px;
       overflow: hidden;
@@ -353,9 +353,6 @@
     }
     .aerial-frame.map-tremor {
       animation: mapMildShake 0.28s ease-in-out 5;
-    }
-    .aerial-frame.map-incident-tremor {
-      animation: mapMildShake 0.24s ease-in-out 2;
     }
     @keyframes mapMildShake {
       0%, 100% { transform: translate(0, 0); }
@@ -813,7 +810,7 @@
             <canvas id="mini-logo-canvas" class="mini-logo-square" width="180" height="180"></canvas>
           </div>
 
-          <!-- 상공 뷰 + 반복 재생 지도 폭발/사고 통합 탭 -->
+          <!-- 상공 뷰 + 경고 100% / 미리보기 전용 지도 폭발 탭 -->
           <div id="tab-aerial" class="sim-tab" style="display:none;">
             <div class="row" style="justify-content:space-between; margin-bottom:10px;">
               <div>
@@ -884,7 +881,7 @@
                   <text x="0" y="30" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">SMR 부지</text>
                 </g>
 
-                <!-- 지도 내부 반복 재생 폭발/사고 이펙트 & 라벨 -->
+                <!-- 경고 100% 및 폭발 미리보기 전용 지도 폭발 이펙트 -->
                 <g id="map-blast-group" transform="translate(253, 132)">
                   <circle id="map-blast-shock-outer" class="blast-wave" cx="0" cy="0" r="16" stroke="rgba(253, 186, 116, 0.85)" stroke-width="2.2" />
                   <circle id="map-blast-shock-inner" class="blast-wave" cx="0" cy="0" r="12" stroke="rgba(254, 240, 138, 0.92)" stroke-width="2.5" />
@@ -907,7 +904,7 @@
             <div class="sub-box" style="margin-bottom:0;">
               <div style="font-weight:700; margin-bottom:6px;">재난·경고 제어 (0~100% 범위, 안전 운전 시 감소)</div>
               <div id="aerial-summary-txt" class="muted" style="font-size:0.84rem; margin-bottom:10px; line-height:1.5;">
-                현재 경고 0% · 경고가 100%에 도달하면 지도에서 폭발 연출이 재생됩니다.
+                현재 경고 0% · 경고가 100%에 도달하거나 미리보기를 누를 때만 지도 폭발이 재생됩니다.
               </div>
               <div class="row">
                 <button type="button" class="btn" id="aerial-cool-btn">방열·감압 조치 (-180 CR, 경고 -15%)</button>
@@ -960,7 +957,7 @@
             <div class="sub-box">
               <div style="font-weight:700; margin-bottom:6px;">경고 시스템 안내</div>
               <div class="muted" style="font-size:0.84rem; line-height:1.5;">
-                경고 수치는 0~100% 범위에서 변하며, 온도와 출력을 안정적으로 유지하면 매년 경고 수치가 조금씩 낮아집니다. 사고 발생 시 지도 이펙트가 재생되며, 100% 도달 시 폭발 연출 후 잠시 뒤 복구/홈 모달이 나타납니다.
+                경고 수치는 0~100% 범위에서 변하며, 안전 운전 시 조금씩 낮아집니다. 폭발 이펙트는 경고가 100%에 도달할 때와 지도 폭발 미리보기를 누를 때만 재생됩니다.
               </div>
             </div>
           </div>
@@ -1223,10 +1220,6 @@
         gain.connect(ctx.destination);
         osc.start(now);
         osc.stop(now + duration + 0.02);
-      },
-      playWarningBeep() {
-        this.playTone(740, 0.14, "sawtooth", 0.18, 0);
-        this.playTone(580, 0.16, "sawtooth", 0.18, 0.16);
       },
       playExplosion() {
         if (!state.sfxEnabled) return;
@@ -1786,9 +1779,8 @@
       }
     }
 
-    function triggerMapExplosion(options = {}) {
-      const isIncident = Boolean(options.incident);
-      const labelText = options.labelText || (isIncident ? `사고 ${Math.round(state.warnPct)}%` : "폭발 100%");
+    /* 경고 100% 도달 시 또는 지도 폭발 미리보기 버튼 클릭 시에만 호출됩니다. */
+    function triggerMapExplosion(labelText = "폭발 100%") {
       const frame = document.getElementById("aerial-frame");
       const group = document.getElementById("map-blast-group");
       const labelEl = document.getElementById("map-blast-label");
@@ -1801,9 +1793,9 @@
       if (labelEl) labelEl.textContent = labelText;
 
       if (frame) {
-        frame.classList.remove("map-tremor", "map-incident-tremor");
+        frame.classList.remove("map-tremor");
         void frame.offsetWidth;
-        frame.classList.add(isIncident ? "map-incident-tremor" : "map-tremor");
+        frame.classList.add("map-tremor");
       }
 
       if (!group) return;
@@ -1812,7 +1804,7 @@
       group.classList.add("is-playing");
       group.style.opacity = "1";
 
-      const duration = isIncident ? 1100 : 1700;
+      const duration = 1700;
       const start = performance.now();
 
       function tick(now) {
@@ -1828,7 +1820,7 @@
           innerRing.setAttribute("opacity", String(Math.max(0.01, (1 - t * 1.15) * 0.95)));
         }
         if (fireball) {
-          const scale = isIncident ? 0.65 + easeOut * 1.05 : 0.75 + easeOut * 1.85;
+          const scale = 0.75 + easeOut * 1.85;
           const lift = (-easeOut * 10).toFixed(1);
           fireball.setAttribute("transform", `translate(0, ${lift}) scale(${scale.toFixed(2)})`);
           fireball.setAttribute("opacity", String(t < 0.75 ? 0.95 : Math.max(0.01, (1 - (t - 0.75) / 0.25) * 0.95)));
@@ -1854,9 +1846,7 @@
       }
 
       group._rafId = requestAnimationFrame(tick);
-
-      if (isIncident) AudioEngine.playWarningBeep();
-      else AudioEngine.playExplosion();
+      AudioEngine.playExplosion();
     }
 
     function updateTimerHud() {
@@ -1973,7 +1963,7 @@
         state.warnPct = Math.min(100, state.warnPct + extra);
         state.favor = Math.max(0, Math.min(100, state.favor - 5));
         pushLog(
-          `${gen} GWh 발전 (수익 ${revenue} CR - 유지비 ${cfg.upkeep} CR = ${netCr >= 0 ? "+" : ""}${netCr} CR) · 사고 발생! 경고 +${extra}% → ${Math.round(state.warnPct)}%`
+          `${gen} GWh 발전 (수익 ${revenue} CR - 유지비 ${cfg.upkeep} CR = ${netCr >= 0 ? "+" : ""}${netCr} CR) · 경고 상승! 경고 +${extra}% → ${Math.round(state.warnPct)}%`
         );
       } else if (state.temp <= 430 && state.outPct <= 100 && state.coolPct >= 65 && state.warnPct > 0) {
         const drop = state.coolPct >= 80 ? 8 : 5;
@@ -1990,7 +1980,6 @@
 
       if (state.favor < 10) {
         syncHud();
-        triggerMapExplosion({ incident: true, labelText: "지지 붕괴" });
         setTimeout(() => {
           showModal(
             "주민 호감 10% 미만 — 프로젝트 파산!",
@@ -2015,7 +2004,7 @@
         state.warnPct = 100;
         switchToAerialTab();
         syncHud();
-        triggerMapExplosion({ incident: false, labelText: "폭발 100%" });
+        triggerMapExplosion("폭발 100%");
         setTimeout(() => {
           showModal(
             "누적 경고 100% — 지도 폭발 발생!",
@@ -2040,11 +2029,6 @@
           );
         }, 1950);
         return;
-      }
-
-      if (incidentOccurred) {
-        syncHud();
-        triggerMapExplosion({ incident: true, labelText: `사고 ${Math.round(state.warnPct)}%` });
       }
 
       if (state.yearStep >= state.years) {
@@ -2255,7 +2239,7 @@
     });
 
     document.getElementById("aerial-test-blast-btn").addEventListener("click", () => {
-      triggerMapExplosion({ incident: false, labelText: "폭발 100%" });
+      triggerMapExplosion("폭발 100%");
       pushLog("지도 내 폭발 이펙트 미리보기 재생");
     });
 
@@ -2397,7 +2381,6 @@
             state.temp = Math.min(620, state.temp + 15);
             state.warnPct = Math.min(100, state.warnPct + 8);
             state.favor = Math.max(0, state.favor - 4);
-            triggerMapExplosion({ incident: true, labelText: `계통 사고 ${Math.round(state.warnPct)}%` });
             pushLog("전력 계통 연계 체결 (+120 CR, 경고 +8%, 호감 -4%)");
             syncHud();
           }
