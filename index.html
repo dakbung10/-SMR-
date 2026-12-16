@@ -343,7 +343,7 @@
       100% { transform: translateY(-44px); opacity: 0; }
     }
 
-    /* 상공 조감 뷰 프레임 & 현실형 지도 폭발/사고 이펙트 */
+    /* 상공 조감 뷰 프레임 & 반복 재생 폭발/사고 이펙트 */
     .aerial-frame {
       border-radius: 14px;
       overflow: hidden;
@@ -371,71 +371,20 @@
     #map-blast-group {
       opacity: 0;
       pointer-events: none;
+      transition: opacity 0.15s ease;
     }
-    #map-blast-group.active {
-      animation: blastGroupLifecycle 1.85s ease-out forwards;
+    #map-blast-group.is-playing {
+      opacity: 1;
     }
-    #map-blast-group.incident {
-      animation: incidentGroupLifecycle 1.25s ease-out forwards;
+    .blast-wave {
+      fill: none;
+      opacity: 0;
     }
-    #map-blast-shock-outer {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: shockOuterWave 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .blast-fire {
+      opacity: 0;
     }
-    #map-blast-shock-inner {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: shockInnerWave 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    #map-blast-fireball {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: fireballPlume 1.75s ease-out forwards;
-    }
-    #map-blast-flash {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: thermalFlash 0.65s ease-out forwards;
-    }
-    #map-blast-smoke {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: smokePlumeRise 1.85s ease-out forwards;
-    }
-    @keyframes shockOuterWave {
-      0% { transform: scale(0.2); opacity: 0.95; }
-      100% { transform: scale(3.5); opacity: 0; }
-    }
-    @keyframes shockInnerWave {
-      0% { transform: scale(0.25); opacity: 0.9; }
-      100% { transform: scale(2.65); opacity: 0; }
-    }
-    @keyframes thermalFlash {
-      0% { transform: scale(0.3); opacity: 1; }
-      45% { transform: scale(1.65); opacity: 0.88; }
-      100% { transform: scale(2.2); opacity: 0; }
-    }
-    @keyframes fireballPlume {
-      0% { transform: scale(0.25) translateY(4px); opacity: 0.96; }
-      35% { transform: scale(1.55) translateY(-6px); opacity: 0.92; }
-      75% { transform: scale(2.05) translateY(-13px); opacity: 0.55; }
-      100% { transform: scale(2.35) translateY(-18px); opacity: 0; }
-    }
-    @keyframes smokePlumeRise {
-      0% { transform: scale(0.45) translateY(2px); opacity: 0.15; }
-      35% { transform: scale(1.25) translateY(-10px); opacity: 0.72; }
-      100% { transform: scale(2.35) translateY(-28px); opacity: 0; }
-    }
-    @keyframes blastGroupLifecycle {
-      0% { opacity: 1; }
-      82% { opacity: 0.96; }
-      100% { opacity: 0; }
-    }
-    @keyframes incidentGroupLifecycle {
-      0% { opacity: 0.92; }
-      75% { opacity: 0.75; }
-      100% { opacity: 0; }
+    .blast-smoke {
+      opacity: 0;
     }
 
     .slider-block { margin-bottom: 14px; }
@@ -860,7 +809,7 @@
             <canvas id="mini-logo-canvas" class="mini-logo-square" width="180" height="180"></canvas>
           </div>
 
-          <!-- 상공 뷰 + 현실형 지도 폭발/사고 통합 탭 -->
+          <!-- 상공 뷰 + 반복 재생 지도 폭발/사고 통합 탭 -->
           <div id="tab-aerial" class="sim-tab" style="display:none;">
             <div class="row" style="justify-content:space-between; margin-bottom:10px;">
               <div>
@@ -931,21 +880,21 @@
                   <text x="0" y="30" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">SMR 부지</text>
                 </g>
 
-                <!-- 지도 내부 현실형 폭발/사고 이펙트 & 작은 라벨 -->
+                <!-- 지도 내부 반복 재생 폭발/사고 이펙트 & 라벨 -->
                 <g id="map-blast-group" transform="translate(253, 132)">
-                  <circle id="map-blast-shock-outer" cx="0" cy="0" r="24" fill="none" stroke="rgba(253, 186, 116, 0.72)" stroke-width="2.2" />
-                  <circle id="map-blast-shock-inner" cx="0" cy="0" r="19" fill="none" stroke="rgba(254, 240, 138, 0.85)" stroke-width="2.5" />
-                  <g id="map-blast-smoke">
+                  <circle id="map-blast-shock-outer" class="blast-wave" cx="0" cy="0" r="16" stroke="rgba(253, 186, 116, 0.85)" stroke-width="2.2" />
+                  <circle id="map-blast-shock-inner" class="blast-wave" cx="0" cy="0" r="12" stroke="rgba(254, 240, 138, 0.92)" stroke-width="2.5" />
+                  <g id="map-blast-smoke" class="blast-smoke">
                     <circle cx="-10" cy="-9" r="16" fill="url(#smokePlumeGrad)" />
                     <circle cx="11" cy="-11" r="15" fill="url(#smokePlumeGrad)" />
                     <circle cx="0" cy="-16" r="18" fill="url(#smokePlumeGrad)" />
                   </g>
-                  <g id="map-blast-fireball">
+                  <g id="map-blast-fireball" class="blast-fire">
                     <circle cx="0" cy="0" r="24" fill="url(#fireballGrad)" />
                     <circle cx="-7" cy="-5" r="13" fill="rgba(251, 146, 60, 0.78)" />
                     <circle cx="8" cy="-4" r="12" fill="rgba(239, 68, 68, 0.72)" />
                   </g>
-                  <circle id="map-blast-flash" cx="0" cy="0" r="13" fill="#fffbeb" opacity="0.92" />
+                  <circle id="map-blast-flash" class="blast-fire" cx="0" cy="0" r="13" fill="#fffbeb" opacity="0.92" />
                   <text id="map-blast-label" x="0" y="-26" text-anchor="middle" fill="#fef08a" font-size="9.5" font-weight="800">폭발 100%</text>
                 </g>
               </svg>
@@ -1839,6 +1788,11 @@
       const frame = document.getElementById("aerial-frame");
       const group = document.getElementById("map-blast-group");
       const labelEl = document.getElementById("map-blast-label");
+      const outerRing = document.getElementById("map-blast-shock-outer");
+      const innerRing = document.getElementById("map-blast-shock-inner");
+      const fireball = document.getElementById("map-blast-fireball");
+      const flash = document.getElementById("map-blast-flash");
+      const smoke = document.getElementById("map-blast-smoke");
 
       if (labelEl) labelEl.textContent = labelText;
 
@@ -1848,18 +1802,56 @@
         frame.classList.add(isIncident ? "map-incident-tremor" : "map-tremor");
       }
 
-      if (group) {
-        group.classList.remove("active", "incident");
-        const animTargets = group.querySelectorAll("circle, g");
-        animTargets.forEach((node) => {
-          node.style.animation = "none";
-        });
-        void group.offsetWidth;
-        animTargets.forEach((node) => {
-          node.style.animation = "";
-        });
-        group.classList.add(isIncident ? "incident" : "active");
+      if (!group) return;
+
+      if (group._rafId) cancelAnimationFrame(group._rafId);
+      clearTimeout(group._endTimer);
+
+      group.classList.add("is-playing");
+
+      const duration = isIncident ? 1100 : 1700;
+      const start = performance.now();
+
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const easeOut = 1 - Math.pow(1 - t, 3);
+
+        if (outerRing) {
+          outerRing.setAttribute("r", String(16 + easeOut * 78));
+          outerRing.setAttribute("opacity", String(Math.max(0, (1 - t) * 0.9)));
+        }
+        if (innerRing) {
+          innerRing.setAttribute("r", String(12 + easeOut * 54));
+          innerRing.setAttribute("opacity", String(Math.max(0, (1 - t * 1.15) * 0.95)));
+        }
+        if (fireball) {
+          const scale = isIncident ? 0.6 + easeOut * 1.1 : 0.7 + easeOut * 1.9;
+          fireball.setAttribute("transform", `scale(${scale.toFixed(2)}) translate(0, ${(-easeOut * 10).toFixed(1)})`);
+          fireball.setAttribute("opacity", String(t < 0.75 ? 0.95 : Math.max(0, (1 - (t - 0.75) / 0.25) * 0.95)));
+        }
+        if (flash) {
+          const flashAlpha = t < 0.25 ? 1 - t * 2 : Math.max(0, (1 - t) * 0.5);
+          flash.setAttribute("r", String(10 + t * 28));
+          flash.setAttribute("opacity", String(flashAlpha));
+        }
+        if (smoke) {
+          smoke.setAttribute("transform", `scale(${(0.8 + easeOut * 1.6).toFixed(2)}) translate(0, ${(-easeOut * 22).toFixed(1)})`);
+          smoke.setAttribute("opacity", String(t < 0.2 ? t * 3.5 : Math.max(0, (1 - (t - 0.2) / 0.8) * 0.75)));
+        }
+
+        if (t < 1) {
+          group._rafId = requestAnimationFrame(tick);
+        } else {
+          group.classList.remove("is-playing");
+          if (outerRing) outerRing.setAttribute("opacity", "0");
+          if (innerRing) innerRing.setAttribute("opacity", "0");
+          if (fireball) fireball.setAttribute("opacity", "0");
+          if (flash) flash.setAttribute("opacity", "0");
+          if (smoke) smoke.setAttribute("opacity", "0");
+        }
       }
+
+      group._rafId = requestAnimationFrame(tick);
 
       if (isIncident) AudioEngine.playWarningBeep();
       else AudioEngine.playExplosion();
