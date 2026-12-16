@@ -35,7 +35,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Hiragino Kaku Gothic ProN", sans-serif;
     }
 
-    button, input {
+    button, input, select {
       font-family: inherit;
       color: inherit;
     }
@@ -179,6 +179,11 @@
       border-color: rgba(251, 191, 36, 0.48);
       color: #fde68a;
     }
+    .btn.danger {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: rgba(251, 113, 133, 0.5);
+      color: #fecdd3;
+    }
     .btn.active {
       background: rgba(34, 211, 238, 0.22);
       border-color: var(--cyan);
@@ -299,6 +304,20 @@
     .kpi-label { font-size: 0.78rem; color: var(--muted); }
     .kpi-val { font-size: 1.22rem; font-weight: 800; margin-top: 4px; }
 
+    .warn-bar-wrap {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .warn-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--gold), var(--rose));
+      transition: width 0.25s ease;
+    }
+
     .stage {
       background: linear-gradient(180deg, #091a2d 0%, #050f1b 100%);
       border: 1px solid var(--line);
@@ -324,6 +343,56 @@
     @keyframes floatUp {
       0% { transform: translateY(0); opacity: 0.85; }
       100% { transform: translateY(-44px); opacity: 0; }
+    }
+
+    /* 폭발 애니메이션 오버레이 */
+    .explosion-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 237, 213, 0.95) 0%, rgba(251, 113, 133, 0.72) 38%, rgba(127, 29, 29, 0.88) 100%);
+      animation: blastShake 0.14s linear infinite;
+    }
+    .explosion-overlay.active {
+      display: flex;
+      animation: blastShake 0.14s linear infinite, blastFade 2.2s ease-out forwards;
+    }
+    .shockwave {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 8px solid #fef08a;
+      box-shadow: 0 0 80px #fb7185, inset 0 0 60px #fbbf24;
+      animation: shockExpand 1.35s ease-out forwards;
+    }
+    @keyframes shockExpand {
+      0% { transform: scale(0.2); opacity: 1; }
+      100% { transform: scale(4.8); opacity: 0; }
+    }
+    @keyframes blastShake {
+      0% { transform: translate(-8px, 6px); }
+      25% { transform: translate(9px, -7px); }
+      50% { transform: translate(-7px, -6px); }
+      75% { transform: translate(8px, 5px); }
+      100% { transform: translate(0, 0); }
+    }
+    @keyframes blastFade {
+      0% { opacity: 1; }
+      75% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+
+    .local-map-svg {
+      width: 100%;
+      max-height: 225px;
+      border-radius: 12px;
+      background: #061524;
+      border: 1px solid var(--line);
+      display: block;
     }
 
     .slider-block { margin-bottom: 14px; }
@@ -419,7 +488,7 @@
     .modal-bg.open { display: flex; }
 
     .modal-box {
-      width: min(540px, 100%);
+      width: min(560px, 100%);
       background: var(--bg-1);
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -427,6 +496,8 @@
       display: grid;
       gap: 14px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -441,6 +512,11 @@
   </style>
 </head>
 <body>
+
+  <!-- 100% 경고 폭발 오버레이 -->
+  <div id="explosion-overlay" class="explosion-overlay" aria-hidden="true">
+    <div class="shockwave"></div>
+  </div>
 
   <!-- 1. LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
@@ -463,11 +539,15 @@
       <div class="brand-group">
         <span class="badge">SMR SIM</span>
         <strong>나도 SMR 관리자!</strong>
+        <span id="main-user-badge" class="tag">계정: 게스트</span>
       </div>
-      <div class="row" id="lang-group">
-        <button class="btn active" data-lang="ko">한국어</button>
-        <button class="btn" data-lang="en">English</button>
-        <button class="btn" data-lang="jp">日本語</button>
+      <div class="row">
+        <button id="open-auth-btn" class="btn">로그인 / 부지 저장</button>
+        <div class="row" id="lang-group">
+          <button class="btn active" data-lang="ko">한국어</button>
+          <button class="btn" data-lang="en">English</button>
+          <button class="btn" data-lang="jp">日本語</button>
+        </div>
       </div>
     </header>
 
@@ -557,7 +637,7 @@
           <span class="muted" id="ui-start-yr">2026년 시작</span>
         </div>
 
-        <div style="margin-top:18px; display:flex; justify-content:flex-end;">
+        <div style="margin-top:18px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
           <button id="start-btn" class="btn primary" style="padding:12px 24px; font-size:1rem;">운영 시작</button>
         </div>
       </div>
@@ -591,11 +671,11 @@
         <div class="panel">
           <h3 id="ui-rules-heading" style="margin:0 0 10px 0;">운영 핵심 규칙</h3>
           <ul id="ui-rules-list" style="margin:0; padding-left:18px; line-height:1.65; color:var(--muted); font-size:0.92rem;">
-            <li>난이도(상/중/하)에 따라 초기 자원, 열 발생, 위험 누적 속도가 달라집니다.</li>
-            <li>위험도가 한계까지 누적되면 과열 사고 연출 후 현 상태 재도전을 선택할 수 있습니다.</li>
+            <li>크레딧 수입이 축소되고 고정 유지비가 적용되어, 무리한 운전 시 적자가 쌓입니다.</li>
+            <li>경고 수치는 0~100%로 누적되며, 안전해져도 자동으로 초기화되지 않고 100% 도달 시 폭발합니다.</li>
             <li>주민 호감이 65%에서 시작하며, 10% 미만으로 떨어지면 지역 지지 붕괴로 파산합니다.</li>
-            <li>상점에서 1,000 CR당 30 CRY로 교환하고, 크리스탈(20 CRY)로 발전량 버프를 강화하세요.</li>
-            <li>2,500 / 5,000 / 8,500 GWh 마일스톤, 45초 체류 보상, 일일 보상, 퀘스트, 히든 시나리오를 공략하세요.</li>
+            <li>체류 시간 10분(600초) 경과 시마다 +250 CR 보너스가 지급됩니다.</li>
+            <li>로그인 및 다중 부지 저장으로 여러 부지에 SMR을 건설·관리할 수 있습니다.</li>
           </ul>
         </div>
       </div>
@@ -608,13 +688,15 @@
       <div class="brand-group">
         <button id="home-btn" class="btn">홈</button>
         <strong>나도 SMR 관리자!</strong>
+        <span id="hud-user" class="tag">계정: 게스트</span>
         <span id="hud-company" class="tag">넥스트코어 SMR</span>
         <span id="hud-diff" class="tag">난이도: 중</span>
         <span id="hud-site" class="tag">동해·한반도</span>
         <span id="hud-year" class="tag">2026년 (1/10년)</span>
       </div>
       <div class="row">
-        <span id="hud-timer" class="tag">체류: 0s</span>
+        <span id="hud-timer" class="tag">체류: 00:00 (10분 보상까지 10:00)</span>
+        <button id="save-slot-quick-btn" class="btn">부지 저장</button>
         <button id="step-year-btn" class="btn primary">1년 진행</button>
         <button id="dilemma-btn" class="btn warn">이슈 & 시나리오</button>
       </div>
@@ -639,8 +721,11 @@
           <div id="val-temp" class="kpi-val">315°C</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" id="lbl-risk">위험 누적</div>
-          <div id="val-risk" class="kpi-val">0 / 4</div>
+          <div class="kpi-label" id="lbl-risk">누적 경고 (%)</div>
+          <div id="val-risk" class="kpi-val">0%</div>
+          <div class="warn-bar-wrap">
+            <div id="warn-bar-fill" class="warn-bar-fill"></div>
+          </div>
         </div>
         <div class="kpi">
           <div class="kpi-label" id="lbl-favor">주민 호감 (%)</div>
@@ -651,7 +736,7 @@
       <div class="grid-2">
         <div class="panel">
           <div id="reactor-stage" class="stage">
-            <svg viewBox="0 0 420 220" style="width:100%; max-height:245px; display:block;">
+            <svg viewBox="0 0 420 220" style="width:100%; max-height:230px; display:block;">
               <rect x="115" y="34" width="190" height="156" rx="34" fill="#112842" stroke="#38bdf8" stroke-width="3" />
               <rect id="core-zone" x="146" y="96" width="128" height="72" rx="14" fill="#22d3ee" opacity="0.38" />
               <circle cx="176" cy="138" r="5" fill="#bae6fd" class="steam" />
@@ -691,13 +776,49 @@
               <input id="rng-rod" type="range" min="0" max="100" value="45" />
             </div>
           </div>
+
+          <div class="sub-box" style="margin-top:14px; margin-bottom:0;">
+            <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+              <strong>주변 지역 지도</strong>
+              <span id="local-map-status" class="tag">주변 안전 양호</span>
+            </div>
+            <svg id="local-map-svg" class="local-map-svg" viewBox="0 0 420 190" aria-label="주변 지역 지도">
+              <!-- 대피/영향 반경 -->
+              <circle id="zone-outer" cx="210" cy="95" r="78" fill="rgba(34,211,238,0.08)" stroke="#38bdf8" stroke-dasharray="5 4" stroke-width="1.3" />
+              <circle id="zone-inner" cx="210" cy="95" r="42" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.2" />
+              <!-- 주변 도로 & 송전선 -->
+              <path d="M 20 150 Q 130 120 210 95 T 400 55" fill="none" stroke="rgba(143,176,210,0.45)" stroke-width="2" stroke-dasharray="6 3" />
+              <path d="M 65 25 Q 150 65 210 95 T 355 165" fill="none" stroke="rgba(251,191,36,0.35)" stroke-width="1.5" />
+              <!-- 주변 구역 마커 -->
+              <g id="node-village" transform="translate(115, 62)">
+                <rect x="-10" y="-10" width="20" height="20" rx="5" fill="#34d399" />
+                <text x="0" y="24" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">인근 마을</text>
+              </g>
+              <g id="node-agro" transform="translate(308, 66)">
+                <rect x="-10" y="-10" width="20" height="20" rx="5" fill="#34d399" />
+                <text x="0" y="24" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">농경·수계</text>
+              </g>
+              <g id="node-grid" transform="translate(305, 142)">
+                <rect x="-10" y="-10" width="20" height="20" rx="5" fill="#22d3ee" />
+                <text x="0" y="24" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">변전·송전망</text>
+              </g>
+              <!-- SMR 부지 중심 -->
+              <circle id="node-smr" cx="210" cy="95" r="11" fill="#22d3ee" stroke="#ffffff" stroke-width="2.5" />
+              <text x="210" y="120" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">SMR 부지</text>
+            </svg>
+            <div id="local-map-desc" class="muted" style="margin-top:6px; font-size:0.8rem;">
+              반경 내 마을·수계·송전망 상태를 표시합니다. 경고 상승 시 영향권이 붉게 변합니다.
+            </div>
+          </div>
         </div>
 
         <div class="panel">
           <div class="tab-bar">
             <button class="btn active" data-tab="custom">상점·스킨·정책</button>
+            <button class="btn" data-tab="sites">계정·부지 저장</button>
             <button class="btn" data-tab="quest">퀘스트</button>
             <button class="btn" data-tab="daily">일일 보상</button>
+            <button class="btn" data-tab="settings">설정·음악</button>
             <button class="btn" data-tab="log">운영 로그</button>
           </div>
 
@@ -716,6 +837,7 @@
               <div class="row" style="margin-bottom:8px;">
                 <button class="btn" id="policy-welfare-btn">지역 상생 사업 (-200 CR, 호감 +10%)</button>
                 <button class="btn" id="policy-grid-btn">전력 계통 투자 (-250 CR, 호감 -6%·발전 +12%)</button>
+                <button class="btn" id="cool-warn-btn">안전 점검·방열 (-180 CR, 경고 -15%)</button>
               </div>
               <div id="policy-status-txt" class="muted">주민 호감 10% 미만 시 파산 · 계통 투자 보너스: +0%</div>
             </div>
@@ -733,6 +855,21 @@
             <canvas id="mini-logo-canvas" class="mini-logo-square" width="180" height="180"></canvas>
           </div>
 
+          <div id="tab-sites" class="sim-tab" style="display:none;">
+            <h3 style="margin:0 0 6px 0;">계정 로그인 & 다중 부지 저장</h3>
+            <p class="muted" style="margin:0 0 12px 0;">계정 ID를 설정하고 여러 부지 슬롯에 현재 SMR 건설·운영 상태를 저장하거나 불러올 수 있습니다.</p>
+
+            <div class="sub-box">
+              <div class="row">
+                <input id="sim-user-input" class="input-box" type="text" maxlength="20" placeholder="관리자 ID 입력" style="max-width:210px;" />
+                <button id="sim-login-btn" class="btn primary">계정 적용</button>
+              </div>
+              <div id="sim-user-info" class="muted" style="margin-top:6px;">현재 계정: 게스트</div>
+            </div>
+
+            <div id="site-slots-list" style="display:grid; gap:10px;"></div>
+          </div>
+
           <div id="tab-quest" class="sim-tab" style="display:none;">
             <h3 style="margin:0 0 8px 0;">운영 퀘스트 (CR + 크리스탈 보상)</h3>
             <div id="quest-list" style="display:grid; gap:8px;"></div>
@@ -740,9 +877,31 @@
 
           <div id="tab-daily" class="sim-tab" style="display:none;">
             <h3 style="margin:0 0 8px 0;">일일 운영 지원 보상</h3>
-            <p class="muted" style="margin:0 0 12px 0;">오늘 날짜 기준으로 1일 1회 운영 자금(+250 CR)과 크리스탈(+35 CRY)을 받을 수 있습니다.</p>
+            <p class="muted" style="margin:0 0 12px 0;">오늘 날짜 기준으로 1일 1회 운영 자금(+250 CR)과 크리스탈(+35 CRY)을 받을 수 있습니다. (체류 10분마다 +250 CR 자동 지급)</p>
             <button id="claim-daily-btn" class="btn primary">오늘의 일일 보상 수령</button>
             <div id="daily-status-txt" class="muted" style="margin-top:10px;">수령 가능</div>
+          </div>
+
+          <div id="tab-settings" class="sim-tab" style="display:none;">
+            <h3 style="margin:0 0 10px 0;">환경 설정 & 사운드</h3>
+            <div class="sub-box">
+              <div style="font-weight:700; margin-bottom:8px;">배경음악 (Web Audio 신스 BGM)</div>
+              <div class="row" style="margin-bottom:10px;">
+                <button id="bgm-toggle-btn" class="btn primary">배경음악 켜기</button>
+                <button id="sfx-toggle-btn" class="btn active">효과음 켜짐</button>
+                <button id="test-sound-btn" class="btn">소리 테스트</button>
+              </div>
+              <label for="volume-range" class="muted" style="display:block; margin-bottom:6px;">
+                전체 음량: <strong id="volume-val">35%</strong>
+              </label>
+              <input id="volume-range" type="range" min="0" max="100" value="35" />
+            </div>
+            <div class="sub-box">
+              <div style="font-weight:700; margin-bottom:6px;">경고 시스템 안내</div>
+              <div class="muted" style="font-size:0.84rem; line-height:1.5;">
+                경고 수치는 0~100%까지 누적되며 다음 해가 되어도 초기화되지 않습니다. 100%에 도달하면 폭발 연출 후 재도전/복구 선택지가 나타납니다.
+              </div>
+            </div>
           </div>
 
           <div id="tab-log" class="sim-tab" style="display:none;">
@@ -758,7 +917,8 @@
   <div id="modal-bg" class="modal-bg">
     <div class="modal-box">
       <h3 id="modal-title" style="margin:0;">알림</h3>
-      <p id="modal-body" class="muted" style="margin:0; line-height:1.55;"></p>
+      <div id="modal-body" class="muted" style="margin:0; line-height:1.55;"></div>
+      <div id="modal-custom" style="display:grid; gap:10px;"></div>
       <div id="modal-btns" class="row" style="justify-content:flex-end;"></div>
     </div>
   </div>
@@ -768,38 +928,41 @@
       low: {
         label: { ko: "하", en: "Low", jp: "低" },
         desc: {
-          ko: "초기 자금·크리스탈이 넉넉하고 열·위험 누적이 완만한 난이도입니다.",
-          en: "Generous starting resources with gentler heat and risk accumulation.",
-          jp: "初期資金・クリスタルが多く、発熱や危険蓄積が緩やかな難易度です。"
+          ko: "초기 자금·크리스탈이 넉넉하고 열·경고 누적이 완만한 난이도입니다.",
+          en: "Generous starting resources with gentler heat and warning accumulation.",
+          jp: "初期資金・クリスタルが多く、発熱や警告蓄積が緩やかな難易度です。"
         },
-        cr: 1400,
-        cry: 150,
+        cr: 1200,
+        cry: 140,
+        upkeep: 200,
         heatMult: 0.85,
-        riskStep: 1
+        warnGain: 14
       },
       mid: {
         label: { ko: "중", en: "Mid", jp: "中" },
         desc: {
-          ko: "표준 자원 지급과 균형 잡힌 열·안전 밸런스입니다.",
-          en: "Balanced starting resources and standard thermal/safety dynamics.",
-          jp: "標準的な初期リソースとバランスの取れた熱・安全バランスです。"
+          ko: "표준 자원 지급과 균형 잡힌 열·경고 누적 밸런스입니다.",
+          en: "Balanced starting resources and standard thermal/warning dynamics.",
+          jp: "標準的な初期リソースとバランスの取れた熱・警告バランスです。"
         },
-        cr: 1000,
+        cr: 900,
         cry: 100,
+        upkeep: 280,
         heatMult: 1.0,
-        riskStep: 1
+        warnGain: 22
       },
       high: {
         label: { ko: "상", en: "High", jp: "高" },
         desc: {
-          ko: "초기 여유 자원이 적고 열·위험 누적이 빠른 도전 난이도입니다.",
-          en: "Tighter starting funds with faster heat buildup and risk accumulation.",
-          jp: "初期資金が抑えられ、発熱や危険蓄積が速い挑戦難易度です。"
+          ko: "초기 여유 자원이 적고 열·경고 누적이 빠른 도전 난이도입니다.",
+          en: "Tighter starting funds with faster heat buildup and warning accumulation.",
+          jp: "初期資金が抑えられ、発熱や警告蓄積が速い挑戦難易度です。"
         },
-        cr: 750,
+        cr: 700,
         cry: 70,
+        upkeep: 360,
         heatMult: 1.22,
-        riskStep: 1
+        warnGain: 30
       }
     };
 
@@ -825,7 +988,7 @@
         cry: "크리스탈 (CRY)",
         gwh: "누적 발전량 (GWh)",
         temp: "노심 온도 (°C)",
-        risk: "위험 누적",
+        risk: "누적 경고 (%)",
         favor: "주민 호감 (%)",
         out: "출력 설정 (%)",
         cool: "냉각 펌프 (%)",
@@ -852,7 +1015,7 @@
         cry: "Crystal (CRY)",
         gwh: "Output (GWh)",
         temp: "Core Temp (°C)",
-        risk: "Risk Strikes",
+        risk: "Warning (%)",
         favor: "Favor (%)",
         out: "Output Target (%)",
         cool: "Cooling Pump (%)",
@@ -879,7 +1042,7 @@
         cry: "クリスタル (CRY)",
         gwh: "累計発電量 (GWh)",
         temp: "炉心温度 (°C)",
-        risk: "危険累積",
+        risk: "累積警告 (%)",
         favor: "住民好感 (%)",
         out: "出力設定 (%)",
         cool: "冷却ポンプ (%)",
@@ -906,45 +1069,46 @@
       {
         id: "q_gwh_800",
         title: "첫 전력 성과 (누적 800 GWh)",
-        rewardCr: 200,
+        rewardCr: 120,
         rewardCry: 25,
         check: (s) => s.gwh >= 800
       },
       {
         id: "q_upgrade_2",
         title: "설비 확장 추진 (설비 Lv.2 이상)",
-        rewardCr: 250,
+        rewardCr: 150,
         rewardCry: 30,
         check: (s) => s.level >= 2
       },
       {
         id: "q_favor_75",
         title: "지역 신뢰 굳히기 (주민 호감 75% 이상)",
-        rewardCr: 300,
+        rewardCr: 180,
         rewardCry: 40,
         check: (s) => s.favor >= 75
       },
       {
         id: "q_gwh_2500",
         title: "광역 전력 달성 (누적 2,500 GWh)",
-        rewardCr: 500,
+        rewardCr: 260,
         rewardCry: 60,
         check: (s) => s.gwh >= 2500
       }
     ];
 
     const state = {
+      user: localStorage.getItem("smr_active_user") || "게스트",
       lang: "ko",
       company: "넥스트코어 SMR",
       difficulty: "mid",
       siteId: "korea",
       years: 10,
       yearStep: 1,
-      cr: 1000,
+      cr: 900,
       cry: 100,
       gwh: 0,
       temp: 315,
-      risk: 0,
+      warnPct: 0, // 0 ~ 100% 누적 경고 (초기화되지 않고 계속 누적)
       favor: 65,
       buffLv: 0,
       gridBonusPct: 0,
@@ -956,13 +1120,408 @@
       claimedQuests: [],
       level: 1,
       seconds: 0,
+      tenMinCount: 0,
       got45Reward: false,
       hiddenDone: false,
       brushColor: "#22d3ee",
       brushWidth: 4,
+      bgmEnabled: false,
+      sfxEnabled: true,
+      volume: 0.35,
       logs: []
     };
 
+    /* ==================== WEB AUDIO BGM & SFX ==================== */
+    const AudioEngine = {
+      ctx: null,
+      bgmTimer: null,
+      stepIdx: 0,
+      ensure() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+      playTone(freq, duration, type = "sine", gainScale = 0.25, delay = 0) {
+        if (!state.sfxEnabled) return;
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.001, state.volume * gainScale), now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      },
+      playWarningBeep() {
+        this.playTone(760, 0.16, "sawtooth", 0.22, 0);
+        this.playTone(620, 0.18, "sawtooth", 0.22, 0.18);
+      },
+      playExplosion() {
+        if (!state.sfxEnabled) return;
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const bufferSize = Math.floor(ctx.sampleRate * 1.1);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.35));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(520, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(65, ctx.currentTime + 1.05);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(Math.min(0.8, state.volume * 1.4), ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.08);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+        this.playTone(95, 0.75, "triangle", 0.55, 0);
+      },
+      startBgm() {
+        this.stopBgm();
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const notes = [196.0, 220.0, 261.63, 293.66, 261.63, 220.0];
+        this.bgmTimer = setInterval(() => {
+          if (!state.bgmEnabled || state.volume <= 0.005) return;
+          const c = this.ensure();
+          if (!c) return;
+          const freq = notes[this.stepIdx % notes.length];
+          this.stepIdx += 1;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(state.volume * 0.14, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.85);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.88);
+        }, 900);
+      },
+      stopBgm() {
+        if (this.bgmTimer) {
+          clearInterval(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      },
+      setBgm(enabled) {
+        state.bgmEnabled = enabled;
+        if (enabled) this.startBgm();
+        else this.stopBgm();
+        syncSoundUI();
+      }
+    };
+
+    function syncSoundUI() {
+      const bgmBtn = document.getElementById("bgm-toggle-btn");
+      const sfxBtn = document.getElementById("sfx-toggle-btn");
+      const volVal = document.getElementById("volume-val");
+      const volRng = document.getElementById("volume-range");
+      if (bgmBtn) {
+        bgmBtn.textContent = state.bgmEnabled ? "배경음악 켜짐 (끄기)" : "배경음악 켜기";
+        bgmBtn.classList.toggle("active", state.bgmEnabled);
+      }
+      if (sfxBtn) {
+        sfxBtn.textContent = state.sfxEnabled ? "효과음 켜짐" : "효과음 꺼짐";
+        sfxBtn.classList.toggle("active", state.sfxEnabled);
+      }
+      if (volVal) volVal.textContent = `${Math.round(state.volume * 100)}%`;
+      if (volRng) volRng.value = String(Math.round(state.volume * 100));
+    }
+
+    /* ==================== LOGIN & MULTI-SITE SAVE ==================== */
+    function slotsStorageKey(username) {
+      return `smr_site_slots_${encodeURIComponent((username || "게스트").trim() || "게스트")}`;
+    }
+
+    function readUserSlots(username) {
+      try {
+        const raw = localStorage.getItem(slotsStorageKey(username));
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeUserSlots(username, slots) {
+      localStorage.setItem(slotsStorageKey(username), JSON.stringify(slots));
+    }
+
+    function serializeCurrentState() {
+      return {
+        lang: state.lang,
+        company: state.company,
+        difficulty: state.difficulty,
+        siteId: state.siteId,
+        years: state.years,
+        yearStep: state.yearStep,
+        cr: state.cr,
+        cry: state.cry,
+        gwh: state.gwh,
+        temp: state.temp,
+        warnPct: state.warnPct,
+        favor: state.favor,
+        buffLv: state.buffLv,
+        gridBonusPct: state.gridBonusPct,
+        outPct: state.outPct,
+        coolPct: state.coolPct,
+        rodPct: state.rodPct,
+        skinIdx: state.skinIdx,
+        unlockedSkins: [...state.unlockedSkins],
+        claimedQuests: [...state.claimedQuests],
+        level: state.level,
+        seconds: state.seconds,
+        tenMinCount: state.tenMinCount,
+        got45Reward: state.got45Reward,
+        hiddenDone: state.hiddenDone,
+        logs: [...state.logs],
+        logoDataUrl: pad.toDataURL("image/png"),
+        savedAt: new Date().toLocaleString("ko-KR")
+      };
+    }
+
+    function restoreSnapshot(snap) {
+      if (!snap) return;
+      state.lang = snap.lang || "ko";
+      state.company = snap.company || "넥스트코어 SMR";
+      state.difficulty = snap.difficulty || "mid";
+      state.siteId = snap.siteId || "korea";
+      state.years = snap.years || 10;
+      state.yearStep = snap.yearStep || 1;
+      state.cr = typeof snap.cr === "number" ? snap.cr : 900;
+      state.cry = typeof snap.cry === "number" ? snap.cry : 100;
+      state.gwh = snap.gwh || 0;
+      state.temp = snap.temp || 315;
+      state.warnPct = typeof snap.warnPct === "number" ? snap.warnPct : 0;
+      state.favor = typeof snap.favor === "number" ? snap.favor : 65;
+      state.buffLv = snap.buffLv || 0;
+      state.gridBonusPct = snap.gridBonusPct || 0;
+      state.outPct = snap.outPct ?? 55;
+      state.coolPct = snap.coolPct ?? 70;
+      state.rodPct = snap.rodPct ?? 45;
+      state.skinIdx = snap.skinIdx || 0;
+      state.unlockedSkins = Array.isArray(snap.unlockedSkins) ? [...snap.unlockedSkins] : ["cyber_blue", "eco_mint"];
+      state.claimedQuests = Array.isArray(snap.claimedQuests) ? [...snap.claimedQuests] : [];
+      state.level = snap.level || 1;
+      state.seconds = snap.seconds || 0;
+      state.tenMinCount = snap.tenMinCount || Math.floor((snap.seconds || 0) / 600);
+      state.got45Reward = Boolean(snap.got45Reward);
+      state.hiddenDone = Boolean(snap.hiddenDone);
+      state.logs = Array.isArray(snap.logs) ? [...snap.logs] : [];
+
+      document.getElementById("company-input").value = state.company;
+      document.getElementById("rng-out").value = state.outPct;
+      document.getElementById("rng-cool").value = state.coolPct;
+      document.getElementById("rng-rod").value = state.rodPct;
+      setYears(state.years);
+
+      if (snap.logoDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, pad.width, pad.height);
+          ctx.drawImage(img, 0, 0, pad.width, pad.height);
+          syncMiniLogo();
+        };
+        img.src = snap.logoDataUrl;
+      }
+
+      document.getElementById("log-list").innerHTML = state.logs
+        .map((item) => `<div class="log-entry">${item}</div>`)
+        .join("");
+
+      applyLang();
+      gotoScreen("sim-screen");
+      syncHud();
+    }
+
+    function saveToSlot(slotIndex, customLabel = "") {
+      const slots = readUserSlots(state.user);
+      const site = SITES.find((s) => s.id === state.siteId) || SITES[0];
+      const existing = slots[slotIndex];
+      const title = (customLabel || existing?.slotName || `부지 #${slotIndex + 1} (${site.name.ko})`).trim();
+      slots[slotIndex] = {
+        slotName: title,
+        snapshot: serializeCurrentState()
+      };
+      writeUserSlots(state.user, slots);
+      pushLog(`[${state.user}] '${title}' 슬롯에 부지 상태 저장 완료`);
+      renderSiteSlots();
+      syncHud();
+    }
+
+    function loadFromSlot(slotIndex) {
+      const slots = readUserSlots(state.user);
+      const item = slots[slotIndex];
+      if (!item || !item.snapshot) return;
+      restoreSnapshot(item.snapshot);
+      pushLog(`[${state.user}] '${item.slotName}' 부지 불러오기 완료`);
+      renderSiteSlots();
+    }
+
+    function deleteSlot(slotIndex) {
+      const slots = readUserSlots(state.user);
+      if (!slots[slotIndex]) return;
+      slots[slotIndex] = null;
+      writeUserSlots(state.user, slots);
+      renderSiteSlots();
+    }
+
+    function renderSiteSlots() {
+      const wrap = document.getElementById("site-slots-list");
+      const userInfo = document.getElementById("sim-user-info");
+      const userInput = document.getElementById("sim-user-input");
+      if (userInfo) userInfo.textContent = `현재 계정: ${state.user}`;
+      if (userInput && document.activeElement !== userInput) userInput.value = state.user;
+
+      const slots = readUserSlots(state.user);
+      const totalSlots = 4;
+      let html = "";
+      for (let i = 0; i < totalSlots; i++) {
+        const s = slots[i];
+        if (s && s.snapshot) {
+          const sp = s.snapshot;
+          const calYr = 2026 + (sp.yearStep || 1) - 1;
+          html += `
+            <div class="sub-box" style="margin-bottom:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <strong>${s.slotName}</strong> · <span class="muted">${sp.company} (${calYr}년)</span>
+                  <div class="muted" style="font-size:0.78rem; margin-top:2px;">
+                    자금 ${Math.round(sp.cr).toLocaleString()} CR · 경고 ${Math.round(sp.warnPct || 0)}% · 호감 ${Math.round(sp.favor)}% · 저장: ${sp.savedAt || "-"}
+                  </div>
+                </div>
+                <div class="row">
+                  <button type="button" class="btn primary" data-load-slot="${i}">불러오기</button>
+                  <button type="button" class="btn" data-save-slot="${i}">덮어쓰기</button>
+                  <button type="button" class="btn danger" data-del-slot="${i}">삭제</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="sub-box" style="margin-bottom:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <strong>부지 슬롯 #${i + 1}</strong> <span class="muted">(비어 있음)</span>
+                </div>
+                <button type="button" class="btn" data-save-slot="${i}">현재 부지 저장</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+      if (wrap) {
+        wrap.innerHTML = html;
+        wrap.querySelectorAll("[data-save-slot]").forEach((btn) => {
+          btn.addEventListener("click", () => saveToSlot(Number(btn.dataset.saveSlot)));
+        });
+        wrap.querySelectorAll("[data-load-slot]").forEach((btn) => {
+          btn.addEventListener("click", () => loadFromSlot(Number(btn.dataset.loadSlot)));
+        });
+        wrap.querySelectorAll("[data-del-slot]").forEach((btn) => {
+          btn.addEventListener("click", () => deleteSlot(Number(btn.dataset.delSlot)));
+        });
+      }
+    }
+
+    function setActiveUser(newName) {
+      const cleaned = (newName || "").trim() || "게스트";
+      state.user = cleaned;
+      localStorage.setItem("smr_active_user", cleaned);
+      document.getElementById("main-user-badge").textContent = `계정: ${cleaned}`;
+      document.getElementById("hud-user").textContent = `계정: ${cleaned}`;
+      renderSiteSlots();
+    }
+
+    function openAuthModal() {
+      const slots = readUserSlots(state.user);
+      const customHtml = `
+        <div class="sub-box" style="margin-bottom:0;">
+          <label for="modal-user-input" style="display:block; font-weight:700; margin-bottom:6px;">관리자 계정 ID</label>
+          <div class="row">
+            <input id="modal-user-input" class="input-box" type="text" maxlength="20" value="${state.user}" style="max-width:220px;" />
+            <button type="button" id="modal-user-apply" class="btn">계정 전환</button>
+          </div>
+          <div id="modal-user-status" class="muted" style="margin-top:6px;">현재 계정: ${state.user}</div>
+        </div>
+        <div id="modal-slots-preview" style="display:grid; gap:8px;"></div>
+      `;
+
+      function refreshModalSlots() {
+        const currentSlots = readUserSlots(state.user);
+        const listEl = document.getElementById("modal-slots-preview");
+        if (!listEl) return;
+        listEl.innerHTML = [0, 1, 2, 3].map((idx) => {
+          const item = currentSlots[idx];
+          if (item && item.snapshot) {
+            const sp = item.snapshot;
+            const calYr = 2026 + (sp.yearStep || 1) - 1;
+            return `
+              <div class="sub-box" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <strong>${item.slotName}</strong> · <span class="muted">${sp.company} (${calYr}년, 경고 ${Math.round(sp.warnPct || 0)}%)</span>
+                </div>
+                <button type="button" class="btn primary" data-modal-load="${idx}">부지 불러오기</button>
+              </div>
+            `;
+          }
+          return `
+            <div class="sub-box" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center;">
+              <span class="muted">부지 슬롯 #${idx + 1} (저장된 부지 없음)</span>
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-modal-load]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const i = Number(b.dataset.modalLoad);
+            document.getElementById("modal-bg").classList.remove("open");
+            loadFromSlot(i);
+          });
+        });
+      }
+
+      showModal(
+        "로그인 & 다중 부지 불러오기",
+        "계정 ID별로 여러 부지의 건설·운영 기록을 보관하고 불러올 수 있습니다.",
+        [{ label: "닫기", kind: "primary" }],
+        customHtml
+      );
+
+      refreshModalSlots();
+      document.getElementById("modal-user-apply").addEventListener("click", () => {
+        const val = document.getElementById("modal-user-input").value;
+        setActiveUser(val);
+        document.getElementById("modal-user-status").textContent = `현재 계정: ${state.user}`;
+        refreshModalSlots();
+      });
+    }
+
+    /* ==================== CORE SIMULATION & UI ==================== */
     function gotoScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
@@ -1122,9 +1681,63 @@
       });
     }
 
+    function syncLocalMap() {
+      const danger = state.warnPct >= 70 || state.temp > 475;
+      const caution = state.warnPct >= 35 || state.temp > 430;
+      const outer = document.getElementById("zone-outer");
+      const inner = document.getElementById("zone-inner");
+      const statusBadge = document.getElementById("local-map-status");
+      const village = document.querySelector("#node-village rect");
+      const agro = document.querySelector("#node-agro rect");
+      const grid = document.querySelector("#node-grid rect");
+
+      if (danger) {
+        outer.setAttribute("stroke", "#fb7185");
+        outer.setAttribute("fill", "rgba(251,113,133,0.16)");
+        inner.setAttribute("stroke", "#fb7185");
+        inner.setAttribute("fill", "rgba(251,113,133,0.24)");
+        statusBadge.textContent = `경고 ${Math.round(state.warnPct)}% · 비상 주의`;
+        statusBadge.style.color = "#fecdd3";
+        village.setAttribute("fill", "#fb7185");
+        agro.setAttribute("fill", "#fbbf24");
+        grid.setAttribute("fill", "#fb7185");
+      } else if (caution) {
+        outer.setAttribute("stroke", "#fbbf24");
+        outer.setAttribute("fill", "rgba(251,191,36,0.11)");
+        inner.setAttribute("stroke", "#fbbf24");
+        inner.setAttribute("fill", "rgba(251,191,36,0.16)");
+        statusBadge.textContent = `경고 ${Math.round(state.warnPct)}% · 모니터링`;
+        statusBadge.style.color = "#fde68a";
+        village.setAttribute("fill", state.favor < 30 ? "#fb7185" : "#34d399");
+        agro.setAttribute("fill", "#fbbf24");
+        grid.setAttribute("fill", "#22d3ee");
+      } else {
+        outer.setAttribute("stroke", "#38bdf8");
+        outer.setAttribute("fill", "rgba(34,211,238,0.08)");
+        inner.setAttribute("stroke", "#34d399");
+        inner.setAttribute("fill", "rgba(52,211,153,0.12)");
+        statusBadge.textContent = `경고 ${Math.round(state.warnPct)}% · 안정`;
+        statusBadge.style.color = "#a7f3d0";
+        village.setAttribute("fill", state.favor < 25 ? "#fbbf24" : "#34d399");
+        agro.setAttribute("fill", "#34d399");
+        grid.setAttribute("fill", "#22d3ee");
+      }
+    }
+
+    function updateTimerHud() {
+      const mm = String(Math.floor(state.seconds / 60)).padStart(2, "0");
+      const ss = String(state.seconds % 60).padStart(2, "0");
+      const rem = 600 - (state.seconds % 600);
+      const rMm = String(Math.floor(rem / 60)).padStart(2, "0");
+      const rSs = String(rem % 60).padStart(2, "0");
+      const el = document.getElementById("hud-timer");
+      if (el) el.textContent = `체류: ${mm}:${ss} (10분 보상까지 ${rMm}:${rSs})`;
+    }
+
     function syncHud() {
       const site = SITES.find((s) => s.id === state.siteId) || SITES[0];
       const calYr = 2026 + state.yearStep - 1;
+      document.getElementById("hud-user").textContent = `계정: ${state.user}`;
       document.getElementById("hud-company").textContent = state.company || "넥스트코어 SMR";
       document.getElementById("hud-diff").textContent = `난이도: ${DIFF_CONFIG[state.difficulty].label[state.lang]}`;
       document.getElementById("hud-site").textContent = site.name[state.lang];
@@ -1134,7 +1747,13 @@
       document.getElementById("val-cry").textContent = Math.round(state.cry).toLocaleString();
       document.getElementById("val-gwh").textContent = Math.round(state.gwh).toLocaleString();
       document.getElementById("val-temp").textContent = `${Math.round(state.temp)}°C`;
-      document.getElementById("val-risk").textContent = `${state.risk} / 4`;
+
+      const clampedWarn = Math.max(0, Math.min(100, Math.round(state.warnPct)));
+      const riskEl = document.getElementById("val-risk");
+      riskEl.textContent = `${clampedWarn}%`;
+      riskEl.style.color = clampedWarn >= 75 ? "var(--rose)" : clampedWarn >= 40 ? "var(--gold)" : "var(--ink)";
+      document.getElementById("warn-bar-fill").style.width = `${clampedWarn}%`;
+
       const favorVal = document.getElementById("val-favor");
       favorVal.textContent = `${Math.round(state.favor)}%`;
       favorVal.style.color = state.favor < 15 ? "var(--rose)" : "var(--ink)";
@@ -1150,22 +1769,27 @@
       core.setAttribute("fill", state.temp > 465 ? "#fb7185" : skin.hex);
       core.setAttribute("opacity", String(Math.min(0.86, 0.22 + state.outPct / 145)));
 
-      document.getElementById("reactor-stage").classList.toggle("shake", state.temp > 475 || state.risk >= 2);
+      document.getElementById("reactor-stage").classList.toggle("shake", state.temp > 475 || state.warnPct >= 60);
       document.getElementById("buff-status-txt").textContent = `현재 크리스탈 발전량 버프: +${state.buffLv * 15}% (Lv.${state.buffLv})`;
-      document.getElementById("policy-status-txt").textContent = `주민 호감 10% 미만 시 파산 · 계통 투자 보너스: +${state.gridBonusPct}%`;
+      document.getElementById("policy-status-txt").textContent = `주민 호감 10% 미만 시 파산 · 계통 투자 보너스: +${state.gridBonusPct}% · 연 유지비: ${DIFF_CONFIG[state.difficulty].upkeep} CR`;
 
       const ms = [2500, 5000, 8500]
         .map((target) => `${target.toLocaleString()} GWh (${state.gwh >= target ? "완료" : "대기"})`)
         .join(" / ");
       document.getElementById("milestone-line").textContent = `마일스톤: ${ms}`;
 
+      updateTimerHud();
+      syncLocalMap();
       renderSkins();
       renderQuests();
+      renderSiteSlots();
     }
 
-    function showModal(title, body, buttons) {
+    function showModal(title, body, buttons, customHtml = "") {
       document.getElementById("modal-title").textContent = title;
       document.getElementById("modal-body").textContent = body;
+      const customWrap = document.getElementById("modal-custom");
+      customWrap.innerHTML = customHtml;
       const wrap = document.getElementById("modal-btns");
       wrap.innerHTML = "";
       buttons.forEach((b) => {
@@ -1181,6 +1805,14 @@
       document.getElementById("modal-bg").classList.add("open");
     }
 
+    function triggerExplosion() {
+      const overlay = document.getElementById("explosion-overlay");
+      overlay.classList.remove("active");
+      void overlay.offsetWidth;
+      overlay.classList.add("active");
+      AudioEngine.playExplosion();
+    }
+
     function advanceYear() {
       const cfg = DIFF_CONFIG[state.difficulty];
       const heat = (state.outPct * 3.7 - state.rodPct * 1.5) * cfg.heatMult;
@@ -1192,17 +1824,26 @@
         Math.round(state.outPct * (100 - state.rodPct * 0.42) * 1.48 * (1 + (state.level - 1) * 0.14) * getGenBuffRate())
       );
       state.gwh += gen;
-      state.cr += Math.round(gen * 0.42);
+
+      // 크레딧 수입 대폭 감소 (0.12 배율) + 고정 유지비 차감
+      const revenue = Math.round(gen * 0.12);
+      const netCr = revenue - cfg.upkeep;
+      state.cr += netCr;
       state.cry += state.temp >= 295 && state.temp <= 445 ? 25 : 10;
 
-      if (state.temp > 485) {
-        state.risk += cfg.riskStep;
+      // 경고 수치 누적: 다음 해에 안정적이어도 초기화되지 않고 유지됨
+      if (state.temp > 460 || state.outPct > 105) {
+        const extra = state.temp > 510 ? cfg.warnGain + 10 : cfg.warnGain;
+        state.warnPct = Math.min(100, state.warnPct + extra);
         state.favor = Math.max(0, Math.min(100, state.favor - 5));
-        pushLog(`고온 경고(${Math.round(state.temp)}°C) — 위험 누적 ${state.risk}/4, 주민 호감 -5%`);
+        AudioEngine.playWarningBeep();
+        pushLog(
+          `${gen} GWh 발전 (수익 ${revenue} CR - 유지비 ${cfg.upkeep} CR = ${netCr >= 0 ? "+" : ""}${netCr} CR) · 경고 +${extra}% → 누적 ${Math.round(state.warnPct)}% (초기화 안 됨)`
+        );
       } else {
-        state.risk = Math.max(0, state.risk - 1);
-        state.favor = Math.max(0, Math.min(100, state.favor + 2));
-        pushLog(`${gen} GWh 발전 완료 (온도 ${Math.round(state.temp)}°C, 주민 호감 ${Math.round(state.favor)}%)`);
+        pushLog(
+          `${gen} GWh 발전 (수익 ${revenue} CR - 유지비 ${cfg.upkeep} CR = ${netCr >= 0 ? "+" : ""}${netCr} CR) · 누적 경고 ${Math.round(state.warnPct)}% 유지`
+        );
       }
 
       if (state.favor < 10) {
@@ -1225,23 +1866,25 @@
         return;
       }
 
-      if (state.risk >= 4) {
+      if (state.warnPct >= 100) {
+        state.warnPct = 100;
         syncHud();
+        triggerExplosion();
         showModal(
-          "노심 과열 사고 발생!",
-          "위험 누적이 한계에 도달했습니다. 제어봉과 냉각을 조정해 바로 재도전할 수 있습니다.",
+          "누적 경고 100% — 노심 폭발 발생!",
+          "누적 경고가 100%에 도달해 원자로 폭발이 발생했습니다! 제어봉을 삽입하고 냉각을 높여 비상 복구하거나 홈으로 돌아갈 수 있습니다.",
           [
             {
-              label: "현 상태 재도전",
+              label: "비상 냉각·복구 (경고 35%로 진압)",
               kind: "primary",
               action: () => {
-                state.risk = 1;
-                state.temp = 355;
-                state.rodPct = 75;
-                state.coolPct = 90;
-                document.getElementById("rng-rod").value = 75;
-                document.getElementById("rng-cool").value = 90;
-                pushLog("비상 안전 조치 후 재가동했습니다.");
+                state.warnPct = 35;
+                state.temp = 350;
+                state.rodPct = 80;
+                state.coolPct = 95;
+                document.getElementById("rng-rod").value = 80;
+                document.getElementById("rng-cool").value = 95;
+                pushLog("폭발 진압 완료: 경고 35%, 제어봉 80%, 냉각 95%로 안정화");
                 syncHud();
               }
             },
@@ -1255,7 +1898,7 @@
         syncHud();
         showModal(
           "설정 기간 운영 완료!",
-          `${state.company}의 ${state.years}년 운영이 끝났습니다. 누적 발전 ${state.gwh.toLocaleString()} GWh, 보유 자금 ${Math.round(state.cr).toLocaleString()} CR, 크리스탈 ${Math.round(state.cry).toLocaleString()} CRY입니다.`,
+          `${state.company}의 ${state.years}년 운영이 끝났습니다. 누적 발전 ${state.gwh.toLocaleString()} GWh, 보유 자금 ${Math.round(state.cr).toLocaleString()} CR, 누적 경고 ${Math.round(state.warnPct)}%입니다.`,
           [
             { label: "새 설정으로 시작", kind: "primary", action: () => gotoScreen("main-screen") },
             { label: "5년 연장", action: () => { state.years += 5; state.yearStep += 1; syncHud(); } }
@@ -1268,6 +1911,7 @@
       syncHud();
     }
 
+    /* ==================== LOGO STUDIO ==================== */
     const pad = document.getElementById("logo-canvas");
     const ctx = pad.getContext("2d");
     const miniPad = document.getElementById("mini-logo-canvas");
@@ -1351,6 +1995,7 @@
     });
     paintPreset("a");
 
+    /* ==================== DAILY, TABS, CONTROLS, TIMER ==================== */
     function todayKey() {
       const now = new Date();
       return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
@@ -1360,8 +2005,8 @@
       const claimed = localStorage.getItem("smr_daily_claimed_date") === todayKey();
       const btn = document.getElementById("claim-daily-btn");
       const txt = document.getElementById("daily-status-txt");
-      btn.disabled = claimed;
-      txt.textContent = claimed ? "오늘의 일일 보상을 이미 수령했습니다." : "오늘 수령 가능 (+250 CR, +35 CRY)";
+      if (btn) btn.disabled = claimed;
+      if (txt) txt.textContent = claimed ? "오늘의 일일 보상을 이미 수령했습니다." : "오늘 수령 가능 (+250 CR, +35 CRY)";
     }
 
     document.getElementById("claim-daily-btn").addEventListener("click", () => {
@@ -1369,6 +2014,7 @@
       localStorage.setItem("smr_daily_claimed_date", todayKey());
       state.cr += 250;
       state.cry += 35;
+      AudioEngine.playTone(523.25, 0.18, "triangle", 0.3, 0);
       pushLog("일일 보상 수령 완료 (+250 CR, +35 CRY)");
       syncHud();
       refreshDailyStatus();
@@ -1414,6 +2060,35 @@
       setYears(e.target.value);
     });
 
+    document.getElementById("open-auth-btn").addEventListener("click", openAuthModal);
+    document.getElementById("save-slot-quick-btn").addEventListener("click", () => saveToSlot(0));
+
+    document.getElementById("sim-login-btn").addEventListener("click", () => {
+      const val = document.getElementById("sim-user-input").value;
+      setActiveUser(val);
+      pushLog(`계정 '${state.user}'로 전환되었습니다.`);
+      syncHud();
+    });
+
+    document.getElementById("bgm-toggle-btn").addEventListener("click", () => {
+      AudioEngine.setBgm(!state.bgmEnabled);
+    });
+
+    document.getElementById("sfx-toggle-btn").addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      syncSoundUI();
+    });
+
+    document.getElementById("test-sound-btn").addEventListener("click", () => {
+      AudioEngine.playTone(440, 0.16, "sine", 0.35, 0);
+      AudioEngine.playTone(659.25, 0.22, "sine", 0.35, 0.16);
+    });
+
+    document.getElementById("volume-range").addEventListener("input", (e) => {
+      state.volume = Math.max(0, Math.min(1, (Number(e.target.value) || 0) / 100));
+      syncSoundUI();
+    });
+
     document.getElementById("start-btn").addEventListener("click", () => {
       const typedName = document.getElementById("company-input").value.trim();
       state.company = typedName || "넥스트코어 SMR";
@@ -1423,7 +2098,7 @@
       state.cry = cfg.cry;
       state.gwh = 0;
       state.temp = 315;
-      state.risk = 0;
+      state.warnPct = 0;
       state.favor = 65;
       state.buffLv = 0;
       state.gridBonusPct = 0;
@@ -1432,11 +2107,12 @@
       state.claimedQuests = [];
       state.level = 1;
       state.seconds = 0;
+      state.tenMinCount = 0;
       state.got45Reward = false;
       state.hiddenDone = false;
       state.logs = [];
       syncMiniLogo();
-      pushLog(`${state.company} (${state.years}년·난이도 ${cfg.label[state.lang]}) 운영 시작`);
+      pushLog(`${state.company} (${state.years}년·난이도 ${cfg.label[state.lang]}) 운영 시작 · 계정 ${state.user}`);
       gotoScreen("sim-screen");
       syncHud();
       refreshDailyStatus();
@@ -1503,6 +2179,18 @@
       syncHud();
     });
 
+    document.getElementById("cool-warn-btn").addEventListener("click", () => {
+      if (state.cr < 180) {
+        pushLog("자금(180 CR)이 부족해 안전 점검·방열을 진행할 수 없습니다.");
+        return;
+      }
+      state.cr -= 180;
+      state.warnPct = Math.max(0, state.warnPct - 15);
+      state.temp = Math.max(270, state.temp - 20);
+      pushLog(`안전 점검·방열 완료 (-180 CR, 누적 경고 ${Math.round(state.warnPct)}%)`);
+      syncHud();
+    });
+
     document.getElementById("upgrade-btn").addEventListener("click", () => {
       if (state.cr < 300) {
         pushLog("자금(300 CR)이 부족합니다.");
@@ -1517,15 +2205,15 @@
     document.getElementById("dilemma-btn").addEventListener("click", () => {
       const opts = [
         {
-          label: "안전 점검 강화 (-150 CR, +30 CRY, 호감 +4%)",
+          label: "안전 점검 강화 (-150 CR, +30 CRY, 경고 -10%, 호감 +4%)",
           kind: "primary",
           action: () => {
             if (state.cr >= 150) {
               state.cr -= 150;
               state.cry += 30;
-              state.risk = Math.max(0, state.risk - 1);
+              state.warnPct = Math.max(0, state.warnPct - 10);
               state.favor = Math.min(100, state.favor + 4);
-              pushLog("안전 점검 완료: 위험 감소, 호감 +4%, +30 CRY");
+              pushLog("안전 점검 완료: 경고 -10%, 호감 +4%, +30 CRY");
             } else {
               pushLog("자금이 부족해 안전 점검을 취소했습니다.");
             }
@@ -1533,12 +2221,14 @@
           }
         },
         {
-          label: "전력 계통 연계 (+250 CR, 온도 +15°C, 호감 -4%)",
+          label: "전력 계통 연계 (+120 CR, 온도 +15°C, 경고 +8%, 호감 -4%)",
           action: () => {
-            state.cr += 250;
+            state.cr += 120;
             state.temp = Math.min(620, state.temp + 15);
+            state.warnPct = Math.min(100, state.warnPct + 8);
             state.favor = Math.max(0, state.favor - 4);
-            pushLog("전력 계통 연계 체결 (+250 CR, 호감 -4%)");
+            AudioEngine.playWarningBeep();
+            pushLog("전력 계통 연계 체결 (+120 CR, 경고 +8%, 호감 -4%)");
             syncHud();
           }
         }
@@ -1565,11 +2255,24 @@
     setInterval(() => {
       if (document.getElementById("sim-screen").classList.contains("active")) {
         state.seconds += 1;
-        document.getElementById("hud-timer").textContent = `체류: ${state.seconds}s`;
+        updateTimerHud();
+
         if (state.seconds >= 45 && !state.got45Reward) {
           state.got45Reward = true;
           state.cry += 50;
           pushLog("45초 집중 운영 보상! +50 CRY 지급");
+          syncHud();
+        }
+
+        // 체류 10분(600초) 경과 시마다 +250 CR 지급
+        const completedTenMin = Math.floor(state.seconds / 600);
+        if (completedTenMin > state.tenMinCount) {
+          const cycles = completedTenMin - state.tenMinCount;
+          state.tenMinCount = completedTenMin;
+          const bonus = cycles * 250;
+          state.cr += bonus;
+          AudioEngine.playTone(587.33, 0.2, "triangle", 0.3, 0);
+          pushLog(`체류 10분 경과 보상! +${bonus} CR 지급 (총 ${completedTenMin}회 달성)`);
           syncHud();
         }
       }
@@ -1580,6 +2283,8 @@
     const statusEl = document.getElementById("load-status");
 
     function enterMain() {
+      setActiveUser(state.user);
+      syncSoundUI();
       gotoScreen("main-screen");
       applyLang();
     }
