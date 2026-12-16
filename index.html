@@ -343,7 +343,6 @@
       100% { transform: translateY(-44px); opacity: 0; }
     }
 
-    /* 상공 조감 뷰 프레임 & 100% 경고/미리보기 전용 폭발 이펙트 */
     .aerial-frame {
       border-radius: 14px;
       overflow: hidden;
@@ -686,7 +685,7 @@
         <span id="hud-timer" class="tag">체류: 00:00 (10분 보상까지 10:00)</span>
         <button id="save-slot-quick-btn" class="btn">부지 저장</button>
         <button id="step-year-btn" class="btn primary">1년 진행</button>
-        <button id="dilemma-btn" class="btn warn">이슈 & 시나리오</button>
+        <button id="dilemma-btn" class="btn warn">이슈 &amp; 시나리오</button>
       </div>
     </header>
 
@@ -779,7 +778,7 @@
 
           <div id="tab-custom" class="sim-tab">
             <div class="sub-box">
-              <h4 style="margin:0 0 8px 0;">상점: CR → 크리스탈 교환 & 발전량 버프</h4>
+              <h4 style="margin:0 0 8px 0;">상점: CR → 크리스탈 교환 &amp; 발전량 버프</h4>
               <div class="row" style="margin-bottom:8px;">
                 <button class="btn" id="buy-cry-btn">크리스탈 +30 교환 (1,000 CR)</button>
                 <button class="btn primary" id="buy-buff-btn">발전량 버프 강화 (20 CRY)</button>
@@ -788,7 +787,7 @@
             </div>
 
             <div class="sub-box">
-              <h4 style="margin:0 0 8px 0;">지역 정책 & 주민 호감 관리 (10% 미만 파산)</h4>
+              <h4 style="margin:0 0 8px 0;">지역 정책 &amp; 주민 호감 관리 (10% 미만 파산)</h4>
               <div class="row" style="margin-bottom:8px;">
                 <button class="btn" id="policy-welfare-btn">지역 상생 사업 (-200 CR, 호감 +10%)</button>
                 <button class="btn" id="policy-grid-btn">전력 계통 투자 (-250 CR, 호감 -6%·발전 +12%)</button>
@@ -798,7 +797,7 @@
             </div>
 
             <div class="sub-box">
-              <h4 style="margin:0 0 8px 0;">설비 스킨 (기본 2종 + 구매 2종) & 확장</h4>
+              <h4 style="margin:0 0 8px 0;">설비 스킨 (기본 2종 + 구매 2종) &amp; 확장</h4>
               <div id="skin-list" class="row" style="margin-bottom:8px;"></div>
               <div class="row">
                 <button class="btn" id="upgrade-btn">설비 확장 (300 CR)</button>
@@ -814,7 +813,7 @@
           <div id="tab-aerial" class="sim-tab" style="display:none;">
             <div class="row" style="justify-content:space-between; margin-bottom:10px;">
               <div>
-                <h3 style="margin:0;">상공 조감 뷰 & 재난·폭발 모니터</h3>
+                <h3 style="margin:0;">상공 조감 뷰 &amp; 재난·폭발 모니터</h3>
                 <div class="muted" style="font-size:0.8rem;">상공에서 내려다본 마을·도로·송전선·SMR 부지</div>
               </div>
               <span id="aerial-status-badge" class="tag">경고 0% · 안정</span>
@@ -914,7 +913,7 @@
           </div>
 
           <div id="tab-sites" class="sim-tab" style="display:none;">
-            <h3 style="margin:0 0 6px 0;">계정 로그인 & 다중 부지 저장</h3>
+            <h3 style="margin:0 0 6px 0;">계정 로그인 &amp; 다중 부지 저장</h3>
             <p class="muted" style="margin:0 0 12px 0;">계정 ID를 설정하고 부지를 저장·불러오기할 수 있습니다. 부지를 선택한 뒤 <strong>지우기</strong> 버튼으로 삭제하세요.</p>
 
             <div class="sub-box">
@@ -951,7 +950,7 @@
           </div>
 
           <div id="tab-settings" class="sim-tab" style="display:none;">
-            <h3 style="margin:0 0 10px 0;">환경 설정 & 사운드</h3>
+            <h3 style="margin:0 0 10px 0;">환경 설정 &amp; 사운드</h3>
             <div class="sub-box">
               <div style="font-weight:700; margin-bottom:8px;">배경음악 (Web Audio 신스 BGM)</div>
               <div class="row" style="margin-bottom:10px;">
@@ -1829,7 +1828,6 @@
       }
     }
 
-    /* 경고 100% 도달 시 또는 지도 폭발 미리보기 버튼 클릭 시에만 호출됩니다. */
     function triggerMapExplosion(labelText = "폭발 100%") {
       const frame = document.getElementById("aerial-frame");
       const group = document.getElementById("map-blast-group");
