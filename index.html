@@ -288,6 +288,19 @@
     .logo-pad { width: 100%; max-width: 380px; height: 176px; border-radius: 14px; background: #071423; border: 1px solid var(--line); touch-action: none; }
     .mini-logo-square { width: 180px; height: 180px; aspect-ratio: 1 / 1; border-radius: 14px; background: #071423; border: 1px solid var(--line); display: block; }
 
+    .profile-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid rgba(34, 211, 238, 0.45);
+      background: #071525;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
     .swatch { width: 26px; height: 26px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.25); cursor: pointer; padding: 0; transition: transform 0.12s ease, border-color 0.12s ease; }
     .swatch.active { border-color: #ffffff; transform: scale(1.14); box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.65); }
 
@@ -304,7 +317,7 @@
 
   <!-- 1. LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
-    <div class="badge">SMR SIM · v1.1</div>
+    <div class="badge">SMR SIM · v1.2</div>
     <h1 class="title-hero" data-i18n="appTitle">나도 SMR 관리자!</h1>
     <div class="cartoon-loader">
       <div class="orbit"></div>
@@ -321,9 +334,10 @@
   <section id="main-screen" class="screen">
     <header class="topbar">
       <div class="brand-group">
-        <span class="badge">SMR SIM · v1.1</span>
+        <span class="badge">SMR SIM · v1.2</span>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
         <span id="main-user-badge" class="tag">프로필: 게스트</span>
+        <span id="main-title-badge" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
       </div>
       <div class="row">
         <button id="open-auth-btn" class="btn" data-i18n="loginSiteBtn">로그인 / 부지 저장</button>
@@ -468,8 +482,9 @@
       <div class="brand-group">
         <button id="home-btn" class="btn" data-i18n="home">홈</button>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
-        <span class="badge">v1.1</span>
+        <span class="badge">v1.2</span>
         <span id="hud-user" class="tag">프로필: 게스트</span>
+        <span id="hud-title" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
         <span id="hud-company" class="tag">넥스트코어 SMR</span>
         <span id="hud-diff" class="tag">난이도: 중</span>
         <span id="hud-site" class="tag">동해·한반도</span>
@@ -477,6 +492,7 @@
       </div>
       <div class="row">
         <span id="hud-timer" class="tag">체류: 00:00 (10분 보상까지 10:00)</span>
+        <button id="scram-btn" class="btn danger" data-i18n="scramBtn">비상 정지 (SCRAM)</button>
         <button id="save-slot-quick-btn" class="btn" data-i18n="quickSave">부지 저장</button>
         <button id="step-year-btn" class="btn primary" data-i18n="stepYear">1년 진행</button>
         <button id="dilemma-btn" class="btn warn" data-i18n="dilemma">이슈 &amp; 시나리오</button>
@@ -535,7 +551,7 @@
           <div class="tab-bar">
             <button class="btn active" data-tab="custom" data-i18n="tabCustom">상점·스킨·정책</button>
             <button class="btn" data-tab="aerial" data-i18n="tabAerial">상공 뷰·재난</button>
-            <button class="btn" data-tab="sites" data-i18n="tabSites">계정·부지 저장</button>
+            <button class="btn" data-tab="sites" data-i18n="tabSites">계정·프로필·부지</button>
             <button class="btn" data-tab="quest" data-i18n="tabQuest">퀘스트</button>
             <button class="btn" data-tab="daily" data-i18n="tabDaily">일일 보상</button>
             <button class="btn" data-tab="settings" data-i18n="tabSettings">설정·음악</button>
@@ -552,6 +568,16 @@
                 <button class="btn primary" id="buy-buff-btn" data-i18n="buyBuffBtn">발전량 버프 강화 (20 CRY)</button>
               </div>
               <div id="buff-status-txt" class="muted"></div>
+            </div>
+
+            <div class="sub-box">
+              <h4 data-i18n="modTreeHeading" style="margin:0 0 8px 0;">모듈 업그레이드 트리 (성향 선택)</h4>
+              <div class="row" style="margin-bottom:8px;" id="mod-tree-buttons">
+                <button type="button" class="btn" data-mod="cooling" id="mod-cooling-btn"></button>
+                <button type="button" class="btn" data-mod="rods" id="mod-rods-btn"></button>
+                <button type="button" class="btn" data-mod="vent" id="mod-vent-btn"></button>
+              </div>
+              <div id="mod-tree-status" class="muted"></div>
             </div>
 
             <div class="sub-box">
@@ -664,15 +690,31 @@
           </div>
 
           <div id="tab-sites" class="sim-tab" style="display:none;">
-            <h3 data-i18n="sitesHeading" style="margin:0 0 6px 0;">계정 로그인 &amp; 다중 부지 저장</h3>
-            <p data-i18n="sitesSub" class="muted" style="margin:0 0 12px 0;">계정 ID를 설정하고 부지를 저장·불러오기할 수 있습니다. 부지를 선택한 뒤 지우기 버튼으로 삭제하세요.</p>
+            <h3 data-i18n="sitesHeading" style="margin:0 0 6px 0;">계정 로그인 · 개인 프로필 &amp; 다중 부지 저장</h3>
+            <p data-i18n="sitesSub" class="muted" style="margin:0 0 12px 0;">계정 ID를 설정하고 프로필 사진과 부지를 저장·불러오기할 수 있습니다. 부지를 선택한 뒤 지우기 버튼으로 삭제하세요.</p>
 
             <div class="sub-box">
-              <div class="row">
+              <div class="row" style="margin-bottom:10px;">
                 <input id="sim-user-input" class="input-box" type="text" maxlength="20" placeholder="ID" style="max-width:210px;" />
                 <button id="sim-login-btn" class="btn primary" data-i18n="applyAccountBtn">계정 적용</button>
               </div>
-              <div id="sim-user-info" class="muted" style="margin-top:6px;"></div>
+              <div class="row" style="gap:12px; align-items:flex-start;">
+                <div id="profile-avatar-view" class="profile-avatar">⚛️</div>
+                <div style="flex:1; min-width:200px;">
+                  <div id="sim-user-info" class="muted" style="margin-bottom:6px;"></div>
+                  <div id="profile-title-info" class="muted" style="margin-bottom:8px; color:#fde68a;"></div>
+                  <div class="row" style="margin-bottom:6px;">
+                    <button type="button" class="btn avatar-preset-btn" data-avatar="⚛️">⚛️</button>
+                    <button type="button" class="btn avatar-preset-btn" data-avatar="🛡️">🛡️</button>
+                    <button type="button" class="btn avatar-preset-btn" data-avatar="⚡">⚡</button>
+                    <button type="button" class="btn avatar-preset-btn" data-avatar="🌍">🌍</button>
+                    <label class="btn" style="cursor:pointer;">
+                      <span data-i18n="uploadPhotoBtn">사진 업로드</span>
+                      <input id="profile-photo-input" type="file" accept="image/*" style="display:none;" />
+                    </label>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="sub-box">
@@ -756,6 +798,27 @@
   <script>
     const PATCH_NOTES = [
       {
+        version: "v1.2",
+        date: "2026-12-21",
+        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        title: {
+          ko: "비상 정지(SCRAM) 버튼 추가",
+          en: "Added Emergency Shutdown (SCRAM) Button",
+          jp: "緊急停止（SCRAM）ボタンを追加"
+        },
+        items: {
+          ko: [
+            "상단바에 비상 정지(SCRAM) 버튼을 추가해 출력을 낮추고 냉각을 높이며 경고를 크게 줄일 수 있게 했습니다."
+          ],
+          en: [
+            "Added a SCRAM button in the top bar to drop output, boost cooling, and sharply lower warning."
+          ],
+          jp: [
+            "上部バーにSCRAMボタンを追加し、出力低下・冷却強化・警告の大幅低減を行えるようにしました。"
+          ]
+        }
+      },
+      {
         version: "v1.1",
         date: "2026-12-21",
         tag: { ko: "패치", en: "Patch", jp: "パッチ" },
@@ -806,6 +869,33 @@
     ];
 
     const UPDATE_NOTES = [
+      {
+        version: "v1.2",
+        date: "2026-12-21",
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
+        title: {
+          ko: "지역별 특성·모듈 업그레이드 트리·엔딩 칭호·개인 프로필 추가",
+          en: "Added Regional Traits, Module Upgrade Tree, Ending Titles & Personal Profile",
+          jp: "地域特性・モジュール強化ツリー・エンディング称号・個人プロフィールを追加"
+        },
+        items: {
+          ko: [
+            "건설 부지별 발전량·냉각·호감도 차이가 실제 운영 계산에 반영되도록 했습니다.",
+            "냉각 강화·제어봉 정밀도·자동 방열 모듈 업그레이드 트리를 추가했습니다.",
+            "운영 종료 시 기록에 따른 칭호 부여와 프로필 사진·아바타 꾸미기 기능을 추가했습니다."
+          ],
+          en: [
+            "Applied site-specific generation, cooling, and favor modifiers to yearly simulation.",
+            "Added a module upgrade tree for cooling boost, rod precision, and auto venting.",
+            "Added ending titles and personal profile customization with avatar presets and photo upload."
+          ],
+          jp: [
+            "建設サイトごとの発電・冷却・好感補正を年次運用計算に反映しました。",
+            "冷却強化・制御棒精度・自動放熱のモジュール強化ツリーを追加しました。",
+            "終了時の称号付与と、プリセット・写真アップロードによるプロフィール設定を追加しました。"
+          ]
+        }
+      },
       {
         version: "v1.1",
         date: "2026-12-21",
@@ -862,6 +952,8 @@
         skip: "바로 입장",
         loading: "시스템 초기화 중...",
         profile: "프로필",
+        titlePrefix: "칭호",
+        defaultTitle: "신입 SMR 관리자",
         loginSiteBtn: "로그인 / 부지 저장",
         mainTitle: "소형모듈원전(SMR) 운영 시뮬레이터",
         mainSub: "기업 이름과 난이도(상/중/하), 세계지도 건설 부지, 운영 기간(2026년 시작·5~100년)을 설정하세요.",
@@ -891,6 +983,7 @@
           "로그인 및 다중 부지 저장으로 여러 부지에 SMR을 건설·관리할 수 있습니다."
         ],
         home: "홈",
+        scramBtn: "비상 정지 (SCRAM)",
         quickSave: "부지 저장",
         stepYear: "1년 진행",
         dilemma: "이슈 & 시나리오",
@@ -907,7 +1000,7 @@
         rod: "제어봉 삽입률 (%)",
         tabCustom: "상점·스킨·정책",
         tabAerial: "상공 뷰·재난",
-        tabSites: "계정·부지 저장",
+        tabSites: "계정·프로필·부지",
         tabQuest: "퀘스트",
         tabDaily: "일일 보상",
         tabSettings: "설정·음악",
@@ -918,11 +1011,16 @@
         buyCryBtn: "크리스탈 +30 교환 (1,000 CR)",
         buyBuffBtn: "발전량 버프 강화 (20 CRY)",
         buffStatus: (lv) => `현재 크리스탈 발전량 버프: +${lv * 15}% (Lv.${lv})`,
+        modTreeHeading: "모듈 업그레이드 트리 (성향 선택)",
+        modCoolingLabel: (lv) => `냉각 강화 Lv.${lv} (250 CR)`,
+        modRodsLabel: (lv) => `제어봉 정밀도 Lv.${lv} (250 CR)`,
+        modVentLabel: (lv) => `자동 방열 Lv.${lv} (250 CR)`,
+        modTreeStatus: (cLv, rLv, vLv) => `냉각 Lv.${cLv} · 정밀도 Lv.${rLv} · 방열 Lv.${vLv}`,
         policyHeading: "지역 정책 & 주민 호감 관리 (10% 미만 파산)",
         policyWelfareBtn: "지역 상생 사업 (-200 CR, 호감 +10%)",
         policyGridBtn: "전력 계통 투자 (-250 CR, 호감 -6%·발전 +12%)",
         coolWarnBtn: "안전 점검·방열 (-180 CR, 경고 -15%)",
-        policyStatus: (g, u) => `주민 호감 10% 미만 시 파산 · 계통 투자 보너스: +${g}% · 연 유지비: ${u} CR`,
+        policyStatus: (g, u, siteNote) => `주민 호감 10% 미만 시 파산 · 계통 투자: +${g}% · 유지비: ${u} CR · 부지: ${siteNote}`,
         skinHeading: "설비 스킨 (기본 2종 + 구매 2종) & 확장",
         upgradeBtn: "설비 확장 (300 CR)",
         buyLabel: "구매",
@@ -946,9 +1044,10 @@
         aerialSumDanger: (w) => `경고 ${w}% 위험 단계입니다. 온도와 출력을 낮추면 매년 경고가 감소하고, 방열 조치로 즉시 줄일 수 있습니다.`,
         aerialSumWarn: (w, f) => `경고 ${w}% 주의 단계 · 인근 마을 호감 ${f}% · 안정 운전 시 경고가 점차 낮아집니다.`,
         aerialSumSafe: (w, f) => `상공 조감 감시 정상 (경고 ${w}%, 주민 호감 ${f}%).`,
-        sitesHeading: "계정 로그인 & 다중 부지 저장",
-        sitesSub: "계정 ID를 설정하고 부지를 저장·불러오기할 수 있습니다. 부지를 선택한 뒤 지우기 버튼으로 삭제하세요.",
+        sitesHeading: "계정 로그인 · 개인 프로필 & 다중 부지 저장",
+        sitesSub: "계정 ID를 설정하고 프로필 사진과 부지를 저장·불러오기할 수 있습니다. 부지를 선택한 뒤 지우기 버튼으로 삭제하세요.",
         applyAccountBtn: "계정 적용",
+        uploadPhotoBtn: "사진 업로드",
         selectedSlotNone: "선택된 부지: 없음",
         selectedSlot: (name) => `선택된 부지: ${name}`,
         clearSelectBtn: "선택 해제",
@@ -993,6 +1092,8 @@
         skip: "Enter Now",
         loading: "Initializing system...",
         profile: "Profile",
+        titlePrefix: "Title",
+        defaultTitle: "Rookie SMR Operator",
         loginSiteBtn: "Login / Save Sites",
         mainTitle: "Small Modular Reactor (SMR) Simulator",
         mainSub: "Set your company name, difficulty (High/Mid/Low), world map site, and 2026-start duration (5–100 yrs).",
@@ -1022,6 +1123,7 @@
           "Log in and save multiple site slots to build and manage SMRs across the map."
         ],
         home: "Home",
+        scramBtn: "SCRAM",
         quickSave: "Save Site",
         stepYear: "Advance 1 Yr",
         dilemma: "Issues & Scenario",
@@ -1038,7 +1140,7 @@
         rod: "Control Rods (%)",
         tabCustom: "Shop·Skins·Policy",
         tabAerial: "Aerial·Disaster",
-        tabSites: "Account·Slots",
+        tabSites: "Account·Profile·Slots",
         tabQuest: "Quests",
         tabDaily: "Daily Reward",
         tabSettings: "Settings·Audio",
@@ -1049,11 +1151,16 @@
         buyCryBtn: "Exchange +30 CRY (1,000 CR)",
         buyBuffBtn: "Upgrade Output Buff (20 CRY)",
         buffStatus: (lv) => `Current Crystal Output Buff: +${lv * 15}% (Lv.${lv})`,
+        modTreeHeading: "Module Upgrade Tree",
+        modCoolingLabel: (lv) => `Cooling Boost Lv.${lv} (250 CR)`,
+        modRodsLabel: (lv) => `Rod Precision Lv.${lv} (250 CR)`,
+        modVentLabel: (lv) => `Auto Vent Lv.${lv} (250 CR)`,
+        modTreeStatus: (cLv, rLv, vLv) => `Cooling Lv.${cLv} · Precision Lv.${rLv} · Vent Lv.${vLv}`,
         policyHeading: "Local Policy & Public Favor (Bankrupt <10%)",
         policyWelfareBtn: "Community Program (-200 CR, Favor +10%)",
         policyGridBtn: "Grid Investment (-250 CR, Favor -6%, Out +12%)",
         coolWarnBtn: "Safety Cooling (-180 CR, Warning -15%)",
-        policyStatus: (g, u) => `Bankrupt if favor <10% · Grid bonus: +${g}% · Upkeep: ${u} CR/yr`,
+        policyStatus: (g, u, siteNote) => `Bankrupt <10% favor · Grid: +${g}% · Upkeep: ${u} CR · Site: ${siteNote}`,
         skinHeading: "Reactor Skins (2 Free + 2 Shop) & Expansion",
         upgradeBtn: "Expand Facility (300 CR)",
         buyLabel: "Buy",
@@ -1077,9 +1184,10 @@
         aerialSumDanger: (w) => `Warning at ${w}% (Danger). Lower output/temp or use cooling to reduce it.`,
         aerialSumWarn: (w, f) => `Warning at ${w}% (Caution) · Town favor ${f}% · Safe operation lowers warning.`,
         aerialSumSafe: (w, f) => `Aerial monitoring normal (Warning ${w}%, Favor ${f}%).`,
-        sitesHeading: "Account Login & Multi-Site Slots",
-        sitesSub: "Set an account ID to save/load sites. Select a slot and click Delete to remove it.",
+        sitesHeading: "Account Login · Personal Profile & Multi-Site Slots",
+        sitesSub: "Set an account ID to customize your profile and save/load sites. Select a slot and click Delete to remove it.",
         applyAccountBtn: "Apply ID",
+        uploadPhotoBtn: "Upload Photo",
         selectedSlotNone: "Selected slot: None",
         selectedSlot: (name) => `Selected slot: ${name}`,
         clearSelectBtn: "Deselect",
@@ -1124,6 +1232,8 @@
         skip: "今すぐ入る",
         loading: "システム初期化中...",
         profile: "プロフィール",
+        titlePrefix: "称号",
+        defaultTitle: "見習いSMR管理者",
         loginSiteBtn: "ログイン / サイト保存",
         mainTitle: "小型モジュール炉（SMR）運用シミュレーター",
         mainSub: "企業名・難易度（上/中/下）・世界地図サイト・運用期間（2026年開始・5〜100年）を設定しましょう。",
@@ -1153,6 +1263,7 @@
           "ログインと複数スロット保存で様々なサイトを管理できます。"
         ],
         home: "ホーム",
+        scramBtn: "緊急停止 (SCRAM)",
         quickSave: "サイト保存",
         stepYear: "1年進める",
         dilemma: "課題＆シナリオ",
@@ -1169,7 +1280,7 @@
         rod: "制御棒挿入率 (%)",
         tabCustom: "ショップ·スキン·政策",
         tabAerial: "上空ビュー·災害",
-        tabSites: "アカウント·保存",
+        tabSites: "アカウント·プロフィール·保存",
         tabQuest: "クエスト",
         tabDaily: "デイリー報酬",
         tabSettings: "設定·音楽",
@@ -1180,11 +1291,16 @@
         buyCryBtn: "クリスタル +30 交換 (1,000 CR)",
         buyBuffBtn: "発電量バフ強化 (20 CRY)",
         buffStatus: (lv) => `現在のクリスタル出力バフ: +${lv * 15}% (Lv.${lv})`,
+        modTreeHeading: "モジュール強化ツリー",
+        modCoolingLabel: (lv) => `冷却強化 Lv.${lv} (250 CR)`,
+        modRodsLabel: (lv) => `制御棒精度 Lv.${lv} (250 CR)`,
+        modVentLabel: (lv) => `自動放熱 Lv.${lv} (250 CR)`,
+        modTreeStatus: (cLv, rLv, vLv) => `冷却 Lv.${cLv} · 精度 Lv.${rLv} · 放熱 Lv.${vLv}`,
         policyHeading: "地域政策＆住民好感管理（10%未満で破産）",
         policyWelfareBtn: "地域共生事業 (-200 CR, 好感 +10%)",
         policyGridBtn: "送電網投資 (-250 CR, 好感 -6%·発電 +12%)",
         coolWarnBtn: "安全点検·放熱 (-180 CR, 警告 -15%)",
-        policyStatus: (g, u) => `好感10%未満で破産 · 送電ボーナス: +${g}% · 年維持費: ${u} CR`,
+        policyStatus: (g, u, siteNote) => `好感10%未満で破産 · 送電: +${g}% · 維持費: ${u} CR · サイト: ${siteNote}`,
         skinHeading: "設備スキン（基本2種＋購入2種）＆拡張",
         upgradeBtn: "設備拡張 (300 CR)",
         buyLabel: "購入",
@@ -1208,9 +1324,10 @@
         aerialSumDanger: (w) => `警告${w}%の危険段階です。出力・温度を下げるか放熱措置を行ってください。`,
         aerialSumWarn: (w, f) => `警告${w}%の注意段階 · 近隣好感 ${f}% · 安全運転で警告が下がります。`,
         aerialSumSafe: (w, f) => `上空監視正常（警告 ${w}%、住民好感 ${f}%）。`,
-        sitesHeading: "アカウントログイン＆複数サイト保存",
-        sitesSub: "アカウントIDを設定してサイトを保存・読込できます。選択後に「削除」ボタンで消去できます。",
+        sitesHeading: "アカウントログイン·個人プロフィール＆複数サイト保存",
+        sitesSub: "アカウントIDを設定してプロフィール装飾やサイト保存・読込ができます。選択後に「削除」ボタンで消去できます。",
         applyAccountBtn: "アカウント適用",
+        uploadPhotoBtn: "写真アップロード",
         selectedSlotNone: "選択されたサイト: なし",
         selectedSlot: (name) => `選択されたサイト: ${name}`,
         clearSelectBtn: "選択解除",
@@ -1241,9 +1358,9 @@
         warnRuleHeading: "警告システム案内",
         warnRuleSub: "警告値は0〜100%で変化し、安全運転で下がります。爆発は100%到達時かプレビュー時のみ再生されます。",
         logHeading: "運用ログ",
-        patchHeading: "パッチノート",
+        patchHeading: "패치 노트",
         patchSub: "パッチ履歴を確認できます。",
-        updateHeading: "アップデート",
+        updateHeading: "업데이트",
         updateSub: "アップデート履歴を確認できます。",
         close: "閉じる",
         authModalTitle: "ログイン＆サイト読込",
@@ -1283,11 +1400,11 @@
     };
 
     const SITES = [
-      { id: "korea", name: { ko: "동해·한반도", en: "East Sea / Korea", jp: "東海・韓半島" }, note: { ko: "냉각 효율 우수", en: "High cooling efficiency", jp: "冷却効率に優れる" } },
-      { id: "na", name: { ko: "북미 그리드", en: "North America Grid", jp: "北米グリッド" }, note: { ko: "대규모 계통", en: "Large power grid", jp: "大規模電力網" } },
-      { id: "eu", name: { ko: "북유럽 연안", en: "North Sea Coast", jp: "北海沿岸" }, note: { ko: "저온 해수 냉각", en: "Cold seawater cooling", jp: "低温海水冷却" } },
-      { id: "sa", name: { ko: "안데스 고원", en: "Andes Highland", jp: "アンデス高原" }, note: { ko: "산업 전력 수요", en: "Industrial demand", jp: "産業電力需要" } },
-      { id: "au", name: { ko: "오세아니아", en: "Oceania Hub", jp: "オセアニア拠点" }, note: { ko: "광역 전력 공급", en: "Wide-area supply", jp: "広域電力供給" } }
+      { id: "korea", name: { ko: "동해·한반도", en: "East Sea / Korea", jp: "東海・韓半島" }, note: { ko: "냉각 +14 · 발전 +5%", en: "Cool +14 · Gen +5%", jp: "冷却+14 · 発電+5%" }, genMult: 1.05, coolBonus: 14, favorDelta: 0 },
+      { id: "na", name: { ko: "북미 그리드", en: "North America Grid", jp: "北米グリッド" }, note: { ko: "발전 +12% · 호감 -1", en: "Gen +12% · Favor -1", jp: "発電+12% · 好感-1" }, genMult: 1.12, coolBonus: 0, favorDelta: -1 },
+      { id: "eu", name: { ko: "북유럽 연안", en: "North Sea Coast", jp: "北海沿岸" }, note: { ko: "냉각 +20 · 호감 +1", en: "Cool +20 · Favor +1", jp: "冷却+20 · 好感+1" }, genMult: 1.02, coolBonus: 20, favorDelta: 1 },
+      { id: "sa", name: { ko: "안데스 고원", en: "Andes Highland", jp: "アンデス高原" }, note: { ko: "발전 +15% · 냉각 -8", en: "Gen +15% · Cool -8", jp: "発電+15% · 冷却-8" }, genMult: 1.15, coolBonus: -8, favorDelta: 0 },
+      { id: "au", name: { ko: "오세아니아", en: "Oceania Hub", jp: "オセ아ニア拠点" }, note: { ko: "발전 +8% · 냉각 +8", en: "Gen +8% · Cool +8", jp: "発電+8% · 冷却+8" }, genMult: 1.08, coolBonus: 8, favorDelta: 0 }
     ];
 
     const SKINS = [
@@ -1306,6 +1423,8 @@
 
     const state = {
       user: localStorage.getItem("smr_active_user") || "게스트",
+      avatar: localStorage.getItem("smr_profile_avatar") || "⚛️",
+      earnedTitle: localStorage.getItem("smr_earned_title") || "",
       lang: "ko",
       company: "넥스트코어 SMR",
       difficulty: "mid",
@@ -1320,6 +1439,9 @@
       favor: 65,
       buffLv: 0,
       gridBonusPct: 0,
+      modCoolingLv: 0,
+      modRodsLv: 0,
+      modVentLv: 0,
       outPct: 55,
       coolPct: 70,
       rodPct: 45,
@@ -1341,6 +1463,45 @@
 
     let selectedSlotIndex = null;
     const t = () => I18N[state.lang] || I18N.ko;
+
+    function computeEndingTitle() {
+      if (state.lang === "en") {
+        if (state.gwh >= 3500 && state.warnPct <= 25) return "Master Grid Architect";
+        if (state.warnPct <= 15 && state.favor >= 75) return "Guardian of Safety";
+        if (state.gwh >= 2000) return "High-Output Strategist";
+        return "Rookie SMR Operator";
+      }
+      if (state.lang === "jp") {
+        if (state.gwh >= 3500 && state.warnPct <= 25) return "広域エネルギー巨匠";
+        if (state.warnPct <= 15 && state.favor >= 75) return "徹底した安全管理者";
+        if (state.gwh >= 2000) return "高出力オペレーター";
+        return "見習いSMR管理者";
+      }
+      if (state.gwh >= 3500 && state.warnPct <= 25) return "광역 에너지 거장";
+      if (state.warnPct <= 15 && state.favor >= 75) return "철저한 안전 관리자";
+      if (state.gwh >= 2000) return "고효율 운영 전문가";
+      return "신입 SMR 관리자";
+    }
+
+    function currentTitleText() {
+      return state.earnedTitle || computeEndingTitle();
+    }
+
+    function syncProfileAvatarUI() {
+      const box = document.getElementById("profile-avatar-view");
+      if (!box) return;
+      if (state.avatar && state.avatar.startsWith("data:image/")) {
+        box.innerHTML = `<img src="${state.avatar}" alt="avatar" style="width:100%; height:100%; object-fit:cover; border-radius:16px;" />`;
+      } else {
+        box.textContent = state.avatar || "⚛️";
+      }
+      const titleEl = document.getElementById("profile-title-info");
+      if (titleEl) titleEl.textContent = `${t().titlePrefix}: ${currentTitleText()}`;
+      const mainBadge = document.getElementById("main-title-badge");
+      if (mainBadge) mainBadge.textContent = `${t().titlePrefix}: ${currentTitleText()}`;
+      const hudTitle = document.getElementById("hud-title");
+      if (hudTitle) hudTitle.textContent = `${t().titlePrefix}: ${currentTitleText()}`;
+    }
 
     /* ==================== WEB AUDIO ==================== */
     const AudioEngine = {
@@ -1489,6 +1650,7 @@
       syncSiteSelection();
       syncSoundUI();
       refreshDailyStatus();
+      syncProfileAvatarUI();
       syncHud();
     }
 
@@ -1508,7 +1670,9 @@
         lang: state.lang, company: state.company, difficulty: state.difficulty, siteId: state.siteId,
         years: state.years, yearStep: state.yearStep, cr: state.cr, cry: state.cry, gwh: state.gwh,
         temp: state.temp, warnPct: state.warnPct, favor: state.favor, buffLv: state.buffLv,
-        gridBonusPct: state.gridBonusPct, outPct: state.outPct, coolPct: state.coolPct, rodPct: state.rodPct,
+        gridBonusPct: state.gridBonusPct, modCoolingLv: state.modCoolingLv,
+        modRodsLv: state.modRodsLv, modVentLv: state.modVentLv, earnedTitle: state.earnedTitle,
+        outPct: state.outPct, coolPct: state.coolPct, rodPct: state.rodPct,
         skinIdx: state.skinIdx, unlockedSkins: [...state.unlockedSkins], claimedQuests: [...state.claimedQuests],
         level: state.level, seconds: state.seconds, tenMinCount: state.tenMinCount,
         got45Reward: state.got45Reward, hiddenDone: state.hiddenDone, logs: [...state.logs],
@@ -1525,7 +1689,10 @@
         cr: typeof snap.cr === "number" ? snap.cr : 900, cry: typeof snap.cry === "number" ? snap.cry : 100,
         gwh: snap.gwh || 0, temp: snap.temp || 315, warnPct: typeof snap.warnPct === "number" ? snap.warnPct : 0,
         favor: typeof snap.favor === "number" ? snap.favor : 65, buffLv: snap.buffLv || 0,
-        gridBonusPct: snap.gridBonusPct || 0, outPct: snap.outPct ?? 55, coolPct: snap.coolPct ?? 70,
+        gridBonusPct: snap.gridBonusPct || 0, modCoolingLv: snap.modCoolingLv || 0,
+        modRodsLv: snap.modRodsLv || 0, modVentLv: snap.modVentLv || 0,
+        earnedTitle: snap.earnedTitle || state.earnedTitle,
+        outPct: snap.outPct ?? 55, coolPct: snap.coolPct ?? 70,
         rodPct: snap.rodPct ?? 45, skinIdx: snap.skinIdx || 0,
         unlockedSkins: Array.isArray(snap.unlockedSkins) ? [...snap.unlockedSkins] : ["cyber_blue", "eco_mint"],
         claimedQuests: Array.isArray(snap.claimedQuests) ? [...snap.claimedQuests] : [],
@@ -1709,7 +1876,13 @@
       if (state.logs.length > 35) state.logs.pop();
       document.getElementById("log-list").innerHTML = state.logs.map((item) => `<div class="log-entry">${item}</div>`).join("");
     }
-    function getGenBuffRate() { return 1 + state.buffLv * 0.15 + state.gridBonusPct / 100; }
+    function getActiveSite() {
+      return SITES.find((s) => s.id === state.siteId) || SITES[0];
+    }
+    function getGenBuffRate() {
+      const site = getActiveSite();
+      return (1 + state.buffLv * 0.15 + state.gridBonusPct / 100) * site.genMult;
+    }
 
     function syncSiteSelection() {
       document.querySelectorAll(".map-pin").forEach((pin) => pin.classList.toggle("selected", pin.dataset.site === state.siteId));
@@ -1874,9 +2047,10 @@
 
     function syncHud() {
       const c = t();
-      const site = SITES.find((s) => s.id === state.siteId) || SITES[0];
+      const site = getActiveSite();
       const calYr = 2026 + state.yearStep - 1;
       document.getElementById("hud-user").textContent = `${c.profile}: ${state.user}`;
+      document.getElementById("hud-title").textContent = `${c.titlePrefix}: ${currentTitleText()}`;
       document.getElementById("hud-company").textContent = state.company || "넥스트코어 SMR";
       document.getElementById("hud-diff").textContent = `${c.diffPrefix}: ${DIFF_CONFIG[state.difficulty].label[state.lang]}`;
       document.getElementById("hud-site").textContent = site.name[state.lang];
@@ -1909,11 +2083,16 @@
 
       document.getElementById("reactor-stage").classList.toggle("shake", state.temp > 485 || state.warnPct >= 75);
       document.getElementById("buff-status-txt").textContent = c.buffStatus(state.buffLv);
-      document.getElementById("policy-status-txt").textContent = c.policyStatus(state.gridBonusPct, DIFF_CONFIG[state.difficulty].upkeep);
+      document.getElementById("mod-cooling-btn").textContent = c.modCoolingLabel(state.modCoolingLv);
+      document.getElementById("mod-rods-btn").textContent = c.modRodsLabel(state.modRodsLv);
+      document.getElementById("mod-vent-btn").textContent = c.modVentLabel(state.modVentLv);
+      document.getElementById("mod-tree-status").textContent = c.modTreeStatus(state.modCoolingLv, state.modRodsLv, state.modVentLv);
+      document.getElementById("policy-status-txt").textContent = c.policyStatus(state.gridBonusPct, DIFF_CONFIG[state.difficulty].upkeep, site.note[state.lang]);
 
       const ms = [2500, 5000, 8500].map((target) => `${target.toLocaleString()} GWh (${state.gwh >= target ? c.done : c.wait})`).join(" / ");
       document.getElementById("milestone-line").textContent = `${c.milestonePrefix}: ${ms}`;
 
+      syncProfileAvatarUI();
       updateTimerHud();
       syncAerialView();
       renderSkins();
@@ -1942,10 +2121,27 @@
       document.querySelectorAll(".sim-tab").forEach((p) => p.style.display = p.id === "tab-aerial" ? "block" : "none");
     }
 
+    function executeScram() {
+      state.outPct = 10;
+      state.coolPct = 100;
+      state.rodPct = 100;
+      state.temp = Math.max(270, state.temp - 85);
+      state.warnPct = Math.max(0, state.warnPct - 25);
+      state.cr -= 120;
+      document.getElementById("rng-out").value = state.outPct;
+      document.getElementById("rng-cool").value = state.coolPct;
+      document.getElementById("rng-rod").value = state.rodPct;
+      AudioEngine.playTone(320, 0.2, "sawtooth", 0.25, 0);
+      pushLog("SCRAM (-120 CR, Warn -25%)");
+      syncHud();
+    }
+
     function advanceYear() {
       const cfg = DIFF_CONFIG[state.difficulty];
-      const heat = (state.outPct * 3.7 - state.rodPct * 1.5) * cfg.heatMult;
-      const cool = state.coolPct * 2.4 + (state.level - 1) * 16;
+      const site = getActiveSite();
+      const rodFactor = Math.max(0.65, 1.5 - state.modRodsLv * 0.12);
+      const heat = (state.outPct * 3.7 - state.rodPct * rodFactor) * cfg.heatMult;
+      const cool = state.coolPct * 2.4 + (state.level - 1) * 16 + state.modCoolingLv * 18 + site.coolBonus;
       state.temp = Math.max(260, Math.min(620, 292 + heat - cool + (Math.random() * 14 - 7)));
 
       const gen = Math.max(85, Math.round(state.outPct * (100 - state.rodPct * 0.42) * 1.48 * (1 + (state.level - 1) * 0.14) * getGenBuffRate()));
@@ -1954,14 +2150,17 @@
       const netCr = revenue - cfg.upkeep;
       state.cr += netCr;
       state.cry += state.temp >= 295 && state.temp <= 445 ? 25 : 10;
+      if (site.favorDelta !== 0) {
+        state.favor = Math.max(0, Math.min(100, state.favor + site.favorDelta));
+      }
 
       if (state.temp > 460 || state.outPct > 105) {
-        const extra = state.temp > 510 ? cfg.warnGain + 10 : cfg.warnGain;
+        const extra = Math.max(3, (state.temp > 510 ? cfg.warnGain + 10 : cfg.warnGain) - state.modVentLv * 4);
         state.warnPct = Math.min(100, state.warnPct + extra);
         state.favor = Math.max(0, Math.min(100, state.favor - 5));
         pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · +${extra}% → ${Math.round(state.warnPct)}%`);
       } else if (state.temp <= 430 && state.outPct <= 100 && state.coolPct >= 65 && state.warnPct > 0) {
-        const drop = state.coolPct >= 80 ? 8 : 5;
+        const drop = (state.coolPct >= 80 ? 8 : 5) + state.modVentLv * 3;
         state.warnPct = Math.max(0, state.warnPct - drop);
         pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · -${drop}% → ${Math.round(state.warnPct)}%`);
       } else {
@@ -1994,8 +2193,10 @@
       }
 
       if (state.yearStep >= state.years) {
+        state.earnedTitle = computeEndingTitle();
+        localStorage.setItem("smr_earned_title", state.earnedTitle);
         syncHud();
-        showModal("Complete!", `${state.gwh.toLocaleString()} GWh / ${Math.round(state.cr).toLocaleString()} CR`, [
+        showModal("Complete!", `${state.gwh.toLocaleString()} GWh / ${Math.round(state.cr).toLocaleString()} CR · ${t().titlePrefix}: ${state.earnedTitle}`, [
           { label: t().home, kind: "primary", action: () => gotoScreen("main-screen") },
           { label: "+5y", action: () => { state.years += 5; state.yearStep += 1; syncHud(); } }
         ]);
@@ -2071,6 +2272,46 @@
       if (txt) txt.textContent = claimed ? c.dailyClaimed : c.dailyAvailable;
     }
 
+    document.querySelectorAll(".avatar-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.avatar = btn.dataset.avatar;
+        localStorage.setItem("smr_profile_avatar", state.avatar);
+        syncProfileAvatarUI();
+      });
+    });
+
+    document.getElementById("profile-photo-input").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          state.avatar = reader.result;
+          localStorage.setItem("smr_profile_avatar", state.avatar);
+          syncProfileAvatarUI();
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("mod-cooling-btn").addEventListener("click", () => {
+      if (state.cr < 250) return;
+      state.cr -= 250; state.modCoolingLv += 1;
+      pushLog(`Cooling Mod Lv.${state.modCoolingLv} (-250 CR)`); syncHud();
+    });
+    document.getElementById("mod-rods-btn").addEventListener("click", () => {
+      if (state.cr < 250) return;
+      state.cr -= 250; state.modRodsLv += 1;
+      pushLog(`Rods Mod Lv.${state.modRodsLv} (-250 CR)`); syncHud();
+    });
+    document.getElementById("mod-vent-btn").addEventListener("click", () => {
+      if (state.cr < 250) return;
+      state.cr -= 250; state.modVentLv += 1;
+      pushLog(`Vent Mod Lv.${state.modVentLv} (-250 CR)`); syncHud();
+    });
+
+    document.getElementById("scram-btn").addEventListener("click", executeScram);
+
     document.getElementById("claim-daily-btn").addEventListener("click", () => {
       if (localStorage.getItem("smr_daily_claimed_date") === todayKey()) return;
       localStorage.setItem("smr_daily_claimed_date", todayKey());
@@ -2119,7 +2360,8 @@
       const cfg = DIFF_CONFIG[state.difficulty];
       Object.assign(state, {
         yearStep: 1, cr: cfg.cr, cry: cfg.cry, gwh: 0, temp: 315, warnPct: 0, favor: 65,
-        buffLv: 0, gridBonusPct: 0, skinIdx: 0, unlockedSkins: ["cyber_blue", "eco_mint"],
+        buffLv: 0, gridBonusPct: 0, modCoolingLv: 0, modRodsLv: 0, modVentLv: 0,
+        skinIdx: 0, unlockedSkins: ["cyber_blue", "eco_mint"],
         claimedQuests: [], level: 1, seconds: 0, tenMinCount: 0, got45Reward: false, hiddenDone: false, logs: []
       });
       selectedSlotIndex = null;
