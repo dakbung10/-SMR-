@@ -281,9 +281,9 @@
 
     .sub-box { padding: 11px 12px; border-radius: 12px; background: rgba(7, 17, 30, 0.78); border: 1px solid var(--line); margin-bottom: 10px; }
 
-    .patch-card { padding: 12px 14px; border-radius: 12px; background: rgba(7, 17, 30, 0.78); border: 1px solid var(--line); }
-    .patch-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-    .patch-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
+    .note-card { padding: 12px 14px; border-radius: 12px; background: rgba(7, 17, 30, 0.78); border: 1px solid var(--line); }
+    .note-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .note-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
 
     .logo-pad { width: 100%; max-width: 380px; height: 176px; border-radius: 14px; background: #071423; border: 1px solid var(--line); touch-action: none; }
     .mini-logo-square { width: 180px; height: 180px; aspect-ratio: 1 / 1; border-radius: 14px; background: #071423; border: 1px solid var(--line); display: block; }
@@ -327,6 +327,8 @@
       </div>
       <div class="row">
         <button id="open-auth-btn" class="btn" data-i18n="loginSiteBtn">로그인 / 부지 저장</button>
+        <button id="main-patch-btn" class="btn" data-i18n="tabPatch">패치 노트</button>
+        <button id="main-update-btn" class="btn" data-i18n="tabUpdate">업데이트</button>
         <div class="row" id="lang-group">
           <button class="btn active" data-lang="ko">한국어</button>
           <button class="btn" data-lang="en">English</button>
@@ -539,6 +541,7 @@
             <button class="btn" data-tab="settings" data-i18n="tabSettings">설정·음악</button>
             <button class="btn" data-tab="log" data-i18n="tabLog">운영 로그</button>
             <button class="btn" data-tab="patch" data-i18n="tabPatch">패치 노트</button>
+            <button class="btn" data-tab="update" data-i18n="tabUpdate">업데이트</button>
           </div>
 
           <div id="tab-custom" class="sim-tab">
@@ -726,8 +729,14 @@
 
           <div id="tab-patch" class="sim-tab" style="display:none;">
             <h3 data-i18n="patchHeading" style="margin:0 0 6px 0;">패치 노트</h3>
-            <p data-i18n="patchSub" class="muted" style="margin:0 0 12px 0;">버전별 업데이트 기록을 확인할 수 있습니다.</p>
+            <p data-i18n="patchSub" class="muted" style="margin:0 0 12px 0;">버그 수정 및 세부 조정 내역을 확인할 수 있습니다.</p>
             <div id="patch-notes-list" style="display:grid; gap:10px;"></div>
+          </div>
+
+          <div id="tab-update" class="sim-tab" style="display:none;">
+            <h3 data-i18n="updateHeading" style="margin:0 0 6px 0;">업데이트</h3>
+            <p data-i18n="updateSub" class="muted" style="margin:0 0 12px 0;">새 기능 및 시스템 확장 내역을 확인할 수 있습니다.</p>
+            <div id="update-notes-list" style="display:grid; gap:10px;"></div>
           </div>
         </div>
       </div>
@@ -749,54 +758,96 @@
       {
         version: "v1.1",
         date: "2026-12-21",
-        tag: { ko: "최신", en: "Latest", jp: "最新" },
+        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
         title: {
-          ko: "한국어·영어·일본어 전면 번역 및 패치 노트 탭 추가",
-          en: "Full KO/EN/JP Localization & Patch Notes Tab",
-          jp: "日・英・韓ローカライズ拡充＆パッチノートタブ追加"
+          ko: "다국어 번역 누락 보완 및 메인/시뮬레이션 내비게이션 연결",
+          en: "Localization Fixes & Top/Tab Navigation Wiring",
+          jp: "多言語翻訳の漏れ修正＆画面間ナビゲーション整備"
         },
         items: {
           ko: [
-            "세계지도 핀 이름, 건설 부지 카드, 난이도/연도 프리셋 버튼에 다국어를 적용했습니다.",
-            "상점·스킨·정책, 상공 뷰·재난, 계정·부지 저장, 퀘스트, 일일 보상, 설정·음악 탭 내부 문구를 번역했습니다.",
-            "버전별 변경 내역을 확인할 수 있는 패치 노트 탭을 추가했습니다."
+            "세계지도 핀 이름, 부지 카드, 난이도/연도 프리셋, 탭 내부 문구의 한국어·영어·일본어 번역을 보완했습니다.",
+            "메인 화면 상단바와 시뮬레이션 탭 바에서 패치 노트와 업데이트 내역을 바로 열 수 있도록 연결했습니다."
           ],
           en: [
-            "Localized world map pins, site cards, difficulty presets, and year buttons across KO, EN, and JP.",
-            "Translated controls and status messages across Shop/Policy, Aerial View, Site Slots, Quests, Daily Reward, and Audio settings.",
-            "Added a Patch Notes tab to review version update history."
+            "Fixed missing KO/EN/JP translations across map pins, site cards, presets, and tab panels.",
+            "Connected Patch Notes and Updates from both the main top bar and simulation tabs."
           ],
           jp: [
-            "世界地図ピン・建設サイトカード・難易度/年数ボタンを日・英・韓に対応させました。",
-            "ショップ・政策・上空ビュー・保存スロット・クエスト・デイリー報酬・音声設定の文言を翻訳しました。",
-            "バージョン履歴を確認できるパッチノートタブを追加しました。"
+            "地図ピン・サイトカード・プリセット・各タブ内の日英韓翻訳漏れを修正しました。",
+            "メイン上部バーとシミュレーションタブの両方からパッチノートとアップデートを開けるようにしました。"
           ]
         }
       },
       {
         version: "v1.0",
         date: "2026-12-17",
-        tag: { ko: "초기 릴리스", en: "Initial", jp: "初期版" },
+        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
         title: {
-          ko: "SMR 운영 시뮬레이터 및 부지 저장 시스템 구축",
-          en: "SMR Simulator & Multi-Site Slot System",
-          jp: "SMR運用シミュレーター＆サイト保存機能"
+          ko: "초기 릴리스 안정화 및 슬롯 관리",
+          en: "Initial Release Stability & Slot Management",
+          jp: "初期リリース安定化＆スロット管理"
         },
         items: {
           ko: [
-            "기업명·난이도(상/중/하)·세계지도 부지·운영 기간(2026년 시작, 5~100년) 설정 화면을 구성했습니다.",
-            "출력·냉각 펌프·제어봉 조작에 따른 노심 온도, 누적 경고, 주민 호감, 연간 발전량 계산 로직을 구현했습니다.",
-            "프로필별 다중 부지 저장 슬롯과 상공 조감·재난 폭발 연출을 추가했습니다."
+            "프로필별 부지 슬롯 저장·불러오기·선택·삭제 동작을 정비했습니다.",
+            "경고 100% 도달 및 미리보기 시 상공 지도 폭발 연출이 재생되도록 구성했습니다."
           ],
           en: [
-            "Built setup controls for company name, difficulty, world site, and 2026-start operating span (5–100 years).",
-            "Implemented yearly simulation for core temperature, warning level, public favor, and power output.",
-            "Added profile-based site save slots and aerial disaster/explosion visuals."
+            "Set up profile-based site slot saving, loading, selection, and deletion.",
+            "Configured aerial map explosion playback at 100% warning or via preview."
           ],
           jp: [
-            "企業名・難易度・世界サイト・運用期間（2026年開始、5〜100年）の設定画面を作成しました。",
-            "出力・冷却ポンプ・制御棒操作に応じた炉心温度・警告値・住民好感・発電量計算を実装しました。",
-            "プロフィール別保存スロットと上空俯瞰・爆発演出を追加しました。"
+            "プロフィール別のサイト保存・読込・選択・削除処理を整備しました。",
+            "警告100%到達時とプレビュー時に上空地図の爆発演出が再生されるようにしました。"
+          ]
+        }
+      }
+    ];
+
+    const UPDATE_NOTES = [
+      {
+        version: "v1.1",
+        date: "2026-12-21",
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
+        title: {
+          ko: "패치 노트 및 업데이트 분리 탭·모달 추가",
+          en: "Added Separate Patch Notes & Updates Tabs/Modals",
+          jp: "パッチノートとアップデートのタブ・モーダルを追加"
+        },
+        items: {
+          ko: [
+            "패치 내역과 업데이트 내역을 각각 관리할 수 있도록 별도 탭과 메인 화면 버튼을 추가했습니다."
+          ],
+          en: [
+            "Added dedicated tabs and main-screen buttons to keep patches and updates separate."
+          ],
+          jp: [
+            "パッチ履歴とアップデート履歴を分けて管理できるよう専用タブとメインボタンを追加しました。"
+          ]
+        }
+      },
+      {
+        version: "v1.0",
+        date: "2026-12-17",
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
+        title: {
+          ko: "SMR 운영 시뮬레이터 기본 기능 구축",
+          en: "Core SMR Simulator Features Launched",
+          jp: "SMR運用シミュレーター基本機能の公開"
+        },
+        items: {
+          ko: [
+            "기업명·난이도·세계지도 부지·운영 기간 설정, 로고 스튜디오, 연간 운영 시뮬레이션을 추가했습니다.",
+            "상점·스킨·지역 정책·퀘스트·일일 보상·Web Audio 사운드 기능을 반영했습니다."
+          ],
+          en: [
+            "Added setup options, logo studio, yearly reactor simulation, shop, skins, policies, quests, daily rewards, and audio.",
+            "Included aerial view monitoring and disaster controls."
+          ],
+          jp: [
+            "初期設定・ロゴスタジオ・年次運用・ショップ・スキン・政策・クエスト・デイリー報酬・音声機能を追加しました。",
+            "上空ビュー監視と災害制御を反映しました。"
           ]
         }
       }
@@ -859,6 +910,7 @@
         tabSettings: "설정·음악",
         tabLog: "운영 로그",
         tabPatch: "패치 노트",
+        tabUpdate: "업데이트",
         shopHeading: "상점: CR → 크리스탈 교환 & 발전량 버프",
         buyCryBtn: "크리스탈 +30 교환 (1,000 CR)",
         buyBuffBtn: "발전량 버프 강화 (20 CRY)",
@@ -925,7 +977,9 @@
         warnRuleSub: "경고 수치는 0~100% 범위에서 변하며, 안전 운전 시 조금씩 낮아집니다. 폭발 이펙트는 경고가 100%에 도달할 때와 지도 폭발 미리보기를 누를 때만 재생됩니다.",
         logHeading: "운영 로그",
         patchHeading: "패치 노트",
-        patchSub: "버전별 업데이트 기록을 확인할 수 있습니다.",
+        patchSub: "패치 내역을 확인할 수 있습니다.",
+        updateHeading: "업데이트",
+        updateSub: "업데이트 내역을 확인할 수 있습니다.",
         close: "닫기",
         authModalTitle: "로그인 & 다중 부지 불러오기",
         authModalBody: "프로필별로 여러 부지의 건설·운영 기록을 보관하고 불러올 수 있습니다.",
@@ -987,6 +1041,7 @@
         tabSettings: "Settings·Audio",
         tabLog: "Logs",
         tabPatch: "Patch Notes",
+        tabUpdate: "Updates",
         shopHeading: "Shop: CR → Crystal & Output Buff",
         buyCryBtn: "Exchange +30 CRY (1,000 CR)",
         buyBuffBtn: "Upgrade Output Buff (20 CRY)",
@@ -1053,7 +1108,9 @@
         warnRuleSub: "Warning ranges from 0–100% and drops under safe operation. Blast plays only at 100% or via preview.",
         logHeading: "Operation Logs",
         patchHeading: "Patch Notes",
-        patchSub: "Review version history and recent changes.",
+        patchSub: "Review patch entries.",
+        updateHeading: "Updates",
+        updateSub: "Review update entries.",
         close: "Close",
         authModalTitle: "Login & Load Site Slots",
         authModalBody: "Store and load multiple SMR sites under each profile ID.",
@@ -1115,6 +1172,7 @@
         tabSettings: "設定·音楽",
         tabLog: "運用ログ",
         tabPatch: "パッチノート",
+        tabUpdate: "アップデート",
         shopHeading: "ショップ: CR → クリスタル交換＆出力バフ",
         buyCryBtn: "クリスタル +30 交換 (1,000 CR)",
         buyBuffBtn: "発電量バフ強化 (20 CRY)",
@@ -1181,7 +1239,9 @@
         warnRuleSub: "警告値は0〜100%で変化し、安全運転で下がります。爆発は100%到達時かプレビュー時のみ再生されます。",
         logHeading: "運用ログ",
         patchHeading: "パッチノート",
-        patchSub: "バージョンごとの更新履歴を確認できます。",
+        patchSub: "パッチ履歴を確認できます。",
+        updateHeading: "アップデート",
+        updateSub: "アップデート履歴を確認できます。",
         close: "閉じる",
         authModalTitle: "ログイン＆サイト読込",
         authModalBody: "プロフィールごとに複数のSMRサイトを保存・読込できます。",
@@ -1359,23 +1419,37 @@
       if (volRng) volRng.value = String(Math.round(state.volume * 100));
     }
 
-    /* ==================== PATCH NOTES RENDER ==================== */
-    function renderPatchNotes() {
-      const wrap = document.getElementById("patch-notes-list");
-      if (!wrap) return;
-      wrap.innerHTML = PATCH_NOTES.map((p) => `
-        <div class="patch-card">
-          <div class="patch-head">
+    /* ==================== PATCH & UPDATE NOTES RENDER ==================== */
+    function buildNoteCardsHtml(entries) {
+      return entries.map((p) => `
+        <div class="note-card">
+          <div class="note-head">
             <div>
               <strong>${p.version}</strong> · <span class="muted">${p.date}</span>
             </div>
             <span class="tag">${p.tag[state.lang] || p.tag.ko}</span>
           </div>
           <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">${p.title[state.lang] || p.title.ko}</div>
-          <ul class="patch-list">
+          <ul class="note-list">
             ${(p.items[state.lang] || p.items.ko).map((line) => `<li>${line}</li>`).join("")}
           </ul>
         </div>`).join("");
+    }
+
+    function renderNotes() {
+      const patchWrap = document.getElementById("patch-notes-list");
+      const updateWrap = document.getElementById("update-notes-list");
+      if (patchWrap) patchWrap.innerHTML = buildNoteCardsHtml(PATCH_NOTES);
+      if (updateWrap) updateWrap.innerHTML = buildNoteCardsHtml(UPDATE_NOTES);
+    }
+
+    function openNotesModal(kind) {
+      const c = t();
+      const isPatch = kind === "patch";
+      const title = isPatch ? c.patchHeading : c.updateHeading;
+      const body = isPatch ? c.patchSub : c.updateSub;
+      const cardsHtml = `<div style="display:grid; gap:10px;">${buildNoteCardsHtml(isPatch ? PATCH_NOTES : UPDATE_NOTES)}</div>`;
+      showModal(title, body, [{ label: c.close, kind: "primary" }], cardsHtml);
     }
 
     /* ==================== I18N APPLY ==================== */
@@ -1407,7 +1481,7 @@
       document.getElementById("main-user-badge").textContent = `${c.profile}: ${state.user}`;
       document.querySelectorAll("#lang-group .btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
 
-      renderPatchNotes();
+      renderNotes();
       syncDifficultyUI();
       syncSiteSelection();
       syncSoundUI();
@@ -1998,6 +2072,9 @@
         document.querySelectorAll(".sim-tab").forEach((p) => p.style.display = p.id === `tab-${target}` ? "block" : "none");
       });
     });
+
+    document.getElementById("main-patch-btn").addEventListener("click", () => openNotesModal("patch"));
+    document.getElementById("main-update-btn").addEventListener("click", () => openNotesModal("update"));
 
     document.querySelectorAll(".map-pin").forEach((pin) => pin.addEventListener("click", () => { state.siteId = pin.dataset.site; syncSiteSelection(); }));
     document.querySelectorAll("#lang-group .btn").forEach((b) => b.addEventListener("click", () => { state.lang = b.dataset.lang; applyLang(); }));
