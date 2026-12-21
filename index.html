@@ -340,6 +340,7 @@
         <span id="main-title-badge" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
       </div>
       <div class="row">
+        <button id="main-profile-btn" class="btn" data-i18n="profileBtn">프로필 설정</button>
         <button id="open-auth-btn" class="btn" data-i18n="loginSiteBtn">로그인 / 부지 저장</button>
         <button id="main-patch-btn" class="btn" data-i18n="tabPatch">패치 노트</button>
         <button id="main-update-btn" class="btn" data-i18n="tabUpdate">업데이트</button>
@@ -874,25 +875,25 @@
         date: "2026-12-21",
         tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
         title: {
-          ko: "지역별 특성·모듈 업그레이드 트리·엔딩 칭호·개인 프로필 추가",
-          en: "Added Regional Traits, Module Upgrade Tree, Ending Titles & Personal Profile",
-          jp: "地域特性・モジュール強化ツリー・エンディング称号・個人プロフィールを追加"
+          ko: "지역별 특성·모듈 업그레이드 트리·엔딩 칭호 추가",
+          en: "Added Regional Traits, Module Upgrade Tree & Ending Titles",
+          jp: "地域特性・モジュール強化ツリー・エンディング称号を追加"
         },
         items: {
           ko: [
             "건설 부지별 발전량·냉각·호감도 차이가 실제 운영 계산에 반영되도록 했습니다.",
             "냉각 강화·제어봉 정밀도·자동 방열 모듈 업그레이드 트리를 추가했습니다.",
-            "운영 종료 시 기록에 따른 칭호 부여와 프로필 사진·아바타 꾸미기 기능을 추가했습니다."
+            "운영 종료 시 기록에 따른 칭호 부여 기능을 추가했습니다."
           ],
           en: [
             "Applied site-specific generation, cooling, and favor modifiers to yearly simulation.",
             "Added a module upgrade tree for cooling boost, rod precision, and auto venting.",
-            "Added ending titles and personal profile customization with avatar presets and photo upload."
+            "Added ending titles based on operation results."
           ],
           jp: [
             "建設サイトごとの発電・冷却・好感補正を年次運用計算に反映しました。",
             "冷却強化・制御棒精度・自動放熱のモジュール強化ツリーを追加しました。",
-            "終了時の称号付与と、プリセット・写真アップロードによるプロフィール設定を追加しました。"
+            "運用終了時の結果に応じた称号付与機能を追加しました。"
           ]
         }
       },
@@ -952,6 +953,7 @@
         skip: "바로 입장",
         loading: "시스템 초기화 중...",
         profile: "프로필",
+        profileBtn: "프로필 설정",
         titlePrefix: "칭호",
         defaultTitle: "신입 SMR 관리자",
         loginSiteBtn: "로그인 / 부지 저장",
@@ -1085,13 +1087,16 @@
         close: "닫기",
         authModalTitle: "로그인 & 다중 부지 불러오기",
         authModalBody: "프로필별로 여러 부지의 건설·운영 기록을 보관하고 불러올 수 있습니다.",
-        switchProfile: "프로필 전환"
+        switchProfile: "프로필 전환",
+        profileModalTitle: "개인 프로필 설정",
+        profileModalBody: "프로필 ID와 아바타·사진을 꾸미고 현재 칭호를 확인할 수 있습니다."
       },
       en: {
         appTitle: "SMR Manager!",
         skip: "Enter Now",
         loading: "Initializing system...",
         profile: "Profile",
+        profileBtn: "Profile Settings",
         titlePrefix: "Title",
         defaultTitle: "Rookie SMR Operator",
         loginSiteBtn: "Login / Save Sites",
@@ -1225,13 +1230,16 @@
         close: "Close",
         authModalTitle: "Login & Load Site Slots",
         authModalBody: "Store and load multiple SMR sites under each profile ID.",
-        switchProfile: "Switch Profile"
+        switchProfile: "Switch Profile",
+        profileModalTitle: "Personal Profile",
+        profileModalBody: "Customize your profile ID, avatar or photo, and view your current title."
       },
       jp: {
         appTitle: "わたしもSMR管理者！",
         skip: "今すぐ入る",
         loading: "システム初期化中...",
         profile: "プロフィール",
+        profileBtn: "プロフィール設定",
         titlePrefix: "称号",
         defaultTitle: "見習いSMR管理者",
         loginSiteBtn: "ログイン / サイト保存",
@@ -1365,7 +1373,9 @@
         close: "閉じる",
         authModalTitle: "ログイン＆サイト読込",
         authModalBody: "プロフィールごとに複数のSMRサイトを保存・読込できます。",
-        switchProfile: "プロフィール切替"
+        switchProfile: "プロフィール切替",
+        profileModalTitle: "個人プロフィール設定",
+        profileModalBody: "プロフィールIDやアバター・写真を設定し、現在の称号を確認できます。"
       }
     };
 
@@ -1487,13 +1497,17 @@
       return state.earnedTitle || computeEndingTitle();
     }
 
+    function renderAvatarHtml(avatarVal, sizePx = 68) {
+      if (avatarVal && avatarVal.startsWith("data:image/")) {
+        return `<img src="${avatarVal}" alt="avatar" style="width:${sizePx}px; height:${sizePx}px; object-fit:cover; border-radius:${Math.round(sizePx * 0.25)}px;" />`;
+      }
+      return avatarVal || "⚛️";
+    }
+
     function syncProfileAvatarUI() {
       const box = document.getElementById("profile-avatar-view");
-      if (!box) return;
-      if (state.avatar && state.avatar.startsWith("data:image/")) {
-        box.innerHTML = `<img src="${state.avatar}" alt="avatar" style="width:100%; height:100%; object-fit:cover; border-radius:16px;" />`;
-      } else {
-        box.textContent = state.avatar || "⚛️";
+      if (box) {
+        box.innerHTML = renderAvatarHtml(state.avatar, 64);
       }
       const titleEl = document.getElementById("profile-title-info");
       if (titleEl) titleEl.textContent = `${t().titlePrefix}: ${currentTitleText()}`;
@@ -1501,6 +1515,68 @@
       if (mainBadge) mainBadge.textContent = `${t().titlePrefix}: ${currentTitleText()}`;
       const hudTitle = document.getElementById("hud-title");
       if (hudTitle) hudTitle.textContent = `${t().titlePrefix}: ${currentTitleText()}`;
+    }
+
+    function openProfileModal() {
+      const c = t();
+      const customHtml = `
+        <div class="sub-box" style="margin-bottom:0;">
+          <div class="row" style="margin-bottom:10px;">
+            <input id="modal-profile-id" class="input-box" type="text" maxlength="20" value="${state.user}" style="max-width:220px;" />
+            <button type="button" id="modal-profile-id-btn" class="btn primary">${c.applyAccountBtn}</button>
+          </div>
+          <div class="row" style="gap:12px; align-items:flex-start;">
+            <div id="modal-avatar-box" class="profile-avatar">${renderAvatarHtml(state.avatar, 64)}</div>
+            <div style="flex:1; min-width:190px;">
+              <div id="modal-profile-title" class="muted" style="margin-bottom:8px; color:#fde68a;">${c.titlePrefix}: ${currentTitleText()}</div>
+              <div class="row">
+                <button type="button" class="btn modal-av-btn" data-av="⚛️">⚛️</button>
+                <button type="button" class="btn modal-av-btn" data-av="🛡️">🛡️</button>
+                <button type="button" class="btn modal-av-btn" data-av="⚡">⚡</button>
+                <button type="button" class="btn modal-av-btn" data-av="🌍">🌍</button>
+                <label class="btn" style="cursor:pointer;">
+                  <span>${c.uploadPhotoBtn}</span>
+                  <input id="modal-photo-input" type="file" accept="image/*" style="display:none;" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      showModal(c.profileModalTitle, c.profileModalBody, [{ label: c.close, kind: "primary" }], customHtml);
+
+      const refreshModalAv = () => {
+        const avBox = document.getElementById("modal-avatar-box");
+        if (avBox) avBox.innerHTML = renderAvatarHtml(state.avatar, 64);
+        syncProfileAvatarUI();
+      };
+
+      document.getElementById("modal-profile-id-btn").addEventListener("click", () => {
+        setActiveUser(document.getElementById("modal-profile-id").value);
+        syncHud();
+      });
+
+      document.querySelectorAll(".modal-av-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.avatar = btn.dataset.av;
+          localStorage.setItem("smr_profile_avatar", state.avatar);
+          refreshModalAv();
+        });
+      });
+
+      document.getElementById("modal-photo-input").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === "string") {
+            state.avatar = reader.result;
+            localStorage.setItem("smr_profile_avatar", state.avatar);
+            refreshModalAv();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     /* ==================== WEB AUDIO ==================== */
@@ -2332,6 +2408,7 @@
       });
     });
 
+    document.getElementById("main-profile-btn").addEventListener("click", openProfileModal);
     document.getElementById("main-patch-btn").addEventListener("click", () => openNotesModal("patch"));
     document.getElementById("main-update-btn").addEventListener("click", () => openNotesModal("update"));
 
