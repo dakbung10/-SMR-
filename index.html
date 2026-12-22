@@ -182,7 +182,7 @@
     }
 
     .world-wrap {
-      background: linear-gradient(180deg, #07192c 0%, #05111f 100%);
+      background: radial-gradient(circle at 50% 42%, #0c2742 0%, #061526 68%, #040d18 100%);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 10px;
@@ -190,12 +190,17 @@
       margin-bottom: 12px;
     }
 
-    svg.world-svg { width: 100%; max-height: 310px; display: block; }
-    .landmass { fill: #1b3a59; stroke: #3c6b96; stroke-width: 1.1; }
-    .graticule { stroke: rgba(143, 176, 210, 0.14); stroke-width: 0.7; stroke-dasharray: 3 3; }
+    svg.world-svg { width: 100%; max-height: 330px; display: block; }
+    .landmass { fill: #1c3f61; stroke: #4b82b4; stroke-width: 1.25; stroke-linejoin: round; }
+    .island-mass { fill: #224b73; stroke: #5893c9; stroke-width: 1.05; stroke-linejoin: round; }
+    .coast-detail { fill: none; stroke: rgba(103, 232, 249, 0.22); stroke-width: 0.8; }
+    .graticule { stroke: rgba(143, 176, 210, 0.15); stroke-width: 0.7; stroke-dasharray: 3 3; }
+    .equator-line { stroke: rgba(34, 211, 238, 0.26); stroke-width: 0.9; }
 
     .map-pin { cursor: pointer; }
+    .map-pin circle.pin-ring { fill: rgba(34, 211, 238, 0.16); stroke: rgba(34, 211, 238, 0.55); stroke-width: 1.2; }
     .map-pin circle.pin-dot { fill: #22d3ee; stroke: #ffffff; stroke-width: 2; }
+    .map-pin.selected circle.pin-ring { fill: rgba(251, 191, 36, 0.24); stroke: #fbbf24; r: 14; }
     .map-pin.selected circle.pin-dot { fill: #fbbf24; r: 8.5; }
     .map-pin text {
       font-size: 10.5px;
@@ -317,7 +322,7 @@
 
   <!-- 1. LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
-    <div class="badge">SMR SIM · v1.3</div>
+    <div class="badge">SMR SIM · v1.4</div>
     <h1 class="title-hero" data-i18n="appTitle">나도 SMR 관리자!</h1>
     <div class="cartoon-loader">
       <div class="orbit"></div>
@@ -334,7 +339,7 @@
   <section id="main-screen" class="screen">
     <header class="topbar">
       <div class="brand-group">
-        <span class="badge">SMR SIM · v1.3</span>
+        <span class="badge">SMR SIM · v1.4</span>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
         <span id="main-user-badge" class="tag">프로필: 게스트</span>
         <span id="main-title-badge" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
@@ -359,8 +364,8 @@
 
         <div class="grid-2" style="margin-bottom:18px;">
           <div>
-            <label for="company-input" data-i18n="companyLabel" style="display:block; font-weight:700; margin-bottom:8px;">1. 기업 이름 설정</label>
-            <input id="company-input" class="input-box" type="text" maxlength="28" value="넥스트코어 SMR" />
+            <label for="company-input" data-i18n="companyLabel" style="display:block; font-weight:700; margin-bottom:8px;">1. 기업 이름 설정 (여백 입력)</label>
+            <input id="company-input" class="input-box" type="text" maxlength="28" value="" placeholder="기업 이름을 입력하세요" />
           </div>
 
           <div>
@@ -376,47 +381,76 @@
 
         <div data-i18n="mapLabel" style="font-weight:700; margin-bottom:8px;">3. 세계지도에서 건설 부지 선택</div>
         <div class="world-wrap">
-          <svg id="world-map" class="world-svg" viewBox="0 0 800 380" role="img" aria-label="World Map for SMR Site Selection">
-            <line x1="0" y1="95" x2="800" y2="95" class="graticule" />
-            <line x1="0" y1="190" x2="800" y2="190" class="graticule" />
-            <line x1="0" y1="285" x2="800" y2="285" class="graticule" />
-            <line x1="160" y1="0" x2="160" y2="380" class="graticule" />
-            <line x1="320" y1="0" x2="320" y2="380" class="graticule" />
-            <line x1="480" y1="0" x2="480" y2="380" class="graticule" />
-            <line x1="640" y1="0" x2="640" y2="380" class="graticule" />
+          <svg id="world-map" class="world-svg" viewBox="0 0 800 380" role="img" aria-label="Detailed World Map for SMR Site Selection">
+            <!-- Latitude & Longitude Graticule -->
+            <line x1="0" y1="64" x2="800" y2="64" class="graticule" />
+            <line x1="0" y1="128" x2="800" y2="128" class="graticule" />
+            <line x1="0" y1="192" x2="800" y2="192" class="equator-line" />
+            <line x1="0" y1="256" x2="800" y2="256" class="graticule" />
+            <line x1="0" y1="320" x2="800" y2="320" class="graticule" />
+            <line x1="133" y1="0" x2="133" y2="380" class="graticule" />
+            <line x1="266" y1="0" x2="266" y2="380" class="graticule" />
+            <line x1="400" y1="0" x2="400" y2="380" class="graticule" />
+            <line x1="533" y1="0" x2="533" y2="380" class="graticule" />
+            <line x1="666" y1="0" x2="666" y2="380" class="graticule" />
 
-            <path class="landmass" d="M 55 58 L 135 42 L 218 48 L 252 78 L 228 118 L 195 148 L 154 166 L 122 156 L 96 125 L 62 96 Z" />
-            <path class="landmass" d="M 244 26 L 308 18 L 335 44 L 296 72 L 252 62 Z" />
-            <path class="landmass" d="M 192 184 L 236 184 L 278 214 L 288 256 L 254 316 L 224 358 L 208 352 L 214 294 L 192 238 Z" />
-            <path class="landmass" d="M 366 64 L 418 50 L 456 64 L 468 98 L 438 122 L 386 124 L 364 102 Z" />
-            <path class="landmass" d="M 346 78 L 362 74 L 364 96 L 348 98 Z" />
-            <path class="landmass" d="M 366 142 L 434 136 L 478 162 L 492 214 L 466 278 L 434 304 L 412 288 L 402 224 L 362 194 Z" />
-            <path class="landmass" d="M 494 252 L 508 250 L 504 286 L 490 282 Z" />
-            <path class="landmass" d="M 468 58 L 575 44 L 682 56 L 728 88 L 692 132 L 642 152 L 598 182 L 552 174 L 512 146 L 474 116 Z" />
-            <path class="landmass" d="M 696 112 L 724 106 L 732 136 L 704 142 Z" />
-            <path class="landmass" d="M 614 206 L 656 212 L 688 228 L 658 242 L 614 226 Z" />
-            <path class="landmass" d="M 622 256 L 698 250 L 726 282 L 712 318 L 642 320 L 616 292 Z" />
-            <path class="landmass" d="M 744 316 L 762 326 L 748 348 L 734 340 Z" />
+            <!-- North America (Alaska, Hudson Bay, Gulf Coast, Florida, Mexico) -->
+            <path class="landmass" d="M 42 54 L 78 44 L 118 48 L 156 36 L 198 38 L 236 52 L 254 74 L 232 92 L 208 86 L 194 106 L 218 124 L 236 144 L 216 156 L 194 148 L 178 166 L 152 162 L 136 146 L 112 132 L 88 106 L 56 86 Z" />
+            <path class="coast-detail" d="M 96 68 L 146 64 L 182 82 L 164 114 L 126 108 Z" />
 
-            <g class="map-pin selected" data-site="korea" transform="translate(668, 122)">
+            <!-- Greenland & Iceland -->
+            <path class="landmass" d="M 252 20 L 314 14 L 342 36 L 312 68 L 272 64 L 254 44 Z" />
+            <path class="island-mass" d="M 338 56 L 358 53 L 362 66 L 342 68 Z" />
+
+            <!-- South America (Andes Spine, Amazon Basin, Southern Cone) -->
+            <path class="landmass" d="M 186 178 L 218 176 L 248 188 L 278 210 L 292 238 L 278 272 L 256 308 L 234 348 L 218 358 L 210 342 L 216 296 L 204 252 L 186 218 Z" />
+            <path class="coast-detail" d="M 212 192 L 222 246 L 226 312" />
+
+            <!-- Europe (Iberia, British Isles, Scandinavia, Italy, Balkans) -->
+            <path class="landmass" d="M 358 106 L 386 102 L 392 122 L 364 126 Z" />
+            <path class="island-mass" d="M 354 74 L 368 68 L 374 88 L 358 92 Z" />
+            <path class="landmass" d="M 378 56 L 414 38 L 452 34 L 462 56 L 432 76 L 406 72 L 394 94 L 378 84 Z" />
+            <path class="landmass" d="M 388 94 L 434 88 L 458 106 L 444 128 L 418 124 L 408 142 L 396 138 L 402 118 L 386 112 Z" />
+
+            <!-- Africa (Horn of Africa, Madagascar, Gulf of Guinea) -->
+            <path class="landmass" d="M 362 146 L 412 140 L 456 148 L 486 172 L 502 196 L 482 216 L 468 258 L 446 296 L 424 304 L 408 274 L 398 226 L 368 202 L 358 176 Z" />
+            <path class="island-mass" d="M 492 246 L 506 244 L 502 282 L 488 278 Z" />
+
+            <!-- Asia (Anatolia, Arabia, India, Indochina, Korean Peninsula, Japan) -->
+            <path class="landmass" d="M 458 62 L 524 44 L 598 42 L 676 52 L 724 76 L 708 106 L 682 114 L 674 134 L 656 128 L 648 156 L 616 184 L 594 214 L 578 196 L 566 168 L 542 154 L 516 146 L 486 138 L 464 122 Z" />
+            <path class="coast-detail" d="M 556 154 L 578 198 L 594 156" />
+
+            <!-- Maritime SE Asia, Australia & New Zealand -->
+            <path class="island-mass" d="M 604 206 L 636 212 L 628 224 L 598 216 Z" />
+            <path class="island-mass" d="M 644 208 L 678 214 L 672 228 L 642 222 Z" />
+            <path class="landmass" d="M 622 254 L 664 246 L 702 252 L 726 276 L 722 308 L 694 320 L 656 314 L 622 302 L 614 276 Z" />
+            <path class="island-mass" d="M 684 326 L 704 326 L 700 338 L 682 336 Z" />
+            <path class="island-mass" d="M 744 314 L 760 322 L 748 346 L 734 340 Z" />
+
+            <g class="map-pin selected" data-site="korea" transform="translate(668, 124)">
+              <circle class="pin-ring" cx="0" cy="0" r="12" />
               <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="11" y="4" data-site-label="korea">동해·한반도</text>
+              <text x="12" y="4" data-site-label="korea">동해·한반도</text>
             </g>
             <g class="map-pin" data-site="na" transform="translate(152, 98)">
+              <circle class="pin-ring" cx="0" cy="0" r="12" />
               <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="11" y="4" data-site-label="na">북미 그리드</text>
+              <text x="12" y="4" data-site-label="na">북미 그리드</text>
             </g>
             <g class="map-pin" data-site="eu" transform="translate(405, 86)">
+              <circle class="pin-ring" cx="0" cy="0" r="12" />
               <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="11" y="4" data-site-label="eu">북유럽 연안</text>
+              <text x="12" y="4" data-site-label="eu">북유럽 연안</text>
             </g>
-            <g class="map-pin" data-site="sa" transform="translate(242, 242)">
+            <g class="map-pin" data-site="sa" transform="translate(232, 242)">
+              <circle class="pin-ring" cx="0" cy="0" r="12" />
               <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="11" y="4" data-site-label="sa">안데스 고원</text>
+              <text x="12" y="4" data-site-label="sa">안데스 고원</text>
             </g>
             <g class="map-pin" data-site="au" transform="translate(676, 286)">
+              <circle class="pin-ring" cx="0" cy="0" r="12" />
               <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="-78" y="4" data-site-label="au">오세아니아</text>
+              <text x="-82" y="4" data-site-label="au">오세아니아</text>
             </g>
           </svg>
         </div>
@@ -484,10 +518,10 @@
       <div class="brand-group">
         <button id="home-btn" class="btn" data-i18n="home">홈</button>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
-        <span class="badge">v1.3</span>
+        <span class="badge">v1.4</span>
         <span id="hud-user" class="tag">프로필: 게스트</span>
         <span id="hud-title" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
-        <span id="hud-company" class="tag">넥스트코어 SMR</span>
+        <span id="hud-company" class="tag">SMR 기업</span>
         <span id="hud-diff" class="tag">난이도: 중</span>
         <span id="hud-site" class="tag">동해·한반도</span>
         <span id="hud-year" class="tag">2026년 (1/10년)</span>
@@ -583,7 +617,7 @@
             </div>
 
             <div class="sub-box">
-              <h4 data-i18n="policyHeading" style="margin:0 0 8px 0;">지역 정책 &amp; 주민 호감 관리 (10% 미만 파산)</h4>
+              <h4 data-i18n="policyHeading" style="margin:0 0 8px 0;">지역 정책 &amp; 주민 호감 관리 (미실시 시 호감 하락 · 10% 미만 파산)</h4>
               <div class="row" style="margin-bottom:8px;">
                 <button class="btn" id="policy-welfare-btn" data-i18n="policyWelfareBtn">지역 상생 사업 (-200 CR, 호감 +10%)</button>
                 <button class="btn" id="policy-grid-btn" data-i18n="policyGridBtn">전력 계통 투자 (-250 CR, 호감 -6%·발전 +12%)</button>
@@ -800,6 +834,27 @@
   <script>
     const PATCH_NOTES = [
       {
+        version: "v1.4",
+        date: "2026-12-22",
+        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        title: {
+          ko: "기업 이름 입력란 여백 시작 적용",
+          en: "Started Company Name Input Blank",
+          jp: "企業名入力欄を初期余白に変更"
+        },
+        items: {
+          ko: [
+            "기업 이름 입력칸을 초기값 대신 여백(빈칸)으로 시작하도록 변경했습니다."
+          ],
+          en: [
+            "Changed the company name field to start blank instead of pre-filled."
+          ],
+          jp: [
+            "企業名入力欄を初期入力なし（余白）から始まるよう変更しました。"
+          ]
+        }
+      },
+      {
         version: "v1.3",
         date: "2026-12-22",
         tag: { ko: "패치", en: "Patch", jp: "パッチ" },
@@ -867,34 +922,31 @@
             "メイン上部バーとシミュレーションタブの両方からパッチノートとアップデートを開けるようにしました。"
           ]
         }
-      },
-      {
-        version: "v1.0",
-        date: "2026-12-17",
-        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
-        title: {
-          ko: "초기 릴리스 안정화 및 슬롯 관리",
-          en: "Initial Release Stability & Slot Management",
-          jp: "初期リリース安定化＆スロット管理"
-        },
-        items: {
-          ko: [
-            "프로필별 부지 슬롯 저장·불러오기·선택·삭제 동작을 정비했습니다.",
-            "경고 100% 도달 및 미리보기 시 상공 지도 폭발 연출이 재생되도록 구성했습니다."
-          ],
-          en: [
-            "Set up profile-based site slot saving, loading, selection, and deletion.",
-            "Configured aerial map explosion playback at 100% warning or via preview."
-          ],
-          jp: [
-            "プロフィール別のサイト保存・読込・選択・削除処理を整備しました。",
-            "警告100%到達時とプレビュー時に上空地図の爆発演出が再生されるようにしました。"
-          ]
-        }
       }
     ];
 
     const UPDATE_NOTES = [
+      {
+        version: "v1.4",
+        date: "2026-12-22",
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
+        title: {
+          ko: "세계지도 윤곽·도서·격자 상세화",
+          en: "Detailed World Map Coastlines, Islands & Grid",
+          jp: "世界地図の海岸線・島嶼・経緯度グリッド詳細化"
+        },
+        items: {
+          ko: [
+            "대륙·반도·주요 섬과 해안선을 세밀하게 다듬고 적도선·위경도 격자 및 핀 링 표시를 추가했습니다."
+          ],
+          en: [
+            "Refined continent, peninsula, and island outlines with equator/grid lines and pin rings."
+          ],
+          jp: [
+            "大陸・半島・島々の輪郭を精緻化し、赤道線・グリッド・ピンリングを追加しました。"
+          ]
+        }
+      },
       {
         version: "v1.3",
         date: "2026-12-22",
@@ -942,54 +994,6 @@
             "運用終了時の結果に応じた称号付与機能を追加しました。"
           ]
         }
-      },
-      {
-        version: "v1.1",
-        date: "2026-12-21",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "상공 지도 폭발 이펙트 오류 수정 및 패치/업데이트 탭 분리",
-          en: "Fixed Aerial Map Explosion Effect & Added Separate Patch/Update Tabs",
-          jp: "上空地図爆発エフェクト修正＆パッチ・アップデートタブ分離"
-        },
-        items: {
-          ko: [
-            "CSS 불투명도 규칙이 SVG 애니메이션 투명도를 덮어써 폭발 그래픽이 보이지 않던 오류를 수정했습니다.",
-            "패치 내역과 업데이트 내역을 각각 관리할 수 있도록 별도 탭과 메인 화면 버튼을 추가했습니다."
-          ],
-          en: [
-            "Fixed CSS opacity rules overriding SVG animation opacity so explosion visuals render properly.",
-            "Added dedicated tabs and main-screen buttons to keep patches and updates separate."
-          ],
-          jp: [
-            "CSSの不透明度指定がSVGアニメの不透明度を上書きして爆発表示が消えていた不具合を修正しました。",
-            "パッチ履歴とアップデート履歴を分けて管理できるよう専用タブとメインボタンを追加しました。"
-          ]
-        }
-      },
-      {
-        version: "v1.0",
-        date: "2026-12-17",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "SMR 운영 시뮬레이터 기본 기능 구축",
-          en: "Core SMR Simulator Features Launched",
-          jp: "SMR運用シミュレーター基本機能の公開"
-        },
-        items: {
-          ko: [
-            "기업명·난이도·세계지도 부지·운영 기간 설정, 로고 스튜디오, 연간 운영 시뮬레이션을 추가했습니다.",
-            "상점·스킨·지역 정책·퀘스트·일일 보상·Web Audio 사운드 기능을 반영했습니다."
-          ],
-          en: [
-            "Added setup options, logo studio, yearly reactor simulation, shop, skins, policies, quests, daily rewards, and audio.",
-            "Included aerial view monitoring and disaster controls."
-          ],
-          jp: [
-            "初期設定・ロゴスタジオ・年次運用・ショップ・スキン・政策・クエスト・デイリー報酬・音声機能を追加しました。",
-            "上空ビュー監視と災害制御を反映しました。"
-          ]
-        }
       }
     ];
 
@@ -1005,7 +1009,8 @@
         loginSiteBtn: "로그인 / 부지 저장",
         mainTitle: "소형모듈원전(SMR) 운영 시뮬레이터",
         mainSub: "기업 이름과 난이도(상/중/하), 세계지도 건설 부지, 운영 기간(2026년 시작·5~100년)을 설정하세요.",
-        companyLabel: "1. 기업 이름 설정",
+        companyLabel: "1. 기업 이름 설정 (여백 입력)",
+        companyPlaceholder: "기업 이름을 입력하세요",
         diffLabel: "2. 운영 난이도 선택 (상/중/하)",
         diffLowBtn: "하 (여유)",
         diffMidBtn: "중 (표준)",
@@ -1149,7 +1154,8 @@
         loginSiteBtn: "Login / Save Sites",
         mainTitle: "Small Modular Reactor (SMR) Simulator",
         mainSub: "Set your company name, difficulty (High/Mid/Low), world map site, and 2026-start duration (5–100 yrs).",
-        companyLabel: "1. Company Name",
+        companyLabel: "1. Company Name (Blank Input)",
+        companyPlaceholder: "Enter company name",
         diffLabel: "2. Difficulty (High / Mid / Low)",
         diffLowBtn: "Low (Easy)",
         diffMidBtn: "Mid (Normal)",
@@ -1271,9 +1277,9 @@
         warnRuleHeading: "Warning System Info",
         warnRuleSub: "Warning ranges from 0–100% and drops under safe operation. Blast plays only at 100% or via preview.",
         logHeading: "Operation Logs",
-        patchHeading: "Patch Notes",
+        patchHeading: "패치 노트",
         patchSub: "Review patch entries.",
-        updateHeading: "Updates",
+        updateHeading: "업데이트",
         updateSub: "Review update entries.",
         close: "Close",
         authModalTitle: "Login & Load Site Slots",
@@ -1293,7 +1299,8 @@
         loginSiteBtn: "ログイン / サイト保存",
         mainTitle: "小型モジュール炉（SMR）運用シミュレーター",
         mainSub: "企業名・難易度（上/中/下）・世界地図サイト・運用期間（2026年開始・5〜100年）を設定しましょう。",
-        companyLabel: "1. 企業名設定",
+        companyLabel: "1. 企業名設定（初期余白）",
+        companyPlaceholder: "企業名を入力してください",
         diffLabel: "2. 運用難易度選択（上/中/下）",
         diffLowBtn: "下（余裕）",
         diffMidBtn: "中（標準）",
@@ -1485,7 +1492,7 @@
       avatar: localStorage.getItem("smr_profile_avatar") || "⚛️",
       earnedTitle: localStorage.getItem("smr_earned_title") || "",
       lang: "ko",
-      company: "넥스트코어 SMR",
+      company: "",
       difficulty: "mid",
       siteId: "korea",
       years: 10,
@@ -1754,6 +1761,9 @@
         if (typeof c[key] === "string") el.textContent = c[key];
       });
 
+      const compInput = document.getElementById("company-input");
+      if (compInput && c.companyPlaceholder) compInput.placeholder = c.companyPlaceholder;
+
       document.querySelectorAll("[data-site-label]").forEach((el) => {
         const site = SITES.find((s) => s.id === el.dataset.siteLabel);
         if (site) el.textContent = site.name[state.lang];
@@ -1811,7 +1821,7 @@
     function restoreSnapshot(snap) {
       if (!snap) return;
       Object.assign(state, {
-        lang: snap.lang || state.lang, company: snap.company || "넥스트코어 SMR",
+        lang: snap.lang || state.lang, company: snap.company || "",
         difficulty: snap.difficulty || "mid", siteId: snap.siteId || "korea",
         years: snap.years || 10, yearStep: snap.yearStep || 1,
         cr: typeof snap.cr === "number" ? snap.cr : 900, cry: typeof snap.cry === "number" ? snap.cry : 100,
@@ -1903,11 +1913,12 @@
         if (s?.snapshot) {
           const sp = s.snapshot;
           const calYr = 2026 + (sp.yearStep || 1) - 1;
+          const compDisp = sp.company || "SMR 기업";
           html += `
             <div class="sub-box" data-select-slot="${i}" style="margin-bottom:0; cursor:pointer; ${isSelected ? "border-color:var(--cyan); background:rgba(34,211,238,0.14);" : ""}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <div>
-                  <strong>${isSelected ? "✓ " : ""}${s.slotName}</strong> · <span class="muted">${sp.company} (${calYr}${c.yearUnit})</span>
+                  <strong>${isSelected ? "✓ " : ""}${s.slotName}</strong> · <span class="muted">${compDisp} (${calYr}${c.yearUnit})</span>
                   <div class="muted" style="font-size:0.78rem; margin-top:2px;">${Math.round(sp.cr).toLocaleString()} CR · ${Math.round(sp.warnPct || 0)}% · ${Math.round(sp.favor)}%</div>
                 </div>
                 <div class="row">
@@ -1972,7 +1983,7 @@
           const item = currentSlots[idx];
           if (item?.snapshot) {
             return `<div class="sub-box" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div><strong>${item.slotName}</strong> · <span class="muted">${item.snapshot.company}</span></div>
+              <div><strong>${item.slotName}</strong> · <span class="muted">${item.snapshot.company || "SMR 기업"}</span></div>
               <button type="button" class="btn primary" data-modal-load="${idx}">${c.loadBtn}</button>
             </div>`;
           }
@@ -2181,7 +2192,7 @@
       const calYr = 2026 + state.yearStep - 1;
       document.getElementById("hud-user").textContent = `${c.profile}: ${state.user}`;
       document.getElementById("hud-title").textContent = `${c.titlePrefix}: ${currentTitleText()}`;
-      document.getElementById("hud-company").textContent = state.company || "넥스트코어 SMR";
+      document.getElementById("hud-company").textContent = state.company || "SMR 기업";
       document.getElementById("hud-diff").textContent = `${c.diffPrefix}: ${DIFF_CONFIG[state.difficulty].label[state.lang]}`;
       document.getElementById("hud-site").textContent = site.name[state.lang];
       document.getElementById("hud-year").textContent = `${calYr}${c.yearUnit} (${state.yearStep}/${state.years}${c.yearUnit})`;
@@ -2529,7 +2540,7 @@
     document.getElementById("aerial-test-blast-btn").addEventListener("click", () => triggerMapExplosion(t().blastLabel));
 
     document.getElementById("start-btn").addEventListener("click", () => {
-      state.company = document.getElementById("company-input").value.trim() || "넥스트코어 SMR";
+      state.company = document.getElementById("company-input").value.trim();
       const cfg = DIFF_CONFIG[state.difficulty];
       Object.assign(state, {
         yearStep: 1, cr: cfg.cr, cry: cfg.cry, gwh: 0, temp: 315, warnPct: 0, favor: 65, welfareDone: false,
