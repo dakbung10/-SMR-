@@ -317,7 +317,7 @@
 
   <!-- 1. LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
-    <div class="badge">SMR SIM · v1.2</div>
+    <div class="badge">SMR SIM · v1.3</div>
     <h1 class="title-hero" data-i18n="appTitle">나도 SMR 관리자!</h1>
     <div class="cartoon-loader">
       <div class="orbit"></div>
@@ -334,7 +334,7 @@
   <section id="main-screen" class="screen">
     <header class="topbar">
       <div class="brand-group">
-        <span class="badge">SMR SIM · v1.2</span>
+        <span class="badge">SMR SIM · v1.3</span>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
         <span id="main-user-badge" class="tag">프로필: 게스트</span>
         <span id="main-title-badge" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
@@ -445,11 +445,12 @@
 
       <div class="grid-2">
         <div class="panel">
-          <h3 data-i18n="logoHeading" style="margin:0 0 10px 0;">로고 스튜디오 (AI 프리셋 + 색상/굵기 + 직접 그리기)</h3>
+          <h3 data-i18n="logoHeading" style="margin:0 0 10px 0;">로고 스튜디오 (여백 시작 · 지우개 부분 수정)</h3>
           <div class="row" style="margin-bottom:10px;">
             <button class="btn" id="logo-ai-1" data-i18n="logoAi1">AI 코어 쉴드</button>
             <button class="btn" id="logo-ai-2" data-i18n="logoAi2">AI 그린 그리드</button>
-            <button class="btn" id="logo-clear" data-i18n="clearBtn">지우기</button>
+            <button class="btn" id="logo-eraser-btn" data-i18n="eraserBtn">지우개</button>
+            <button class="btn" id="logo-clear" data-i18n="clearBtn">전체 지우기</button>
           </div>
           <div class="row" style="margin-bottom:10px; gap:12px;">
             <div class="row" id="color-swatches">
@@ -466,7 +467,7 @@
             </label>
           </div>
           <canvas id="logo-canvas" class="logo-pad" width="380" height="176"></canvas>
-          <div data-i18n="logoGuide" class="muted" style="margin-top:6px;">확대된 캔버스에서 색상과 굵기를 고르고 직접 그려보세요.</div>
+          <div data-i18n="logoGuide" class="muted" style="margin-top:6px;">여백에서 시작합니다. 색상·굵기를 고르고 그리거나 지우개로 부분 수정하세요.</div>
         </div>
 
         <div class="panel">
@@ -483,7 +484,7 @@
       <div class="brand-group">
         <button id="home-btn" class="btn" data-i18n="home">홈</button>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
-        <span class="badge">v1.2</span>
+        <span class="badge">v1.3</span>
         <span id="hud-user" class="tag">프로필: 게스트</span>
         <span id="hud-title" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
         <span id="hud-company" class="tag">넥스트코어 SMR</span>
@@ -799,6 +800,30 @@
   <script>
     const PATCH_NOTES = [
       {
+        version: "v1.3",
+        date: "2026-12-22",
+        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        title: {
+          ko: "로고 캔버스 여백 시작 및 지우개 부분 수정 기능 추가",
+          en: "Blank Logo Canvas Start & Eraser Tool for Partial Edits",
+          jp: "ロゴキャンバス余白開始＆部分修正用消しゴム追加"
+        },
+        items: {
+          ko: [
+            "로고 캔버스를 처음부터 여백(빈 상태)으로 시작하도록 변경했습니다.",
+            "지우개 버튼을 추가해 그린 로고의 일부분만 지우고 수정할 수 있도록 했습니다."
+          ],
+          en: [
+            "Started the logo canvas as a blank space instead of a preset drawing.",
+            "Added an Eraser tool to erase and edit parts of your logo."
+          ],
+          jp: [
+            "ロゴキャンバスを初期状態で余白（空）にするよう変更しました。",
+            "描いたロゴの一部を消して修正できる消しゴムボタンを追加しました。"
+          ]
+        }
+      },
+      {
         version: "v1.2",
         date: "2026-12-21",
         tag: { ko: "패치", en: "Patch", jp: "パッチ" },
@@ -870,6 +895,27 @@
     ];
 
     const UPDATE_NOTES = [
+      {
+        version: "v1.3",
+        date: "2026-12-22",
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
+        title: {
+          ko: "주민 정책 미실시 시 주민 호감 하락 반영",
+          en: "Resident Favor Drops When Community Policy Is Skipped",
+          jp: "住民向け政策未実施時の住民好感低下を反映"
+        },
+        items: {
+          ko: [
+            "매년 1년 진행 시 '지역 상생 사업'을 실시하지 않으면 주민 호감이 떨어지도록 변경했습니다."
+          ],
+          en: [
+            "Resident favor now decreases each year when the Community Program policy is not enacted."
+          ],
+          jp: [
+            "毎年の進行時に「地域共生事業」を実施しない場合、住民好感が下がる仕様を追加しました。"
+          ]
+        }
+      },
       {
         version: "v1.2",
         date: "2026-12-21",
@@ -970,17 +1016,18 @@
         customYr: "직접 입력 (5~100년):",
         startYr: "2026년 시작",
         startBtn: "운영 시작",
-        logoHeading: "로고 스튜디오 (AI 프리셋 + 색상/굵기 + 직접 그리기)",
+        logoHeading: "로고 스튜디오 (여백 시작 · 지우개 부분 수정)",
         logoAi1: "AI 코어 쉴드",
         logoAi2: "AI 그린 그리드",
-        clearBtn: "지우기",
+        eraserBtn: "지우개",
+        clearBtn: "전체 지우기",
         brushWidth: "굵기:",
-        logoGuide: "확대된 캔버스에서 색상과 굵기를 고르고 직접 그려보세요.",
+        logoGuide: "여백에서 시작합니다. 색상·굵기를 고르고 그리거나 지우개로 부분 수정하세요.",
         rulesHeading: "운영 핵심 규칙",
         rules: [
           "크레딧 수입이 축소되고 고정 유지비가 적용되어, 무리한 운전 시 적자가 쌓입니다.",
           "경고 수치는 0~100% 범위에서 변하며, 안전 운전 시 조금씩 낮아지고 100% 도달 시 상공 지도 폭발이 발생합니다.",
-          "주민 호감이 65%에서 시작하며, 10% 미만으로 떨어지면 지역 지지 붕괴로 파산합니다.",
+          "주민 호감이 65%에서 시작하며, 연간 지역 상생 사업을 미실시하면 호감이 떨어지고 10% 미만 시 파산합니다.",
           "체류 시간 10분(600초) 경과 시마다 +250 CR 보너스가 지급됩니다.",
           "로그인 및 다중 부지 저장으로 여러 부지에 SMR을 건설·관리할 수 있습니다."
         ],
@@ -1018,11 +1065,11 @@
         modRodsLabel: (lv) => `제어봉 정밀도 Lv.${lv} (250 CR)`,
         modVentLabel: (lv) => `자동 방열 Lv.${lv} (250 CR)`,
         modTreeStatus: (cLv, rLv, vLv) => `냉각 Lv.${cLv} · 정밀도 Lv.${rLv} · 방열 Lv.${vLv}`,
-        policyHeading: "지역 정책 & 주민 호감 관리 (10% 미만 파산)",
+        policyHeading: "지역 정책 & 주민 호감 관리 (미실시 시 호감 하락 · 10% 미만 파산)",
         policyWelfareBtn: "지역 상생 사업 (-200 CR, 호감 +10%)",
         policyGridBtn: "전력 계통 투자 (-250 CR, 호감 -6%·발전 +12%)",
         coolWarnBtn: "안전 점검·방열 (-180 CR, 경고 -15%)",
-        policyStatus: (g, u, siteNote) => `주민 호감 10% 미만 시 파산 · 계통 투자: +${g}% · 유지비: ${u} CR · 부지: ${siteNote}`,
+        policyStatus: (g, u, siteNote, wDone) => `상생 정책: ${wDone ? "올해 실시" : "미실시(연간 호감 -4%)"} · 계통: +${g}% · 유지비: ${u} CR · 부지: ${siteNote}`,
         skinHeading: "설비 스킨 (기본 2종 + 구매 2종) & 확장",
         upgradeBtn: "설비 확장 (300 CR)",
         buyLabel: "구매",
@@ -1081,9 +1128,9 @@
         warnRuleSub: "경고 수치는 0~100% 범위에서 변하며, 안전 운전 시 조금씩 낮아집니다. 폭발 이펙트는 경고가 100%에 도달할 때와 지도 폭발 미리보기를 누를 때만 재생됩니다.",
         logHeading: "운영 로그",
         patchHeading: "패치 노트",
-        patchSub: "패치 내역을 확인할 수 있습니다.",
+        patchSub: "버그 수정 및 세부 조정 내역을 확인할 수 있습니다.",
         updateHeading: "업데이트",
-        updateSub: "업데이트 내역을 확인할 수 있습니다.",
+        updateSub: "새 기능 및 시스템 확장 내역을 확인할 수 있습니다.",
         close: "닫기",
         authModalTitle: "로그인 & 다중 부지 불러오기",
         authModalBody: "프로필별로 여러 부지의 건설·운영 기록을 보관하고 불러올 수 있습니다.",
@@ -1113,17 +1160,18 @@
         customYr: "Custom (5–100 yrs):",
         startYr: "Starts 2026",
         startBtn: "Start Operation",
-        logoHeading: "Logo Studio (AI Presets + Color/Width + Freehand)",
+        logoHeading: "Logo Studio (Blank Start · Eraser Edit)",
         logoAi1: "AI Core Shield",
         logoAi2: "AI Green Grid",
-        clearBtn: "Clear",
+        eraserBtn: "Eraser",
+        clearBtn: "Clear All",
         brushWidth: "Width:",
-        logoGuide: "Pick a color and stroke width on the canvas to draw.",
+        logoGuide: "Starts blank. Pick color/width to draw or use Eraser for partial edits.",
         rulesHeading: "Core Rules",
         rules: [
           "Lower credit income and fixed upkeep mean pushing too hard can cause deficits.",
           "Warning stays in 0–100%; safe operation lowers it gradually, and 100% triggers a map blast.",
-          "Public favor starts at 65%; dropping below 10% causes bankruptcy.",
+          "Favor starts at 65%; skipping Community Program lowers favor each year, and below 10% causes bankruptcy.",
           "Every 10 minutes (600s) spent playing grants a +250 CR bonus.",
           "Log in and save multiple site slots to build and manage SMRs across the map."
         ],
@@ -1161,11 +1209,11 @@
         modRodsLabel: (lv) => `Rod Precision Lv.${lv} (250 CR)`,
         modVentLabel: (lv) => `Auto Vent Lv.${lv} (250 CR)`,
         modTreeStatus: (cLv, rLv, vLv) => `Cooling Lv.${cLv} · Precision Lv.${rLv} · Vent Lv.${vLv}`,
-        policyHeading: "Local Policy & Public Favor (Bankrupt <10%)",
+        policyHeading: "Local Policy & Public Favor (Drops if skipped · Bankrupt <10%)",
         policyWelfareBtn: "Community Program (-200 CR, Favor +10%)",
         policyGridBtn: "Grid Investment (-250 CR, Favor -6%, Out +12%)",
         coolWarnBtn: "Safety Cooling (-180 CR, Warning -15%)",
-        policyStatus: (g, u, siteNote) => `Bankrupt <10% favor · Grid: +${g}% · Upkeep: ${u} CR · Site: ${siteNote}`,
+        policyStatus: (g, u, siteNote, wDone) => `Community: ${wDone ? "Done this yr" : "Skipped (-4% favor/yr)"} · Grid: +${g}% · Upkeep: ${u} CR · Site: ${siteNote}`,
         skinHeading: "Reactor Skins (2 Free + 2 Shop) & Expansion",
         upgradeBtn: "Expand Facility (300 CR)",
         buyLabel: "Buy",
@@ -1256,17 +1304,18 @@
         customYr: "直接入力（5〜100年）:",
         startYr: "2026年開始",
         startBtn: "運用開始",
-        logoHeading: "ロゴスタジオ（AIプリセット＋色/太さ＋手描き）",
+        logoHeading: "ロゴスタジオ（余白開始・消しゴム部分修正）",
         logoAi1: "AI コアシールド",
         logoAi2: "AI グリーングリッド",
-        clearBtn: "消去",
+        eraserBtn: "消しゴム",
+        clearBtn: "全消去",
         brushWidth: "太さ:",
-        logoGuide: "キャンバスで色と太さを選んで自由に描けます。",
+        logoGuide: "余白から始まります。色・太さを選んで描くか、消しゴムで部分修正してください。",
         rulesHeading: "運用ルール",
         rules: [
           "収益が調整され固定維持費がかかるため、無理な運転は赤字につながります。",
           "警告値は0〜100%で変化し、安全運転で少しずつ下がり、100%で地図爆発が発生します。",
-          "住民好感は65%から始まり、10%未満になると破産します。",
+          "好感は65%から始まり、地域共生事業を実施しない年は好感が下がり、10%未満で破産します。",
           "滞在時間10分（600秒）ごとに+250 CRのボーナスが付与されます。",
           "ログインと複数スロット保存で様々なサイトを管理できます。"
         ],
@@ -1293,7 +1342,7 @@
         tabDaily: "デイリー報酬",
         tabSettings: "設定·音楽",
         tabLog: "運用ログ",
-        tabPatch: "パッチノート",
+        tabPatch: "패치 노트",
         tabUpdate: "アップデート",
         shopHeading: "ショップ: CR → クリスタル交換＆出力バフ",
         buyCryBtn: "クリスタル +30 交換 (1,000 CR)",
@@ -1304,11 +1353,11 @@
         modRodsLabel: (lv) => `制御棒精度 Lv.${lv} (250 CR)`,
         modVentLabel: (lv) => `自動放熱 Lv.${lv} (250 CR)`,
         modTreeStatus: (cLv, rLv, vLv) => `冷却 Lv.${cLv} · 精度 Lv.${rLv} · 放熱 Lv.${vLv}`,
-        policyHeading: "地域政策＆住民好感管理（10%未満で破産）",
+        policyHeading: "地域政策＆住民好感管理（未実施で低下・10%未満で破産）",
         policyWelfareBtn: "地域共生事業 (-200 CR, 好感 +10%)",
         policyGridBtn: "送電網投資 (-250 CR, 好感 -6%·発電 +12%)",
         coolWarnBtn: "安全点検·放熱 (-180 CR, 警告 -15%)",
-        policyStatus: (g, u, siteNote) => `好感10%未満で破産 · 送電: +${g}% · 維持費: ${u} CR · サイト: ${siteNote}`,
+        policyStatus: (g, u, siteNote, wDone) => `共生政策: ${wDone ? "今年実施" : "未実施(年好感-4%)"} · 送電: +${g}% · 維持費: ${u} CR · サイト: ${siteNote}`,
         skinHeading: "設備スキン（基本2種＋購入2種）＆拡張",
         upgradeBtn: "設備拡張 (300 CR)",
         buyLabel: "購入",
@@ -1447,6 +1496,7 @@
       temp: 315,
       warnPct: 0,
       favor: 65,
+      welfareDone: false,
       buffLv: 0,
       gridBonusPct: 0,
       modCoolingLv: 0,
@@ -1463,6 +1513,7 @@
       tenMinCount: 0,
       got45Reward: false,
       hiddenDone: false,
+      eraserMode: false,
       brushColor: "#22d3ee",
       brushWidth: 4,
       bgmEnabled: false,
@@ -1721,6 +1772,7 @@
       document.getElementById("main-user-badge").textContent = `${c.profile}: ${state.user}`;
       document.querySelectorAll("#lang-group .btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
 
+      syncEraserUI();
       renderNotes();
       syncDifficultyUI();
       syncSiteSelection();
@@ -1745,8 +1797,8 @@
       return {
         lang: state.lang, company: state.company, difficulty: state.difficulty, siteId: state.siteId,
         years: state.years, yearStep: state.yearStep, cr: state.cr, cry: state.cry, gwh: state.gwh,
-        temp: state.temp, warnPct: state.warnPct, favor: state.favor, buffLv: state.buffLv,
-        gridBonusPct: state.gridBonusPct, modCoolingLv: state.modCoolingLv,
+        temp: state.temp, warnPct: state.warnPct, favor: state.favor, welfareDone: state.welfareDone,
+        buffLv: state.buffLv, gridBonusPct: state.gridBonusPct, modCoolingLv: state.modCoolingLv,
         modRodsLv: state.modRodsLv, modVentLv: state.modVentLv, earnedTitle: state.earnedTitle,
         outPct: state.outPct, coolPct: state.coolPct, rodPct: state.rodPct,
         skinIdx: state.skinIdx, unlockedSkins: [...state.unlockedSkins], claimedQuests: [...state.claimedQuests],
@@ -1764,7 +1816,9 @@
         years: snap.years || 10, yearStep: snap.yearStep || 1,
         cr: typeof snap.cr === "number" ? snap.cr : 900, cry: typeof snap.cry === "number" ? snap.cry : 100,
         gwh: snap.gwh || 0, temp: snap.temp || 315, warnPct: typeof snap.warnPct === "number" ? snap.warnPct : 0,
-        favor: typeof snap.favor === "number" ? snap.favor : 65, buffLv: snap.buffLv || 0,
+        favor: typeof snap.favor === "number" ? snap.favor : 65,
+        welfareDone: Boolean(snap.welfareDone),
+        buffLv: snap.buffLv || 0,
         gridBonusPct: snap.gridBonusPct || 0, modCoolingLv: snap.modCoolingLv || 0,
         modRodsLv: snap.modRodsLv || 0, modVentLv: snap.modVentLv || 0,
         earnedTitle: snap.earnedTitle || state.earnedTitle,
@@ -1783,7 +1837,7 @@
       setYears(state.years);
       if (snap.logoDataUrl) {
         const img = new Image();
-        img.onload = () => { ctx.clearRect(0, 0, pad.width, pad.height); ctx.drawImage(img, 0, 0, pad.width, pad.height); syncMiniLogo(); };
+        img.onload = () => { resetBlankCanvas(); ctx.drawImage(img, 0, 0, pad.width, pad.height); syncMiniLogo(); };
         img.src = snap.logoDataUrl;
       }
       document.getElementById("log-list").innerHTML = state.logs.map((item) => `<div class="log-entry">${item}</div>`).join("");
@@ -2163,7 +2217,7 @@
       document.getElementById("mod-rods-btn").textContent = c.modRodsLabel(state.modRodsLv);
       document.getElementById("mod-vent-btn").textContent = c.modVentLabel(state.modVentLv);
       document.getElementById("mod-tree-status").textContent = c.modTreeStatus(state.modCoolingLv, state.modRodsLv, state.modVentLv);
-      document.getElementById("policy-status-txt").textContent = c.policyStatus(state.gridBonusPct, DIFF_CONFIG[state.difficulty].upkeep, site.note[state.lang]);
+      document.getElementById("policy-status-txt").textContent = c.policyStatus(state.gridBonusPct, DIFF_CONFIG[state.difficulty].upkeep, site.note[state.lang], state.welfareDone);
 
       const ms = [2500, 5000, 8500].map((target) => `${target.toLocaleString()} GWh (${state.gwh >= target ? c.done : c.wait})`).join(" / ");
       document.getElementById("milestone-line").textContent = `${c.milestonePrefix}: ${ms}`;
@@ -2226,22 +2280,32 @@
       const netCr = revenue - cfg.upkeep;
       state.cr += netCr;
       state.cry += state.temp >= 295 && state.temp <= 445 ? 25 : 10;
-      if (site.favorDelta !== 0) {
-        state.favor = Math.max(0, Math.min(100, state.favor + site.favorDelta));
+
+      let favorChange = site.favorDelta;
+      if (!state.welfareDone) {
+        favorChange -= 4;
+      }
+      if (state.temp > 460 || state.outPct > 105) {
+        favorChange -= 5;
+      }
+      if (favorChange !== 0) {
+        state.favor = Math.max(0, Math.min(100, state.favor + favorChange));
       }
 
+      const welfareNote = state.welfareDone ? " · 상생O" : " · 상생미실시(-4%호감)";
       if (state.temp > 460 || state.outPct > 105) {
         const extra = Math.max(3, (state.temp > 510 ? cfg.warnGain + 10 : cfg.warnGain) - state.modVentLv * 4);
         state.warnPct = Math.min(100, state.warnPct + extra);
-        state.favor = Math.max(0, Math.min(100, state.favor - 5));
-        pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · +${extra}% → ${Math.round(state.warnPct)}%`);
+        pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · +${extra}% → ${Math.round(state.warnPct)}%${welfareNote}`);
       } else if (state.temp <= 430 && state.outPct <= 100 && state.coolPct >= 65 && state.warnPct > 0) {
         const drop = (state.coolPct >= 80 ? 8 : 5) + state.modVentLv * 3;
         state.warnPct = Math.max(0, state.warnPct - drop);
-        pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · -${drop}% → ${Math.round(state.warnPct)}%`);
+        pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · -${drop}% → ${Math.round(state.warnPct)}%${welfareNote}`);
       } else {
-        pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · ${Math.round(state.warnPct)}%`);
+        pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · ${Math.round(state.warnPct)}%${welfareNote}`);
       }
+
+      state.welfareDone = false;
 
       if (state.favor < 10) {
         syncHud();
@@ -2284,6 +2348,7 @@
     }
 
     /* ==================== LOGO STUDIO ==================== */
+    const CANVAS_BG = "#071423";
     const pad = document.getElementById("logo-canvas");
     const ctx = pad.getContext("2d");
     const miniPad = document.getElementById("mini-logo-canvas");
@@ -2292,15 +2357,28 @@
 
     function syncMiniLogo() {
       miniCtx.clearRect(0, 0, miniPad.width, miniPad.height);
-      miniCtx.fillStyle = "#071423"; miniCtx.fillRect(0, 0, miniPad.width, miniPad.height);
+      miniCtx.fillStyle = CANVAS_BG; miniCtx.fillRect(0, 0, miniPad.width, miniPad.height);
       const scale = Math.min(miniPad.width / pad.width, miniPad.height / pad.height);
       const dw = pad.width * scale, dh = pad.height * scale;
       miniCtx.drawImage(pad, (miniPad.width - dw) / 2, (miniPad.height - dh) / 2, dw, dh);
     }
 
-    function paintPreset(variant) {
+    function resetBlankCanvas() {
       ctx.clearRect(0, 0, pad.width, pad.height);
-      ctx.fillStyle = "#081626"; ctx.fillRect(0, 0, pad.width, pad.height);
+      ctx.fillStyle = CANVAS_BG;
+      ctx.fillRect(0, 0, pad.width, pad.height);
+      syncMiniLogo();
+    }
+
+    function syncEraserUI() {
+      const eraserBtn = document.getElementById("logo-eraser-btn");
+      if (eraserBtn) eraserBtn.classList.toggle("active", state.eraserMode);
+    }
+
+    function paintPreset(variant) {
+      resetBlankCanvas();
+      state.eraserMode = false;
+      syncEraserUI();
       ctx.strokeStyle = variant === "a" ? "#22d3ee" : "#34d399";
       ctx.lineWidth = Math.max(3, state.brushWidth);
       ctx.beginPath(); ctx.arc(82, 88, 46, 0, Math.PI * 2); ctx.stroke();
@@ -2309,33 +2387,51 @@
       syncMiniLogo();
     }
 
+    document.getElementById("logo-eraser-btn").addEventListener("click", () => {
+      state.eraserMode = !state.eraserMode;
+      syncEraserUI();
+    });
+
     document.querySelectorAll("#color-swatches .swatch").forEach((sw) => {
       sw.addEventListener("click", () => {
         state.brushColor = sw.dataset.color;
+        state.eraserMode = false;
         document.querySelectorAll("#color-swatches .swatch").forEach((el) => el.classList.toggle("active", el === sw));
+        syncEraserUI();
       });
     });
+
     document.getElementById("brush-width").addEventListener("input", (e) => {
       state.brushWidth = Number(e.target.value) || 4;
       document.getElementById("brush-width-val").textContent = `${state.brushWidth}px`;
     });
+
     pad.addEventListener("pointerdown", (e) => {
       isDrawing = true;
       const r = pad.getBoundingClientRect();
-      ctx.strokeStyle = state.brushColor; ctx.lineWidth = state.brushWidth; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.strokeStyle = state.eraserMode ? CANVAS_BG : state.brushColor;
+      ctx.lineWidth = state.eraserMode ? Math.max(10, state.brushWidth * 2.5) : state.brushWidth;
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
       ctx.beginPath(); ctx.moveTo((e.clientX - r.left) * (pad.width / r.width), (e.clientY - r.top) * (pad.height / r.height));
     });
+
     pad.addEventListener("pointermove", (e) => {
       if (!isDrawing) return;
       const r = pad.getBoundingClientRect();
       ctx.lineTo((e.clientX - r.left) * (pad.width / r.width), (e.clientY - r.top) * (pad.height / r.height));
       ctx.stroke(); syncMiniLogo();
     });
+
     window.addEventListener("pointerup", () => { if (isDrawing) { isDrawing = false; syncMiniLogo(); } });
     document.getElementById("logo-ai-1").addEventListener("click", () => paintPreset("a"));
     document.getElementById("logo-ai-2").addEventListener("click", () => paintPreset("b"));
-    document.getElementById("logo-clear").addEventListener("click", () => { ctx.clearRect(0, 0, pad.width, pad.height); syncMiniLogo(); });
-    paintPreset("a");
+    document.getElementById("logo-clear").addEventListener("click", () => {
+      state.eraserMode = false;
+      syncEraserUI();
+      resetBlankCanvas();
+    });
+    resetBlankCanvas();
+    syncEraserUI();
 
     /* ==================== EVENTS ==================== */
     function todayKey() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
@@ -2436,13 +2532,13 @@
       state.company = document.getElementById("company-input").value.trim() || "넥스트코어 SMR";
       const cfg = DIFF_CONFIG[state.difficulty];
       Object.assign(state, {
-        yearStep: 1, cr: cfg.cr, cry: cfg.cry, gwh: 0, temp: 315, warnPct: 0, favor: 65,
+        yearStep: 1, cr: cfg.cr, cry: cfg.cry, gwh: 0, temp: 315, warnPct: 0, favor: 65, welfareDone: false,
         buffLv: 0, gridBonusPct: 0, modCoolingLv: 0, modRodsLv: 0, modVentLv: 0,
         skinIdx: 0, unlockedSkins: ["cyber_blue", "eco_mint"],
         claimedQuests: [], level: 1, seconds: 0, tenMinCount: 0, got45Reward: false, hiddenDone: false, logs: []
       });
       selectedSlotIndex = null;
-      syncMiniLogo();
+      resetBlankCanvas();
       gotoScreen("sim-screen");
       applyLang();
     });
@@ -2454,7 +2550,15 @@
     document.getElementById("rng-rod").addEventListener("input", (e) => { state.rodPct = Number(e.target.value); syncHud(); });
     document.getElementById("buy-cry-btn").addEventListener("click", () => { if (state.cr >= 1000) { state.cr -= 1000; state.cry += 30; syncHud(); } });
     document.getElementById("buy-buff-btn").addEventListener("click", () => { if (state.cry >= 20) { state.cry -= 20; state.buffLv += 1; syncHud(); } });
-    document.getElementById("policy-welfare-btn").addEventListener("click", () => { if (state.cr >= 200) { state.cr -= 200; state.favor = Math.min(100, state.favor + 10); syncHud(); } });
+    document.getElementById("policy-welfare-btn").addEventListener("click", () => {
+      if (state.cr >= 200) {
+        state.cr -= 200;
+        state.welfareDone = true;
+        state.favor = Math.min(100, state.favor + 10);
+        pushLog("지역 상생 사업 실시 (-200 CR, 호감 +10%)");
+        syncHud();
+      }
+    });
     document.getElementById("policy-grid-btn").addEventListener("click", () => { if (state.cr >= 250) { state.cr -= 250; state.gridBonusPct += 12; state.favor = Math.max(0, state.favor - 6); syncHud(); } });
     document.getElementById("cool-warn-btn").addEventListener("click", () => { if (state.cr >= 180) { state.cr -= 180; state.warnPct = Math.max(0, state.warnPct - 15); state.temp = Math.max(270, state.temp - 20); syncHud(); } });
     document.getElementById("upgrade-btn").addEventListener("click", () => { if (state.cr >= 300) { state.cr -= 300; state.level += 1; syncHud(); } });
