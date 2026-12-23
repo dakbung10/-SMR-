@@ -322,7 +322,7 @@
 
   <!-- 1. LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
-    <div class="badge">SMR SIM · v1.4</div>
+    <div class="badge">SMR SIM · v1.5</div>
     <h1 class="title-hero" data-i18n="appTitle">나도 SMR 관리자!</h1>
     <div class="cartoon-loader">
       <div class="orbit"></div>
@@ -339,7 +339,7 @@
   <section id="main-screen" class="screen">
     <header class="topbar">
       <div class="brand-group">
-        <span class="badge">SMR SIM · v1.4</span>
+        <span class="badge">SMR SIM · v1.5</span>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
         <span id="main-user-badge" class="tag">프로필: 게스트</span>
         <span id="main-title-badge" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
@@ -382,7 +382,6 @@
         <div data-i18n="mapLabel" style="font-weight:700; margin-bottom:8px;">3. 세계지도에서 건설 부지 선택</div>
         <div class="world-wrap">
           <svg id="world-map" class="world-svg" viewBox="0 0 800 380" role="img" aria-label="Detailed World Map for SMR Site Selection">
-            <!-- Latitude & Longitude Graticule -->
             <line x1="0" y1="64" x2="800" y2="64" class="graticule" />
             <line x1="0" y1="128" x2="800" y2="128" class="graticule" />
             <line x1="0" y1="192" x2="800" y2="192" class="equator-line" />
@@ -394,33 +393,26 @@
             <line x1="533" y1="0" x2="533" y2="380" class="graticule" />
             <line x1="666" y1="0" x2="666" y2="380" class="graticule" />
 
-            <!-- North America (Alaska, Hudson Bay, Gulf Coast, Florida, Mexico) -->
             <path class="landmass" d="M 42 54 L 78 44 L 118 48 L 156 36 L 198 38 L 236 52 L 254 74 L 232 92 L 208 86 L 194 106 L 218 124 L 236 144 L 216 156 L 194 148 L 178 166 L 152 162 L 136 146 L 112 132 L 88 106 L 56 86 Z" />
             <path class="coast-detail" d="M 96 68 L 146 64 L 182 82 L 164 114 L 126 108 Z" />
 
-            <!-- Greenland & Iceland -->
             <path class="landmass" d="M 252 20 L 314 14 L 342 36 L 312 68 L 272 64 L 254 44 Z" />
             <path class="island-mass" d="M 338 56 L 358 53 L 362 66 L 342 68 Z" />
 
-            <!-- South America (Andes Spine, Amazon Basin, Southern Cone) -->
             <path class="landmass" d="M 186 178 L 218 176 L 248 188 L 278 210 L 292 238 L 278 272 L 256 308 L 234 348 L 218 358 L 210 342 L 216 296 L 204 252 L 186 218 Z" />
             <path class="coast-detail" d="M 212 192 L 222 246 L 226 312" />
 
-            <!-- Europe (Iberia, British Isles, Scandinavia, Italy, Balkans) -->
             <path class="landmass" d="M 358 106 L 386 102 L 392 122 L 364 126 Z" />
             <path class="island-mass" d="M 354 74 L 368 68 L 374 88 L 358 92 Z" />
             <path class="landmass" d="M 378 56 L 414 38 L 452 34 L 462 56 L 432 76 L 406 72 L 394 94 L 378 84 Z" />
             <path class="landmass" d="M 388 94 L 434 88 L 458 106 L 444 128 L 418 124 L 408 142 L 396 138 L 402 118 L 386 112 Z" />
 
-            <!-- Africa (Horn of Africa, Madagascar, Gulf of Guinea) -->
             <path class="landmass" d="M 362 146 L 412 140 L 456 148 L 486 172 L 502 196 L 482 216 L 468 258 L 446 296 L 424 304 L 408 274 L 398 226 L 368 202 L 358 176 Z" />
             <path class="island-mass" d="M 492 246 L 506 244 L 502 282 L 488 278 Z" />
 
-            <!-- Asia (Anatolia, Arabia, India, Indochina, Korean Peninsula, Japan) -->
             <path class="landmass" d="M 458 62 L 524 44 L 598 42 L 676 52 L 724 76 L 708 106 L 682 114 L 674 134 L 656 128 L 648 156 L 616 184 L 594 214 L 578 196 L 566 168 L 542 154 L 516 146 L 486 138 L 464 122 Z" />
             <path class="coast-detail" d="M 556 154 L 578 198 L 594 156" />
 
-            <!-- Maritime SE Asia, Australia & New Zealand -->
             <path class="island-mass" d="M 604 206 L 636 212 L 628 224 L 598 216 Z" />
             <path class="island-mass" d="M 644 208 L 678 214 L 672 228 L 642 222 Z" />
             <path class="landmass" d="M 622 254 L 664 246 L 702 252 L 726 276 L 722 308 L 694 320 L 656 314 L 622 302 L 614 276 Z" />
@@ -518,7 +510,7 @@
       <div class="brand-group">
         <button id="home-btn" class="btn" data-i18n="home">홈</button>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
-        <span class="badge">v1.4</span>
+        <span class="badge">v1.5</span>
         <span id="hud-user" class="tag">프로필: 게스트</span>
         <span id="hud-title" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
         <span id="hud-company" class="tag">SMR 기업</span>
@@ -619,7 +611,7 @@
             <div class="sub-box">
               <h4 data-i18n="policyHeading" style="margin:0 0 8px 0;">지역 정책 &amp; 주민 호감 관리 (미실시 시 호감 하락 · 10% 미만 파산)</h4>
               <div class="row" style="margin-bottom:8px;">
-                <button class="btn" id="policy-welfare-btn" data-i18n="policyWelfareBtn">지역 상생 사업 (-200 CR, 호감 +10%)</button>
+                <button class="btn" id="policy-welfare-btn">지역 상생 사업 (-200 CR, 호감 +10%)</button>
                 <button class="btn" id="policy-grid-btn" data-i18n="policyGridBtn">전력 계통 투자 (-250 CR, 호감 -6%·발전 +12%)</button>
                 <button class="btn" id="cool-warn-btn" data-i18n="coolWarnBtn">안전 점검·방열 (-180 CR, 경고 -15%)</button>
               </div>
@@ -627,7 +619,7 @@
             </div>
 
             <div class="sub-box">
-              <h4 data-i18n="skinHeading" style="margin:0 0 8px 0;">설비 스킨 (기본 2종 + 구매 2종) &amp; 확장</h4>
+              <h4 data-i18n="skinHeading" style="margin:0 0 8px 0;">설비 스킨 (기본 2종 + 구매 4종) &amp; 확장</h4>
               <div id="skin-list" class="row" style="margin-bottom:8px;"></div>
               <div class="row">
                 <button class="btn" id="upgrade-btn" data-i18n="upgradeBtn">설비 확장 (300 CR)</button>
@@ -834,6 +826,27 @@
   <script>
     const PATCH_NOTES = [
       {
+        version: "v1.5",
+        date: "2026-12-23",
+        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        title: {
+          ko: "매년 1년 진행 시 주민 정책 비용 상승 적용",
+          en: "Annual Price Increase for Community Policy",
+          jp: "毎年の進行時に住民向け政策コストが上昇"
+        },
+        items: {
+          ko: [
+            "매년 1년 진행 시 '지역 상생 사업' 비용이 50 CR씩 오르도록 조정했습니다."
+          ],
+          en: [
+            "Community Program cost now increases by +50 CR each year as time advances."
+          ],
+          jp: [
+            "毎年1年進むごとに「地域共生事業」の必要CRが50ずつ増加するよう変更しました。"
+          ]
+        }
+      },
+      {
         version: "v1.4",
         date: "2026-12-22",
         tag: { ko: "패치", en: "Patch", jp: "パッチ" },
@@ -898,34 +911,31 @@
             "上部バーにSCRAMボタンを追加し、出力低下・冷却強化・警告の大幅低減を行えるようにしました。"
           ]
         }
-      },
-      {
-        version: "v1.1",
-        date: "2026-12-21",
-        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
-        title: {
-          ko: "다국어 번역 누락 보완 및 메인/시뮬레이션 내비게이션 연결",
-          en: "Localization Fixes & Top/Tab Navigation Wiring",
-          jp: "多言語翻訳の漏れ修正＆画面間ナビゲーション整備"
-        },
-        items: {
-          ko: [
-            "세계지도 핀 이름, 부지 카드, 난이도/연도 프리셋, 탭 내부 문구의 한국어·영어·일본어 번역을 보완했습니다.",
-            "메인 화면 상단바와 시뮬레이션 탭 바에서 패치 노트와 업데이트 내역을 바로 열 수 있도록 연결했습니다."
-          ],
-          en: [
-            "Fixed missing KO/EN/JP translations across map pins, site cards, presets, and tab panels.",
-            "Connected Patch Notes and Updates from both the main top bar and simulation tabs."
-          ],
-          jp: [
-            "地図ピン・サイトカード・プリセット・各タブ内の日英韓翻訳漏れを修正しました。",
-            "メイン上部バーとシミュレーションタブの両方からパッチノートとアップデートを開けるようにしました。"
-          ]
-        }
       }
     ];
 
     const UPDATE_NOTES = [
+      {
+        version: "v1.5",
+        date: "2026-12-23",
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
+        title: {
+          ko: "SMR 설비 스킨 6종 확장 (오로라 바이올렛·마그마 오렌지 추가)",
+          en: "Expanded SMR Reactor Skins to 6 Styles",
+          jp: "SMR設備スキンを6種類に拡張（オーロラバイオレット・マグマオレンジ追加）"
+        },
+        items: {
+          ko: [
+            "설비 스킨에 '오로라 바이올렛'과 '마그마 오렌지' 2종을 추가해 총 6종을 선택·구매할 수 있습니다."
+          ],
+          en: [
+            "Added Aurora Violet and Magma Orange skins, bringing the total to 6 skins."
+          ],
+          jp: [
+            "「オーロラバイオレット」「マグマオレンジ」を追加し、全6種類のスキンを選択・購入できるようにしました。"
+          ]
+        }
+      },
       {
         version: "v1.4",
         date: "2026-12-22",
@@ -965,33 +975,6 @@
           ],
           jp: [
             "毎年の進行時に「地域共生事業」を実施しない場合、住民好感が下がる仕様を追加しました。"
-          ]
-        }
-      },
-      {
-        version: "v1.2",
-        date: "2026-12-21",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "지역별 특성·모듈 업그레이드 트리·엔딩 칭호 추가",
-          en: "Added Regional Traits, Module Upgrade Tree & Ending Titles",
-          jp: "地域特性・モジュール強化ツリー・エンディング称号を追加"
-        },
-        items: {
-          ko: [
-            "건설 부지별 발전량·냉각·호감도 차이가 실제 운영 계산에 반영되도록 했습니다.",
-            "냉각 강화·제어봉 정밀도·자동 방열 모듈 업그레이드 트리를 추가했습니다.",
-            "운영 종료 시 기록에 따른 칭호 부여 기능을 추가했습니다."
-          ],
-          en: [
-            "Applied site-specific generation, cooling, and favor modifiers to yearly simulation.",
-            "Added a module upgrade tree for cooling boost, rod precision, and auto venting.",
-            "Added ending titles based on operation results."
-          ],
-          jp: [
-            "建設サイトごとの発電・冷却・好感補正を年次運用計算に反映しました。",
-            "冷却強化・制御棒精度・自動放熱のモジュール強化ツリーを追加しました。",
-            "運用終了時の結果に応じた称号付与機能を追加しました。"
           ]
         }
       }
@@ -1071,11 +1054,10 @@
         modVentLabel: (lv) => `자동 방열 Lv.${lv} (250 CR)`,
         modTreeStatus: (cLv, rLv, vLv) => `냉각 Lv.${cLv} · 정밀도 Lv.${rLv} · 방열 Lv.${vLv}`,
         policyHeading: "지역 정책 & 주민 호감 관리 (미실시 시 호감 하락 · 10% 미만 파산)",
-        policyWelfareBtn: "지역 상생 사업 (-200 CR, 호감 +10%)",
         policyGridBtn: "전력 계통 투자 (-250 CR, 호감 -6%·발전 +12%)",
         coolWarnBtn: "안전 점검·방열 (-180 CR, 경고 -15%)",
         policyStatus: (g, u, siteNote, wDone) => `상생 정책: ${wDone ? "올해 실시" : "미실시(연간 호감 -4%)"} · 계통: +${g}% · 유지비: ${u} CR · 부지: ${siteNote}`,
-        skinHeading: "설비 스킨 (기본 2종 + 구매 2종) & 확장",
+        skinHeading: "설비 스킨 (기본 2종 + 구매 4종) & 확장",
         upgradeBtn: "설비 확장 (300 CR)",
         buyLabel: "구매",
         done: "완료",
@@ -1216,11 +1198,10 @@
         modVentLabel: (lv) => `Auto Vent Lv.${lv} (250 CR)`,
         modTreeStatus: (cLv, rLv, vLv) => `Cooling Lv.${cLv} · Precision Lv.${rLv} · Vent Lv.${vLv}`,
         policyHeading: "Local Policy & Public Favor (Drops if skipped · Bankrupt <10%)",
-        policyWelfareBtn: "Community Program (-200 CR, Favor +10%)",
         policyGridBtn: "Grid Investment (-250 CR, Favor -6%, Out +12%)",
         coolWarnBtn: "Safety Cooling (-180 CR, Warning -15%)",
         policyStatus: (g, u, siteNote, wDone) => `Community: ${wDone ? "Done this yr" : "Skipped (-4% favor/yr)"} · Grid: +${g}% · Upkeep: ${u} CR · Site: ${siteNote}`,
-        skinHeading: "Reactor Skins (2 Free + 2 Shop) & Expansion",
+        skinHeading: "Reactor Skins (2 Free + 4 Shop) & Expansion",
         upgradeBtn: "Expand Facility (300 CR)",
         buyLabel: "Buy",
         done: "Done",
@@ -1361,11 +1342,10 @@
         modVentLabel: (lv) => `自動放熱 Lv.${lv} (250 CR)`,
         modTreeStatus: (cLv, rLv, vLv) => `冷却 Lv.${cLv} · 精度 Lv.${rLv} · 放熱 Lv.${vLv}`,
         policyHeading: "地域政策＆住民好感管理（未実施で低下・10%未満で破産）",
-        policyWelfareBtn: "地域共生事業 (-200 CR, 好感 +10%)",
         policyGridBtn: "送電網投資 (-250 CR, 好感 -6%·発電 +12%)",
         coolWarnBtn: "安全点検·放熱 (-180 CR, 警告 -15%)",
         policyStatus: (g, u, siteNote, wDone) => `共生政策: ${wDone ? "今年実施" : "未実施(年好感-4%)"} · 送電: +${g}% · 維持費: ${u} CR · サイト: ${siteNote}`,
-        skinHeading: "設備スキン（基本2種＋購入2種）＆拡張",
+        skinHeading: "設備スキン（基本2種＋購入4種）＆拡張",
         upgradeBtn: "設備拡張 (300 CR)",
         buyLabel: "購入",
         done: "完了",
@@ -1470,14 +1450,16 @@
       { id: "na", name: { ko: "북미 그리드", en: "North America Grid", jp: "北米グリッド" }, note: { ko: "발전 +12% · 호감 -1", en: "Gen +12% · Favor -1", jp: "発電+12% · 好感-1" }, genMult: 1.12, coolBonus: 0, favorDelta: -1 },
       { id: "eu", name: { ko: "북유럽 연안", en: "North Sea Coast", jp: "北海沿岸" }, note: { ko: "냉각 +20 · 호감 +1", en: "Cool +20 · Favor +1", jp: "冷却+20 · 好感+1" }, genMult: 1.02, coolBonus: 20, favorDelta: 1 },
       { id: "sa", name: { ko: "안데스 고원", en: "Andes Highland", jp: "アンデス高原" }, note: { ko: "발전 +15% · 냉각 -8", en: "Gen +15% · Cool -8", jp: "発電+15% · 冷却-8" }, genMult: 1.15, coolBonus: -8, favorDelta: 0 },
-      { id: "au", name: { ko: "오세아니아", en: "Oceania Hub", jp: "オセ아ニア拠点" }, note: { ko: "발전 +8% · 냉각 +8", en: "Gen +8% · Cool +8", jp: "発電+8% · 冷却+8" }, genMult: 1.08, coolBonus: 8, favorDelta: 0 }
+      { id: "au", name: { ko: "오세아니아", en: "Oceania Hub", jp: "オセアニア拠点" }, note: { ko: "발전 +8% · 냉각 +8", en: "Gen +8% · Cool +8", jp: "発電+8% · 冷却+8" }, genMult: 1.08, coolBonus: 8, favorDelta: 0 }
     ];
 
     const SKINS = [
       { id: "cyber_blue", label: { ko: "사이버 블루", en: "Cyber Blue", jp: "サイバーブルー" }, hex: "#22d3ee", costCr: 0, unlocked: true },
       { id: "eco_mint", label: { ko: "에코 민트", en: "Eco Mint", jp: "エコミント" }, hex: "#34d399", costCr: 0, unlocked: true },
       { id: "solar_gold", label: { ko: "솔라 골드", en: "Solar Gold", jp: "ソーラーゴールド" }, hex: "#fbbf24", costCr: 450, unlocked: false },
-      { id: "crimson_core", label: { ko: "크림슨 코어", en: "Crimson Core", jp: "クリムゾンコア" }, hex: "#fb7185", costCr: 750, unlocked: false }
+      { id: "crimson_core", label: { ko: "크림슨 코어", en: "Crimson Core", jp: "クリムゾンコア" }, hex: "#fb7185", costCr: 750, unlocked: false },
+      { id: "aurora_violet", label: { ko: "오로라 바이올렛", en: "Aurora Violet", jp: "オーロラバイオレット" }, hex: "#a78bfa", costCr: 600, unlocked: false },
+      { id: "magma_orange", label: { ko: "마그마 오렌지", en: "Magma Orange", jp: "マグマオレンジ" }, hex: "#fb923c", costCr: 900, unlocked: false }
     ];
 
     const QUESTS = [
@@ -1531,6 +1513,10 @@
 
     let selectedSlotIndex = null;
     const t = () => I18N[state.lang] || I18N.ko;
+
+    function getWelfareCost() {
+      return 200 + Math.max(0, state.yearStep - 1) * 50;
+    }
 
     function computeEndingTitle() {
       if (state.lang === "en") {
@@ -2190,6 +2176,7 @@
       const c = t();
       const site = getActiveSite();
       const calYr = 2026 + state.yearStep - 1;
+      const wCost = getWelfareCost();
       document.getElementById("hud-user").textContent = `${c.profile}: ${state.user}`;
       document.getElementById("hud-title").textContent = `${c.titlePrefix}: ${currentTitleText()}`;
       document.getElementById("hud-company").textContent = state.company || "SMR 기업";
@@ -2228,6 +2215,7 @@
       document.getElementById("mod-rods-btn").textContent = c.modRodsLabel(state.modRodsLv);
       document.getElementById("mod-vent-btn").textContent = c.modVentLabel(state.modVentLv);
       document.getElementById("mod-tree-status").textContent = c.modTreeStatus(state.modCoolingLv, state.modRodsLv, state.modVentLv);
+      document.getElementById("policy-welfare-btn").textContent = `지역 상생 사업 (-${wCost} CR, 호감 +10%)`;
       document.getElementById("policy-status-txt").textContent = c.policyStatus(state.gridBonusPct, DIFF_CONFIG[state.difficulty].upkeep, site.note[state.lang], state.welfareDone);
 
       const ms = [2500, 5000, 8500].map((target) => `${target.toLocaleString()} GWh (${state.gwh >= target ? c.done : c.wait})`).join(" / ");
@@ -2355,6 +2343,7 @@
       }
 
       state.yearStep += 1;
+      pushLog(`다음 해(${2026 + state.yearStep - 1}년) 지역 상생 사업 비용: ${getWelfareCost()} CR`);
       syncHud();
     }
 
@@ -2562,11 +2551,12 @@
     document.getElementById("buy-cry-btn").addEventListener("click", () => { if (state.cr >= 1000) { state.cr -= 1000; state.cry += 30; syncHud(); } });
     document.getElementById("buy-buff-btn").addEventListener("click", () => { if (state.cry >= 20) { state.cry -= 20; state.buffLv += 1; syncHud(); } });
     document.getElementById("policy-welfare-btn").addEventListener("click", () => {
-      if (state.cr >= 200) {
-        state.cr -= 200;
+      const cost = getWelfareCost();
+      if (state.cr >= cost) {
+        state.cr -= cost;
         state.welfareDone = true;
         state.favor = Math.min(100, state.favor + 10);
-        pushLog("지역 상생 사업 실시 (-200 CR, 호감 +10%)");
+        pushLog(`지역 상생 사업 실시 (-${cost} CR, 호감 +10%)`);
         syncHud();
       }
     });
