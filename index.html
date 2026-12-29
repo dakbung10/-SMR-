@@ -1258,9 +1258,9 @@
         warnRuleHeading: "Warning System Info",
         warnRuleSub: "Warning ranges from 0–100% and drops under safe operation. Blast plays only at 100% or via preview.",
         logHeading: "Operation Logs",
-        patchHeading: "패치 노트",
+        patchHeading: "Patch Notes",
         patchSub: "Review patch entries.",
-        updateHeading: "업데이트",
+        updateHeading: "Updates",
         updateSub: "Review update entries.",
         close: "Close",
         authModalTitle: "Login & Load Site Slots",
@@ -1330,7 +1330,7 @@
         tabDaily: "デイリー報酬",
         tabSettings: "設定·音楽",
         tabLog: "運用ログ",
-        tabPatch: "패치 노트",
+        tabPatch: "パッチノート",
         tabUpdate: "アップデート",
         shopHeading: "ショップ: CR → クリスタル交換＆出力バフ",
         buyCryBtn: "クリスタル +30 交換 (1,000 CR)",
@@ -1402,9 +1402,9 @@
         warnRuleHeading: "警告システム案内",
         warnRuleSub: "警告値は0〜100%で変化し、安全運転で下がります。爆発は100%到達時かプレビュー時のみ再生されます。",
         logHeading: "運用ログ",
-        patchHeading: "패치 노트",
+        patchHeading: "パッチノート",
         patchSub: "パッチ履歴を確認できます。",
-        updateHeading: "업데이트",
+        updateHeading: "アップデート",
         updateSub: "アップデート履歴を確認できます。",
         close: "閉じる",
         authModalTitle: "ログイン＆サイト読込",
@@ -2538,7 +2538,7 @@
         claimedQuests: [], level: 1, seconds: 0, tenMinCount: 0, got45Reward: false, hiddenDone: false, logs: []
       });
       selectedSlotIndex = null;
-      resetBlankCanvas();
+      syncMiniLogo();
       gotoScreen("sim-screen");
       applyLang();
     });
