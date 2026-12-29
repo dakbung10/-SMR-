@@ -827,6 +827,30 @@
     const PATCH_NOTES = [
       {
         version: "v1.5",
+        date: "2026-12-29",
+        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        title: {
+          ko: "다국어 영어 혼용 보완 및 로그인/부지 저장 모달 부지 삭제 추가",
+          en: "Fixed English Mix-ups & Added Site Deletion in Login/Save Modal",
+          jp: "多言語の英語混在修正とログイン/サイト保存モーダルへの削除追加"
+        },
+        items: {
+          ko: [
+            "영어·일본어 모드에서 누락되거나 영어로 남아 있던 안내 및 로그 문구를 각 언어에 맞게 보완했습니다.",
+            "메인페이지 「로그인 / 부지 저장」 모달에서 저장된 부지 슬롯을 바로 삭제할 수 있는 버튼을 추가했습니다."
+          ],
+          en: [
+            "Completed localized text across English and Japanese modes including logs and modal prompts.",
+            "Added a delete button for saved site slots inside the Login / Save Sites modal."
+          ],
+          jp: [
+            "英語・日本語モードで残っていた英語表記やログ文言を各言語に合わせて補完しました。",
+            "ログイン/サイト保存モーダル内で保存済みサイトスロットを削除できるボタンを追加しました。"
+          ]
+        }
+      },
+      {
+        version: "v1.5",
         date: "2026-12-23",
         tag: { ko: "패치", en: "Patch", jp: "パッチ" },
         title: {
@@ -915,6 +939,30 @@
     ];
 
     const UPDATE_NOTES = [
+      {
+        version: "v1.5",
+        date: "2026-12-29",
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
+        title: {
+          ko: "원전 가동 시 로고 유지 및 슬롯 관리 개선",
+          en: "Preserved Reactor Logo During Operation & Refined Slot Controls",
+          jp: "運転中のロゴ維持とスロット管理の改善"
+        },
+        items: {
+          ko: [
+            "운영 시작 후에도 그린 로고와 미리보기가 초기화되지 않고 그대로 유지되도록 했습니다.",
+            "부지 슬롯 선택 및 삭제 동작을 안정화했습니다."
+          ],
+          en: [
+            "Kept custom drawn logos and previews intact when starting operation.",
+            "Refined site slot selection and deletion behavior."
+          ],
+          jp: [
+            "運転開始後も描いたロゴとプレビューが初期化されずに維持されるようにしました。",
+            "サイトスロットの選択と削除の挙動を改善しました。"
+          ]
+        }
+      },
       {
         version: "v1.5",
         date: "2026-12-23",
