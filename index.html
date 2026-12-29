@@ -347,7 +347,6 @@
       <div class="row">
         <button id="main-profile-btn" class="btn" data-i18n="profileBtn">프로필 설정</button>
         <button id="open-auth-btn" class="btn" data-i18n="loginSiteBtn">로그인 / 부지 저장</button>
-        <button id="main-patch-btn" class="btn" data-i18n="tabPatch">패치 노트</button>
         <button id="main-update-btn" class="btn" data-i18n="tabUpdate">업데이트</button>
         <div class="row" id="lang-group">
           <button class="btn active" data-lang="ko">한국어</button>
@@ -584,7 +583,6 @@
             <button class="btn" data-tab="daily" data-i18n="tabDaily">일일 보상</button>
             <button class="btn" data-tab="settings" data-i18n="tabSettings">설정·음악</button>
             <button class="btn" data-tab="log" data-i18n="tabLog">운영 로그</button>
-            <button class="btn" data-tab="patch" data-i18n="tabPatch">패치 노트</button>
             <button class="btn" data-tab="update" data-i18n="tabUpdate">업데이트</button>
           </div>
 
@@ -797,15 +795,9 @@
             <div id="log-list" class="log-list"></div>
           </div>
 
-          <div id="tab-patch" class="sim-tab" style="display:none;">
-            <h3 data-i18n="patchHeading" style="margin:0 0 6px 0;">패치 노트</h3>
-            <p data-i18n="patchSub" class="muted" style="margin:0 0 12px 0;">버그 수정 및 세부 조정 내역을 확인할 수 있습니다.</p>
-            <div id="patch-notes-list" style="display:grid; gap:10px;"></div>
-          </div>
-
           <div id="tab-update" class="sim-tab" style="display:none;">
             <h3 data-i18n="updateHeading" style="margin:0 0 6px 0;">업데이트</h3>
-            <p data-i18n="updateSub" class="muted" style="margin:0 0 12px 0;">새 기능 및 시스템 확장 내역을 확인할 수 있습니다.</p>
+            <p data-i18n="updateSub" class="muted" style="margin:0 0 12px 0;">주요 업데이트 및 수정 내역을 확인할 수 있습니다.</p>
             <div id="update-notes-list" style="display:grid; gap:10px;"></div>
           </div>
         </div>
@@ -824,48 +816,57 @@
   </div>
 
   <script>
-    const PATCH_NOTES = [
+    const UPDATE_NOTES = [
       {
         version: "v1.5",
         date: "2026-12-29",
-        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
         title: {
-          ko: "다국어 영어 혼용 보완 및 로그인/부지 저장 모달 부지 삭제 추가",
-          en: "Fixed English Mix-ups & Added Site Deletion in Login/Save Modal",
-          jp: "多言語の英語混在修正とログイン/サイト保存モーダルへの削除追加"
+          ko: "업데이트 항목 통합·로고 유지·다국어 보완·부지 삭제 추가",
+          en: "Unified Updates, Preserved Reactor Logo, Fixed Localization & Site Deletion",
+          jp: "更新履歴統合・ロゴ維持・多言語補完・サイト削除追加"
         },
         items: {
           ko: [
-            "영어·일본어 모드에서 누락되거나 영어로 남아 있던 안내 및 로그 문구를 각 언어에 맞게 보완했습니다.",
-            "메인페이지 「로그인 / 부지 저장」 모달에서 저장된 부지 슬롯을 바로 삭제할 수 있는 버튼을 추가했습니다."
+            "패치 노트와 업데이트 내역을 「업데이트」 하나로 통합했습니다.",
+            "운영 시작 후에도 그린 로고와 미리보기가 초기화되지 않고 유지되도록 했습니다.",
+            "영어·일본어 모드에서 누락되거나 영어로 남아 있던 안내 및 로그 문구를 보완했습니다.",
+            "로그인/부지 저장 모달과 부지 슬롯 탭에서 저장된 부지를 삭제할 수 있도록 했습니다."
           ],
           en: [
+            "Merged patch and update entries into a single Updates section.",
+            "Kept custom drawn logos and previews intact when starting operation.",
             "Completed localized text across English and Japanese modes including logs and modal prompts.",
-            "Added a delete button for saved site slots inside the Login / Save Sites modal."
+            "Added site slot deletion in the Login / Save Sites modal and slot tab."
           ],
           jp: [
-            "英語・日本語モードで残っていた英語表記やログ文言を各言語に合わせて補完しました。",
-            "ログイン/サイト保存モーダル内で保存済みサイトスロットを削除できるボタンを追加しました。"
+            "パッチ履歴と更新履歴を「アップデート」に統合しました。",
+            "運転開始後も描いたロゴとプレビューが維持されるようにしました。",
+            "英語・日本語モードの案内やログ文言を各言語に合わせて補完しました。",
+            "ログイン/サイト保存モーダルとスロットタブで保存済みサイトを削除できるようにしました。"
           ]
         }
       },
       {
         version: "v1.5",
         date: "2026-12-23",
-        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
         title: {
-          ko: "매년 1년 진행 시 주민 정책 비용 상승 적용",
-          en: "Annual Price Increase for Community Policy",
-          jp: "毎年の進行時に住民向け政策コストが上昇"
+          ko: "SMR 설비 스킨 6종 확장 및 연간 지역 상생 사업 비용 조정",
+          en: "Expanded SMR Skins to 6 Styles & Annual Community Cost Scaling",
+          jp: "SMRスキン6種拡張＆毎年の地域共生事業コスト調整"
         },
         items: {
           ko: [
+            "설비 스킨에 '오로라 바이올렛'과 '마그마 오렌지'를 추가해 총 6종을 지원합니다.",
             "매년 1년 진행 시 '지역 상생 사업' 비용이 50 CR씩 오르도록 조정했습니다."
           ],
           en: [
+            "Added Aurora Violet and Magma Orange skins, bringing the total to 6 skins.",
             "Community Program cost now increases by +50 CR each year as time advances."
           ],
           jp: [
+            "「オーロラバイオレット」「マグマオレンジ」を追加し、全6種類のスキンに対応しました。",
             "毎年1年進むごとに「地域共生事業」の必要CRが50ずつ増加するよう変更しました。"
           ]
         }
@@ -873,20 +874,23 @@
       {
         version: "v1.4",
         date: "2026-12-22",
-        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
         title: {
-          ko: "기업 이름 입력란 여백 시작 적용",
-          en: "Started Company Name Input Blank",
-          jp: "企業名入力欄を初期余白に変更"
+          ko: "세계지도 상세화 및 기업 이름 입력란 여백 시작",
+          en: "Detailed World Map & Blank Company Name Start",
+          jp: "世界地図詳細化＆企業名入力欄の初期余白化"
         },
         items: {
           ko: [
+            "대륙·도서 윤곽과 적도·위경도 격자, 핀 링을 추가해 세계지도를 보완했습니다.",
             "기업 이름 입력칸을 초기값 대신 여백(빈칸)으로 시작하도록 변경했습니다."
           ],
           en: [
+            "Refined continent and island outlines with equator/grid lines and pin rings.",
             "Changed the company name field to start blank instead of pre-filled."
           ],
           jp: [
+            "大陸・島々の輪郭と赤道・グリッド・ピンリングを追加しました。",
             "企業名入力欄を初期入力なし（余白）から始まるよう変更しました。"
           ]
         }
@@ -894,31 +898,31 @@
       {
         version: "v1.3",
         date: "2026-12-22",
-        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
         title: {
-          ko: "로고 캔버스 여백 시작 및 지우개 부분 수정 기능 추가",
-          en: "Blank Logo Canvas Start & Eraser Tool for Partial Edits",
-          jp: "ロゴキャンバス余白開始＆部分修正用消しゴム追加"
+          ko: "로고 캔버스 여백 시작·지우개 도구·주민 호감 하락 반영",
+          en: "Blank Logo Canvas Start, Eraser Tool & Favor Drop When Skipped",
+          jp: "ロゴ余白開始・消しゴム追加・政策未実施時の好感低下"
         },
         items: {
           ko: [
-            "로고 캔버스를 처음부터 여백(빈 상태)으로 시작하도록 변경했습니다.",
-            "지우개 버튼을 추가해 그린 로고의 일부분만 지우고 수정할 수 있도록 했습니다."
+            "로고 캔버스를 여백으로 시작하도록 하고 부분 수정용 지우개 버튼을 추가했습니다.",
+            "매년 1년 진행 시 '지역 상생 사업'을 미실시하면 주민 호감이 떨어지도록 했습니다."
           ],
           en: [
-            "Started the logo canvas as a blank space instead of a preset drawing.",
-            "Added an Eraser tool to erase and edit parts of your logo."
+            "Started the logo canvas blank and added an Eraser tool for partial edits.",
+            "Resident favor now decreases each year when Community Program is skipped."
           ],
           jp: [
-            "ロゴキャンバスを初期状態で余白（空）にするよう変更しました。",
-            "描いたロゴの一部を消して修正できる消しゴムボタンを追加しました。"
+            "ロゴキャンバスを余白開始にし、部分修正用の消しゴムボタンを追加しました。",
+            "毎年1年進むごとに「地域共生事業」を実施しない場合、住民好感が下がる仕様を追加しました。"
           ]
         }
       },
       {
         version: "v1.2",
         date: "2026-12-21",
-        tag: { ko: "패치", en: "Patch", jp: "パッチ" },
+        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
         title: {
           ko: "비상 정지(SCRAM) 버튼 추가",
           en: "Added Emergency Shutdown (SCRAM) Button",
@@ -926,103 +930,13 @@
         },
         items: {
           ko: [
-            "상단바에 비상 정지(SCRAM) 버튼을 추가해 출력을 낮추고 냉각을 높이며 경고를 크게 줄일 수 있게 했습니다."
+            "상단바에 비상 정지(SCRAM) 버튼을 추가해 출력 감소·냉각 강화·경고 감소를 즉시 실행할 수 있게 했습니다."
           ],
           en: [
-            "Added a SCRAM button in the top bar to drop output, boost cooling, and sharply lower warning."
+            "Added a SCRAM button in the top bar to drop output, boost cooling, and lower warning."
           ],
           jp: [
-            "上部バーにSCRAMボタンを追加し、出力低下・冷却強化・警告の大幅低減を行えるようにしました。"
-          ]
-        }
-      }
-    ];
-
-    const UPDATE_NOTES = [
-      {
-        version: "v1.5",
-        date: "2026-12-29",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "원전 가동 시 로고 유지 및 슬롯 관리 개선",
-          en: "Preserved Reactor Logo During Operation & Refined Slot Controls",
-          jp: "運転中のロゴ維持とスロット管理の改善"
-        },
-        items: {
-          ko: [
-            "운영 시작 후에도 그린 로고와 미리보기가 초기화되지 않고 그대로 유지되도록 했습니다.",
-            "부지 슬롯 선택 및 삭제 동작을 안정화했습니다."
-          ],
-          en: [
-            "Kept custom drawn logos and previews intact when starting operation.",
-            "Refined site slot selection and deletion behavior."
-          ],
-          jp: [
-            "運転開始後も描いたロゴとプレビューが初期化されずに維持されるようにしました。",
-            "サイトスロットの選択と削除の挙動を改善しました。"
-          ]
-        }
-      },
-      {
-        version: "v1.5",
-        date: "2026-12-23",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "SMR 설비 스킨 6종 확장 (오로라 바이올렛·마그마 오렌지 추가)",
-          en: "Expanded SMR Reactor Skins to 6 Styles",
-          jp: "SMR設備スキンを6種類に拡張（オーロラバイオレット・マグマオレンジ追加）"
-        },
-        items: {
-          ko: [
-            "설비 스킨에 '오로라 바이올렛'과 '마그마 오렌지' 2종을 추가해 총 6종을 선택·구매할 수 있습니다."
-          ],
-          en: [
-            "Added Aurora Violet and Magma Orange skins, bringing the total to 6 skins."
-          ],
-          jp: [
-            "「オーロラバイオレット」「マグマオレンジ」を追加し、全6種類のスキンを選択・購入できるようにしました。"
-          ]
-        }
-      },
-      {
-        version: "v1.4",
-        date: "2026-12-22",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "세계지도 윤곽·도서·격자 상세화",
-          en: "Detailed World Map Coastlines, Islands & Grid",
-          jp: "世界地図の海岸線・島嶼・経緯度グリッド詳細化"
-        },
-        items: {
-          ko: [
-            "대륙·반도·주요 섬과 해안선을 세밀하게 다듬고 적도선·위경도 격자 및 핀 링 표시를 추가했습니다."
-          ],
-          en: [
-            "Refined continent, peninsula, and island outlines with equator/grid lines and pin rings."
-          ],
-          jp: [
-            "大陸・半島・島々の輪郭を精緻化し、赤道線・グリッド・ピンリングを追加しました。"
-          ]
-        }
-      },
-      {
-        version: "v1.3",
-        date: "2026-12-22",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "주민 정책 미실시 시 주민 호감 하락 반영",
-          en: "Resident Favor Drops When Community Policy Is Skipped",
-          jp: "住民向け政策未実施時の住民好感低下を反映"
-        },
-        items: {
-          ko: [
-            "매년 1년 진행 시 '지역 상생 사업'을 실시하지 않으면 주민 호감이 떨어지도록 변경했습니다."
-          ],
-          en: [
-            "Resident favor now decreases each year when the Community Program policy is not enacted."
-          ],
-          jp: [
-            "毎年の進行時に「地域共生事業」を実施しない場合、住民好感が下がる仕様を追加しました。"
+            "上部バーにSCRAMボタンを追加し、出力低下・冷却強化・警告低減を行えるようにしました。"
           ]
         }
       }
@@ -1092,7 +1006,6 @@
         tabDaily: "일일 보상",
         tabSettings: "설정·음악",
         tabLog: "운영 로그",
-        tabPatch: "패치 노트",
         tabUpdate: "업데이트",
         shopHeading: "상점: CR → 크리스탈 교환 & 발전량 버프",
         buyCryBtn: "크리스탈 +30 교환 (1,000 CR)",
@@ -1165,10 +1078,8 @@
         warnRuleHeading: "경고 시스템 안내",
         warnRuleSub: "경고 수치는 0~100% 범위에서 변하며, 안전 운전 시 조금씩 낮아집니다. 폭발 이펙트는 경고가 100%에 도달할 때와 지도 폭발 미리보기를 누를 때만 재생됩니다.",
         logHeading: "운영 로그",
-        patchHeading: "패치 노트",
-        patchSub: "버그 수정 및 세부 조정 내역을 확인할 수 있습니다.",
         updateHeading: "업데이트",
-        updateSub: "새 기능 및 시스템 확장 내역을 확인할 수 있습니다.",
+        updateSub: "주요 업데이트 및 수정 내역을 확인할 수 있습니다.",
         close: "닫기",
         authModalTitle: "로그인 & 다중 부지 저장·불러오기",
         authModalBody: "프로필별로 여러 부지의 건설·운영 기록을 저장·불러오기하거나 삭제할 수 있습니다.",
@@ -1258,7 +1169,6 @@
         tabDaily: "Daily Reward",
         tabSettings: "Settings·Audio",
         tabLog: "Logs",
-        tabPatch: "Patch Notes",
         tabUpdate: "Updates",
         shopHeading: "Shop: CR → Crystal & Output Buff",
         buyCryBtn: "Exchange +30 CRY (1,000 CR)",
@@ -1331,8 +1241,6 @@
         warnRuleHeading: "Warning System Info",
         warnRuleSub: "Warning ranges from 0–100% and drops under safe operation. Blast plays only at 100% or via preview.",
         logHeading: "Operation Logs",
-        patchHeading: "Patch Notes",
-        patchSub: "Review patch entries.",
         updateHeading: "Updates",
         updateSub: "Review update entries.",
         close: "Close",
@@ -1424,7 +1332,6 @@
         tabDaily: "デイリー報酬",
         tabSettings: "設定·音楽",
         tabLog: "運用ログ",
-        tabPatch: "パッチノート",
         tabUpdate: "アップデート",
         shopHeading: "ショップ: CR → クリスタル交換＆出力バフ",
         buyCryBtn: "クリスタル +30 交換 (1,000 CR)",
@@ -1497,8 +1404,6 @@
         warnRuleHeading: "警告システム案内",
         warnRuleSub: "警告値は0〜100%で変化し、安全運転で下がります。爆発は100%到達時かプレビュー時のみ再生されます。",
         logHeading: "運用ログ",
-        patchHeading: "パッチノート",
-        patchSub: "パッチ履歴を確認できます。",
         updateHeading: "アップデート",
         updateSub: "アップデート履歴を確認できます。",
         close: "閉じる",
@@ -1817,8 +1722,8 @@
       if (volRng) volRng.value = String(Math.round(state.volume * 100));
     }
 
-    /* ==================== PATCH & UPDATE NOTES RENDER ==================== */
-    function buildNoteCardsHtml(entries) {
+    /* ==================== UPDATE NOTES RENDER ==================== */
+    function buildUpdateCardsHtml(entries) {
       return entries.map((p) => `
         <div class="note-card">
           <div class="note-head">
@@ -1835,19 +1740,14 @@
     }
 
     function renderNotes() {
-      const patchWrap = document.getElementById("patch-notes-list");
       const updateWrap = document.getElementById("update-notes-list");
-      if (patchWrap) patchWrap.innerHTML = buildNoteCardsHtml(PATCH_NOTES);
-      if (updateWrap) updateWrap.innerHTML = buildNoteCardsHtml(UPDATE_NOTES);
+      if (updateWrap) updateWrap.innerHTML = buildUpdateCardsHtml(UPDATE_NOTES);
     }
 
-    function openNotesModal(kind) {
+    function openUpdateModal() {
       const c = t();
-      const isPatch = kind === "patch";
-      const title = isPatch ? c.patchHeading : c.updateHeading;
-      const body = isPatch ? c.patchSub : c.updateSub;
-      const cardsHtml = `<div style="display:grid; gap:10px;">${buildNoteCardsHtml(isPatch ? PATCH_NOTES : UPDATE_NOTES)}</div>`;
-      showModal(title, body, [{ label: c.close, kind: "primary" }], cardsHtml);
+      const cardsHtml = `<div style="display:grid; gap:10px;">${buildUpdateCardsHtml(UPDATE_NOTES)}</div>`;
+      showModal(c.updateHeading, c.updateSub, [{ label: c.close, kind: "primary" }], cardsHtml);
     }
 
     /* ==================== I18N APPLY ==================== */
@@ -2638,8 +2538,7 @@
     });
 
     document.getElementById("main-profile-btn").addEventListener("click", openProfileModal);
-    document.getElementById("main-patch-btn").addEventListener("click", () => openNotesModal("patch"));
-    document.getElementById("main-update-btn").addEventListener("click", () => openNotesModal("update"));
+    document.getElementById("main-update-btn").addEventListener("click", openUpdateModal);
 
     document.querySelectorAll(".map-pin").forEach((pin) => pin.addEventListener("click", () => { state.siteId = pin.dataset.site; syncSiteSelection(); }));
     document.querySelectorAll("#lang-group .btn").forEach((b) => b.addEventListener("click", () => { state.lang = b.dataset.lang; applyLang(); }));
