@@ -985,6 +985,8 @@
         appTitle: "나도 SMR 관리자!",
         skip: "바로 입장",
         loading: "시스템 초기화 중...",
+        defaultUser: "게스트",
+        defaultCompany: "SMR 기업",
         profile: "프로필",
         profileBtn: "프로필 설정",
         titlePrefix: "칭호",
@@ -1054,6 +1056,7 @@
         modVentLabel: (lv) => `자동 방열 Lv.${lv} (250 CR)`,
         modTreeStatus: (cLv, rLv, vLv) => `냉각 Lv.${cLv} · 정밀도 Lv.${rLv} · 방열 Lv.${vLv}`,
         policyHeading: "지역 정책 & 주민 호감 관리 (미실시 시 호감 하락 · 10% 미만 파산)",
+        policyWelfareBtn: (cost) => `지역 상생 사업 (-${cost} CR, 호감 +10%)`,
         policyGridBtn: "전력 계통 투자 (-250 CR, 호감 -6%·발전 +12%)",
         coolWarnBtn: "안전 점검·방열 (-180 CR, 경고 -15%)",
         policyStatus: (g, u, siteNote, wDone) => `상생 정책: ${wDone ? "올해 실시" : "미실시(연간 호감 -4%)"} · 계통: +${g}% · 유지비: ${u} CR · 부지: ${siteNote}`,
@@ -1119,16 +1122,37 @@
         updateHeading: "업데이트",
         updateSub: "새 기능 및 시스템 확장 내역을 확인할 수 있습니다.",
         close: "닫기",
-        authModalTitle: "로그인 & 다중 부지 불러오기",
-        authModalBody: "프로필별로 여러 부지의 건설·운영 기록을 보관하고 불러올 수 있습니다.",
+        authModalTitle: "로그인 & 다중 부지 저장·불러오기",
+        authModalBody: "프로필별로 여러 부지의 건설·운영 기록을 저장·불러오기하거나 삭제할 수 있습니다.",
         switchProfile: "프로필 전환",
         profileModalTitle: "개인 프로필 설정",
-        profileModalBody: "프로필 ID와 아바타·사진을 꾸미고 현재 칭호를 확인할 수 있습니다."
+        profileModalBody: "프로필 ID와 아바타·사진을 꾸미고 현재 칭호를 확인할 수 있습니다.",
+        bankruptTitle: "파산 발생!",
+        bankruptBody: (favor) => `주민 호감도가 기준치 미만입니다 (${Math.round(favor)}%).`,
+        resetWarnBtn: "경고 초기화 (35%)",
+        completeTitle: "운영 기간 완료!",
+        completeBody: (gwh, cr, titlePrefix, titleVal) => `누적 ${gwh.toLocaleString()} GWh · 잔액 ${Math.round(cr).toLocaleString()} CR · ${titlePrefix}: ${titleVal}`,
+        plusFiveYears: "+5년 연장",
+        dilemmaOpt1: "안전 점검 (-150 CR, +30 CRY, 경고 -10%, 호감 +4%)",
+        dilemmaOpt2: "전력 거래 (+120 CR, 온도 +15°C, 경고 +8%, 호감 -4%)",
+        logSlotSaved: (user, name) => `[${user}] ${name} 부지 저장 완료`,
+        logScram: "비상 정지(SCRAM) 실행 (-120 CR, 경고 -25%)",
+        logWelfareDone: "상생 실시",
+        logWelfareSkip: "상생 미실시(-4% 호감)",
+        logYearStep: (gen, netCr, warn, welfareText) => `${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · 경고 ${Math.round(warn)}%${welfareText}`,
+        logNextWelfare: (yr, cost) => `${yr}년 지역 상생 사업 비용: ${cost} CR`,
+        logDaily: "일일 보상 수령 (+250 CR, +35 CRY)",
+        logWelfareAction: (cost) => `지역 상생 사업 실시 (-${cost} CR, 호감 +10%)`,
+        logModCooling: (lv) => `냉각 강화 모듈 Lv.${lv} (-250 CR)`,
+        logModRods: (lv) => `제어봉 정밀도 모듈 Lv.${lv} (-250 CR)`,
+        logModVent: (lv) => `자동 방열 모듈 Lv.${lv} (-250 CR)`
       },
       en: {
         appTitle: "SMR Manager!",
         skip: "Enter Now",
         loading: "Initializing system...",
+        defaultUser: "Guest",
+        defaultCompany: "SMR Corp",
         profile: "Profile",
         profileBtn: "Profile Settings",
         titlePrefix: "Title",
@@ -1198,6 +1222,7 @@
         modVentLabel: (lv) => `Auto Vent Lv.${lv} (250 CR)`,
         modTreeStatus: (cLv, rLv, vLv) => `Cooling Lv.${cLv} · Precision Lv.${rLv} · Vent Lv.${vLv}`,
         policyHeading: "Local Policy & Public Favor (Drops if skipped · Bankrupt <10%)",
+        policyWelfareBtn: (cost) => `Community Program (-${cost} CR, Favor +10%)`,
         policyGridBtn: "Grid Investment (-250 CR, Favor -6%, Out +12%)",
         coolWarnBtn: "Safety Cooling (-180 CR, Warning -15%)",
         policyStatus: (g, u, siteNote, wDone) => `Community: ${wDone ? "Done this yr" : "Skipped (-4% favor/yr)"} · Grid: +${g}% · Upkeep: ${u} CR · Site: ${siteNote}`,
@@ -1263,16 +1288,37 @@
         updateHeading: "Updates",
         updateSub: "Review update entries.",
         close: "Close",
-        authModalTitle: "Login & Load Site Slots",
-        authModalBody: "Store and load multiple SMR sites under each profile ID.",
+        authModalTitle: "Login, Save & Load Site Slots",
+        authModalBody: "Store, load, or delete multiple SMR sites under each profile ID.",
         switchProfile: "Switch Profile",
         profileModalTitle: "Personal Profile",
-        profileModalBody: "Customize your profile ID, avatar or photo, and view your current title."
+        profileModalBody: "Customize your profile ID, avatar or photo, and view your current title.",
+        bankruptTitle: "Bankrupt!",
+        bankruptBody: (favor) => `Favor dropped too low (${Math.round(favor)}%).`,
+        resetWarnBtn: "Reset Warn (35%)",
+        completeTitle: "Operation Complete!",
+        completeBody: (gwh, cr, titlePrefix, titleVal) => `${gwh.toLocaleString()} GWh · ${Math.round(cr).toLocaleString()} CR · ${titlePrefix}: ${titleVal}`,
+        plusFiveYears: "+5y",
+        dilemmaOpt1: "Safety Check (-150 CR, +30 CRY, Warn -10%, Favor +4%)",
+        dilemmaOpt2: "Grid Deal (+120 CR, Temp +15°C, Warn +8%, Favor -4%)",
+        logSlotSaved: (user, name) => `[${user}] ${name} saved`,
+        logScram: "SCRAM executed (-120 CR, Warn -25%)",
+        logWelfareDone: "Community OK",
+        logWelfareSkip: "Community skipped (-4% favor)",
+        logYearStep: (gen, netCr, warn, welfareText) => `${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · Warn ${Math.round(warn)}%${welfareText}`,
+        logNextWelfare: (yr, cost) => `${yr} Community Program cost: ${cost} CR`,
+        logDaily: "Daily reward claimed (+250 CR, +35 CRY)",
+        logWelfareAction: (cost) => `Community Program enacted (-${cost} CR, Favor +10%)`,
+        logModCooling: (lv) => `Cooling Mod Lv.${lv} (-250 CR)`,
+        logModRods: (lv) => `Rods Mod Lv.${lv} (-250 CR)`,
+        logModVent: (lv) => `Vent Mod Lv.${lv} (-250 CR)`
       },
       jp: {
         appTitle: "わたしもSMR管理者！",
         skip: "今すぐ入る",
         loading: "システム初期化中...",
+        defaultUser: "ゲスト",
+        defaultCompany: "SMR企業",
         profile: "プロフィール",
         profileBtn: "プロフィール設定",
         titlePrefix: "称号",
@@ -1342,6 +1388,7 @@
         modVentLabel: (lv) => `自動放熱 Lv.${lv} (250 CR)`,
         modTreeStatus: (cLv, rLv, vLv) => `冷却 Lv.${cLv} · 精度 Lv.${rLv} · 放熱 Lv.${vLv}`,
         policyHeading: "地域政策＆住民好感管理（未実施で低下・10%未満で破産）",
+        policyWelfareBtn: (cost) => `地域共生事業 (-${cost} CR, 好感 +10%)`,
         policyGridBtn: "送電網投資 (-250 CR, 好感 -6%·発電 +12%)",
         coolWarnBtn: "安全点検·放熱 (-180 CR, 警告 -15%)",
         policyStatus: (g, u, siteNote, wDone) => `共生政策: ${wDone ? "今年実施" : "未実施(年好感-4%)"} · 送電: +${g}% · 維持費: ${u} CR · サイト: ${siteNote}`,
@@ -1407,11 +1454,30 @@
         updateHeading: "アップデート",
         updateSub: "アップデート履歴を確認できます。",
         close: "閉じる",
-        authModalTitle: "ログイン＆サイト読込",
-        authModalBody: "プロフィールごとに複数のSMRサイトを保存・読込できます。",
+        authModalTitle: "ログイン·サイト保存＆読込",
+        authModalBody: "プロフィールごとに複数のSMRサイトを保存・読込・削除できます。",
         switchProfile: "プロフィール切替",
         profileModalTitle: "個人プロフィール設定",
-        profileModalBody: "プロフィールIDやアバター・写真を設定し、現在の称号を確認できます。"
+        profileModalBody: "プロフィールIDやアバター・写真を設定し、現在の称号を確認できます。",
+        bankruptTitle: "破産しました！",
+        bankruptBody: (favor) => `住民好感度が基準を下回りました (${Math.round(favor)}%)。`,
+        resetWarnBtn: "警告リセット (35%)",
+        completeTitle: "運用期間完了！",
+        completeBody: (gwh, cr, titlePrefix, titleVal) => `累計 ${gwh.toLocaleString()} GWh · 資金 ${Math.round(cr).toLocaleString()} CR · ${titlePrefix}: ${titleVal}`,
+        plusFiveYears: "+5年延長",
+        dilemmaOpt1: "安全点検 (-150 CR, +30 CRY, 警告 -10%, 好感 +4%)",
+        dilemmaOpt2: "電力取引 (+120 CR, 温度 +15°C, 警告 +8%, 好感 -4%)",
+        logSlotSaved: (user, name) => `[${user}] ${name} 保存完了`,
+        logScram: "緊急停止(SCRAM)実行 (-120 CR, 警告 -25%)",
+        logWelfareDone: "共生実施",
+        logWelfareSkip: "共生未実施(-4%好感)",
+        logYearStep: (gen, netCr, warn, welfareText) => `${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · 警告 ${Math.round(warn)}%${welfareText}`,
+        logNextWelfare: (yr, cost) => `${yr}年 地域共生事業の必要CR: ${cost}`,
+        logDaily: "デイリー報酬受取 (+250 CR, +35 CRY)",
+        logWelfareAction: (cost) => `地域共生事業を実施 (-${cost} CR, 好感 +10%)`,
+        logModCooling: (lv) => `冷却強化モジュール Lv.${lv} (-250 CR)`,
+        logModRods: (lv) => `制御棒精度モジュール Lv.${lv} (-250 CR)`,
+        logModVent: (lv) => `自動放熱モジュール Lv.${lv} (-250 CR)`
       }
     };
 
@@ -1842,12 +1908,13 @@
     }
 
     function saveToSlot(slotIndex) {
+      const c = t();
       const slots = readUserSlots(state.user);
       const site = SITES.find((s) => s.id === state.siteId) || SITES[0];
-      const title = slots[slotIndex]?.slotName || `${t().slotName(slotIndex)} (${site.name[state.lang]})`;
+      const title = slots[slotIndex]?.slotName || `${c.slotName(slotIndex)} (${site.name[state.lang]})`;
       slots[slotIndex] = { slotName: title, snapshot: serializeCurrentState() };
       writeUserSlots(state.user, slots);
-      pushLog(`[${state.user}] ${title} saved`);
+      pushLog(c.logSlotSaved(state.user, title));
       renderSiteSlots();
     }
 
@@ -1899,7 +1966,7 @@
         if (s?.snapshot) {
           const sp = s.snapshot;
           const calYr = 2026 + (sp.yearStep || 1) - 1;
-          const compDisp = sp.company || "SMR 기업";
+          const compDisp = sp.company || c.defaultCompany;
           html += `
             <div class="sub-box" data-select-slot="${i}" style="margin-bottom:0; cursor:pointer; ${isSelected ? "border-color:var(--cyan); background:rgba(34,211,238,0.14);" : ""}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1940,12 +2007,13 @@
     }
 
     function setActiveUser(newName) {
-      const cleaned = (newName || "").trim() || "게스트";
+      const c = t();
+      const cleaned = (newName || "").trim() || c.defaultUser;
       state.user = cleaned;
       selectedSlotIndex = null;
       localStorage.setItem("smr_active_user", cleaned);
-      document.getElementById("main-user-badge").textContent = `${t().profile}: ${cleaned}`;
-      document.getElementById("hud-user").textContent = `${t().profile}: ${cleaned}`;
+      document.getElementById("main-user-badge").textContent = `${c.profile}: ${cleaned}`;
+      document.getElementById("hud-user").textContent = `${c.profile}: ${cleaned}`;
       renderSiteSlots();
     }
 
@@ -1968,9 +2036,18 @@
         listEl.innerHTML = [0, 1, 2, 3].map((idx) => {
           const item = currentSlots[idx];
           if (item?.snapshot) {
+            const sp = item.snapshot;
+            const calYr = 2026 + (sp.yearStep || 1) - 1;
+            const compDisp = sp.company || c.defaultCompany;
             return `<div class="sub-box" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div><strong>${item.slotName}</strong> · <span class="muted">${item.snapshot.company || "SMR 기업"}</span></div>
-              <button type="button" class="btn primary" data-modal-load="${idx}">${c.loadBtn}</button>
+              <div>
+                <strong>${item.slotName}</strong> · <span class="muted">${compDisp} (${calYr}${c.yearUnit})</span>
+                <div class="muted" style="font-size:0.78rem; margin-top:2px;">${Math.round(sp.cr).toLocaleString()} CR · ${Math.round(sp.favor)}%</div>
+              </div>
+              <div class="row">
+                <button type="button" class="btn primary" data-modal-load="${idx}">${c.loadBtn}</button>
+                <button type="button" class="btn danger" data-modal-delete="${idx}">${c.deleteBtn}</button>
+              </div>
             </div>`;
           }
           return `<div class="sub-box" style="margin-bottom:0;"><span class="muted">${c.slotName(idx)} (${c.emptySlot})</span></div>`;
@@ -1979,6 +2056,12 @@
           b.addEventListener("click", () => {
             document.getElementById("modal-bg").classList.remove("open");
             loadFromSlot(Number(b.dataset.modalLoad));
+          });
+        });
+        listEl.querySelectorAll("[data-modal-delete]").forEach((b) => {
+          b.addEventListener("click", () => {
+            deleteSlot(Number(b.dataset.modalDelete));
+            refreshModalSlots();
           });
         });
       }
@@ -2179,7 +2262,7 @@
       const wCost = getWelfareCost();
       document.getElementById("hud-user").textContent = `${c.profile}: ${state.user}`;
       document.getElementById("hud-title").textContent = `${c.titlePrefix}: ${currentTitleText()}`;
-      document.getElementById("hud-company").textContent = state.company || "SMR 기업";
+      document.getElementById("hud-company").textContent = state.company || c.defaultCompany;
       document.getElementById("hud-diff").textContent = `${c.diffPrefix}: ${DIFF_CONFIG[state.difficulty].label[state.lang]}`;
       document.getElementById("hud-site").textContent = site.name[state.lang];
       document.getElementById("hud-year").textContent = `${calYr}${c.yearUnit} (${state.yearStep}/${state.years}${c.yearUnit})`;
@@ -2215,7 +2298,7 @@
       document.getElementById("mod-rods-btn").textContent = c.modRodsLabel(state.modRodsLv);
       document.getElementById("mod-vent-btn").textContent = c.modVentLabel(state.modVentLv);
       document.getElementById("mod-tree-status").textContent = c.modTreeStatus(state.modCoolingLv, state.modRodsLv, state.modVentLv);
-      document.getElementById("policy-welfare-btn").textContent = `지역 상생 사업 (-${wCost} CR, 호감 +10%)`;
+      document.getElementById("policy-welfare-btn").textContent = c.policyWelfareBtn(wCost);
       document.getElementById("policy-status-txt").textContent = c.policyStatus(state.gridBonusPct, DIFF_CONFIG[state.difficulty].upkeep, site.note[state.lang], state.welfareDone);
 
       const ms = [2500, 5000, 8500].map((target) => `${target.toLocaleString()} GWh (${state.gwh >= target ? c.done : c.wait})`).join(" / ");
@@ -2251,6 +2334,7 @@
     }
 
     function executeScram() {
+      const c = t();
       state.outPct = 10;
       state.coolPct = 100;
       state.rodPct = 100;
@@ -2261,11 +2345,12 @@
       document.getElementById("rng-cool").value = state.coolPct;
       document.getElementById("rng-rod").value = state.rodPct;
       AudioEngine.playTone(320, 0.2, "sawtooth", 0.25, 0);
-      pushLog("SCRAM (-120 CR, Warn -25%)");
+      pushLog(c.logScram);
       syncHud();
     }
 
     function advanceYear() {
+      const c = t();
       const cfg = DIFF_CONFIG[state.difficulty];
       const site = getActiveSite();
       const rodFactor = Math.max(0.65, 1.5 - state.modRodsLv * 0.12);
@@ -2291,24 +2376,24 @@
         state.favor = Math.max(0, Math.min(100, state.favor + favorChange));
       }
 
-      const welfareNote = state.welfareDone ? " · 상생O" : " · 상생미실시(-4%호감)";
+      const welfareNote = state.welfareDone ? ` · ${c.logWelfareDone}` : ` · ${c.logWelfareSkip}`;
       if (state.temp > 460 || state.outPct > 105) {
         const extra = Math.max(3, (state.temp > 510 ? cfg.warnGain + 10 : cfg.warnGain) - state.modVentLv * 4);
         state.warnPct = Math.min(100, state.warnPct + extra);
-        pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · +${extra}% → ${Math.round(state.warnPct)}%${welfareNote}`);
+        pushLog(`${c.logYearStep(gen, netCr, state.warnPct, welfareNote)} (+${extra}%)`);
       } else if (state.temp <= 430 && state.outPct <= 100 && state.coolPct >= 65 && state.warnPct > 0) {
         const drop = (state.coolPct >= 80 ? 8 : 5) + state.modVentLv * 3;
         state.warnPct = Math.max(0, state.warnPct - drop);
-        pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · -${drop}% → ${Math.round(state.warnPct)}%${welfareNote}`);
+        pushLog(`${c.logYearStep(gen, netCr, state.warnPct, welfareNote)} (-${drop}%)`);
       } else {
-        pushLog(`${gen} GWh (${netCr >= 0 ? "+" : ""}${netCr} CR) · ${Math.round(state.warnPct)}%${welfareNote}`);
+        pushLog(c.logYearStep(gen, netCr, state.warnPct, welfareNote));
       }
 
       state.welfareDone = false;
 
       if (state.favor < 10) {
         syncHud();
-        setTimeout(() => showModal("Bankrupt!", `Favor: ${Math.round(state.favor)}%`, [{ label: "Home", kind: "primary", action: () => gotoScreen("main-screen") }]), 400);
+        setTimeout(() => showModal(c.bankruptTitle, c.bankruptBody(state.favor), [{ label: c.home, kind: "primary", action: () => gotoScreen("main-screen") }]), 400);
         return;
       }
 
@@ -2316,17 +2401,17 @@
         state.warnPct = 100;
         switchToAerialTab();
         syncHud();
-        triggerMapExplosion(t().blastLabel);
-        setTimeout(() => showModal(t().aerialBadgeBlast, t().aerialSumBlast, [
+        triggerMapExplosion(c.blastLabel);
+        setTimeout(() => showModal(c.aerialBadgeBlast, c.aerialSumBlast, [
           {
-            label: "Reset Warn (35%)", kind: "primary",
+            label: c.resetWarnBtn, kind: "primary",
             action: () => {
               state.warnPct = 35; state.temp = 350; state.rodPct = 80; state.coolPct = 95;
               document.getElementById("rng-rod").value = 80; document.getElementById("rng-cool").value = 95;
               syncHud();
             }
           },
-          { label: t().home, action: () => gotoScreen("main-screen") }
+          { label: c.home, action: () => gotoScreen("main-screen") }
         ]), 1950);
         return;
       }
@@ -2335,15 +2420,15 @@
         state.earnedTitle = computeEndingTitle();
         localStorage.setItem("smr_earned_title", state.earnedTitle);
         syncHud();
-        showModal("Complete!", `${state.gwh.toLocaleString()} GWh / ${Math.round(state.cr).toLocaleString()} CR · ${t().titlePrefix}: ${state.earnedTitle}`, [
-          { label: t().home, kind: "primary", action: () => gotoScreen("main-screen") },
-          { label: "+5y", action: () => { state.years += 5; state.yearStep += 1; syncHud(); } }
+        showModal(c.completeTitle, c.completeBody(state.gwh, state.cr, c.titlePrefix, state.earnedTitle), [
+          { label: c.home, kind: "primary", action: () => gotoScreen("main-screen") },
+          { label: c.plusFiveYears, action: () => { state.years += 5; state.yearStep += 1; syncHud(); } }
         ]);
         return;
       }
 
       state.yearStep += 1;
-      pushLog(`다음 해(${2026 + state.yearStep - 1}년) 지역 상생 사업 비용: ${getWelfareCost()} CR`);
+      pushLog(c.logNextWelfare(2026 + state.yearStep - 1, getWelfareCost()));
       syncHud();
     }
 
@@ -2469,17 +2554,17 @@
     document.getElementById("mod-cooling-btn").addEventListener("click", () => {
       if (state.cr < 250) return;
       state.cr -= 250; state.modCoolingLv += 1;
-      pushLog(`Cooling Mod Lv.${state.modCoolingLv} (-250 CR)`); syncHud();
+      pushLog(t().logModCooling(state.modCoolingLv)); syncHud();
     });
     document.getElementById("mod-rods-btn").addEventListener("click", () => {
       if (state.cr < 250) return;
       state.cr -= 250; state.modRodsLv += 1;
-      pushLog(`Rods Mod Lv.${state.modRodsLv} (-250 CR)`); syncHud();
+      pushLog(t().logModRods(state.modRodsLv)); syncHud();
     });
     document.getElementById("mod-vent-btn").addEventListener("click", () => {
       if (state.cr < 250) return;
       state.cr -= 250; state.modVentLv += 1;
-      pushLog(`Vent Mod Lv.${state.modVentLv} (-250 CR)`); syncHud();
+      pushLog(t().logModVent(state.modVentLv)); syncHud();
     });
 
     document.getElementById("scram-btn").addEventListener("click", executeScram);
@@ -2489,7 +2574,7 @@
       localStorage.setItem("smr_daily_claimed_date", todayKey());
       state.cr += 250; state.cry += 35;
       AudioEngine.playTone(523.25, 0.18, "triangle", 0.3, 0);
-      pushLog("Daily (+250 CR, +35 CRY)"); syncHud(); refreshDailyStatus();
+      pushLog(t().logDaily); syncHud(); refreshDailyStatus();
     });
 
     document.getElementById("clear-slot-selection-btn").addEventListener("click", () => { selectedSlotIndex = null; renderSiteSlots(); });
@@ -2556,7 +2641,7 @@
         state.cr -= cost;
         state.welfareDone = true;
         state.favor = Math.min(100, state.favor + 10);
-        pushLog(`지역 상생 사업 실시 (-${cost} CR, 호감 +10%)`);
+        pushLog(t().logWelfareAction(cost));
         syncHud();
       }
     });
@@ -2565,11 +2650,12 @@
     document.getElementById("upgrade-btn").addEventListener("click", () => { if (state.cr >= 300) { state.cr -= 300; state.level += 1; syncHud(); } });
 
     document.getElementById("dilemma-btn").addEventListener("click", () => {
+      const c = t();
       const opts = [
-        { label: "Safety Check (-150 CR, +30 CRY, Warn -10%, Favor +4%)", kind: "primary", action: () => { if (state.cr >= 150) { state.cr -= 150; state.cry += 30; state.warnPct = Math.max(0, state.warnPct - 10); state.favor = Math.min(100, state.favor + 4); } syncHud(); } },
-        { label: "Grid Deal (+120 CR, Temp +15°C, Warn +8%, Favor -4%)", action: () => { state.cr += 120; state.temp = Math.min(620, state.temp + 15); state.warnPct = Math.min(100, state.warnPct + 8); state.favor = Math.max(0, state.favor - 4); syncHud(); } }
+        { label: c.dilemmaOpt1, kind: "primary", action: () => { if (state.cr >= 150) { state.cr -= 150; state.cry += 30; state.warnPct = Math.max(0, state.warnPct - 10); state.favor = Math.min(100, state.favor + 4); } syncHud(); } },
+        { label: c.dilemmaOpt2, action: () => { state.cr += 120; state.temp = Math.min(620, state.temp + 15); state.warnPct = Math.min(100, state.warnPct + 8); state.favor = Math.max(0, state.favor - 4); syncHud(); } }
       ];
-      showModal(t().dilemma, "", opts);
+      showModal(c.dilemma, "", opts);
     });
 
     setInterval(() => {
