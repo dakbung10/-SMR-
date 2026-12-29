@@ -80,6 +80,8 @@
       display: grid;
       place-items: center;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      transform-style: preserve-3d;
+      perspective: 700px;
     }
 
     .orbit {
@@ -87,22 +89,22 @@
       inset: 14px;
       border-radius: 50%;
       border: 3px dashed rgba(34, 211, 238, 0.65);
-      animation: spin 4.2s linear infinite;
+      animation: spin3d 4.2s linear infinite;
     }
 
     .core-orb {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #67e8f9 35%, #0284c7 100%);
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.9);
-      animation: pulse 1.35s ease-in-out infinite;
+      background: radial-gradient(circle at 30% 28%, #ffffff 0%, #67e8f9 36%, #0369a1 76%, #082f49 100%);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.9), inset -6px -8px 14px rgba(2, 12, 27, 0.65);
+      animation: pulse3d 1.45s ease-in-out infinite;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes pulse {
-      0%, 100% { transform: scale(0.92); }
-      50% { transform: scale(1.08); }
+    @keyframes spin3d { to { transform: rotate3d(1, 0.6, 0.3, 360deg); } }
+    @keyframes pulse3d {
+      0%, 100% { transform: scale(0.92) translateZ(4px); }
+      50% { transform: scale(1.1) translateZ(18px); }
     }
 
     .meter {
@@ -188,9 +190,17 @@
       padding: 10px;
       overflow: hidden;
       margin-bottom: 12px;
+      perspective: 1100px;
     }
 
-    svg.world-svg { width: 100%; max-height: 330px; display: block; }
+    svg.world-svg {
+      width: 100%;
+      max-height: 330px;
+      display: block;
+      transform: rotateX(12deg) scale(0.98);
+      transform-origin: center center;
+      filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.5));
+    }
     .landmass { fill: #1c3f61; stroke: #4b82b4; stroke-width: 1.25; stroke-linejoin: round; }
     .island-mass { fill: #224b73; stroke: #5893c9; stroke-width: 1.05; stroke-linejoin: round; }
     .coast-detail { fill: none; stroke: rgba(103, 232, 249, 0.22); stroke-width: 0.8; }
@@ -235,18 +245,27 @@
     .warn-bar-wrap { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 8px; }
     .warn-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--gold), var(--rose)); transition: width 0.25s ease; }
 
+    /* 3D Reactor & Aerial Stages */
+    .stage-3d-wrap {
+      perspective: 950px;
+    }
     .stage {
-      background: linear-gradient(180deg, #091a2d 0%, #050f1b 100%);
-      border: 1px solid var(--line);
-      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(34, 211, 238, 0.18), transparent 58%),
+        linear-gradient(180deg, #0b213a 0%, #050f1b 100%);
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      border-radius: 16px;
       padding: 12px;
       position: relative;
       overflow: hidden;
+      transform-style: preserve-3d;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.22s ease;
     }
     .stage.shake { animation: subtleTremor 0.34s ease-in-out infinite; }
     @keyframes subtleTremor {
       0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(1.2px, -0.8px); }
+      50% { transform: translate(1.4px, -0.9px); }
     }
 
     .rod-layer { transition: transform 0.35s ease; }
@@ -257,11 +276,12 @@
     }
 
     .aerial-frame {
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: #0c1b29;
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: radial-gradient(circle at 50% 35%, #133147 0%, #091622 100%);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55), 0 16px 32px rgba(0, 0, 0, 0.42);
+      perspective: 900px;
     }
     .aerial-frame.map-tremor { animation: mapMildShake 0.28s ease-in-out 5; }
     @keyframes mapMildShake {
@@ -269,7 +289,13 @@
       25% { transform: translate(-1.8px, 1.2px); }
       75% { transform: translate(1.8px, -1.2px); }
     }
-    .aerial-svg { width: 100%; height: 255px; display: block; }
+    .aerial-svg {
+      width: 100%;
+      height: 255px;
+      display: block;
+      transform: rotateX(18deg) scale(1.03);
+      transform-origin: center center;
+    }
 
     #map-blast-group { opacity: 0; pointer-events: none; }
     #map-blast-group.is-playing { opacity: 1; }
@@ -322,7 +348,7 @@
 
   <!-- 1. LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
-    <div class="badge">SMR SIM · v1.5</div>
+    <div class="badge">SMR SIM · v1.6 3D</div>
     <h1 class="title-hero" data-i18n="appTitle">나도 SMR 관리자!</h1>
     <div class="cartoon-loader">
       <div class="orbit"></div>
@@ -339,7 +365,7 @@
   <section id="main-screen" class="screen">
     <header class="topbar">
       <div class="brand-group">
-        <span class="badge">SMR SIM · v1.5</span>
+        <span class="badge">SMR SIM · v1.6 3D</span>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
         <span id="main-user-badge" class="tag">프로필: 게스트</span>
         <span id="main-title-badge" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
@@ -380,7 +406,7 @@
 
         <div data-i18n="mapLabel" style="font-weight:700; margin-bottom:8px;">3. 세계지도에서 건설 부지 선택</div>
         <div class="world-wrap">
-          <svg id="world-map" class="world-svg" viewBox="0 0 800 380" role="img" aria-label="Detailed World Map for SMR Site Selection">
+          <svg id="world-map" class="world-svg" viewBox="0 0 800 380" role="img" aria-label="Detailed 3D World Map for SMR Site Selection">
             <line x1="0" y1="64" x2="800" y2="64" class="graticule" />
             <line x1="0" y1="128" x2="800" y2="128" class="graticule" />
             <line x1="0" y1="192" x2="800" y2="192" class="equator-line" />
@@ -509,7 +535,7 @@
       <div class="brand-group">
         <button id="home-btn" class="btn" data-i18n="home">홈</button>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
-        <span class="badge">v1.5</span>
+        <span class="badge">v1.6 3D</span>
         <span id="hud-user" class="tag">프로필: 게스트</span>
         <span id="hud-title" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
         <span id="hud-company" class="tag">SMR 기업</span>
@@ -542,20 +568,39 @@
 
       <div class="grid-2">
         <div class="panel">
-          <div id="reactor-stage" class="stage">
-            <svg viewBox="0 0 420 220" style="width:100%; max-height:245px; display:block;">
-              <rect x="115" y="34" width="190" height="156" rx="34" fill="#112842" stroke="#38bdf8" stroke-width="3" />
-              <rect id="core-zone" x="146" y="96" width="128" height="72" rx="14" fill="#22d3ee" opacity="0.38" />
-              <circle cx="176" cy="138" r="5" fill="#bae6fd" class="steam" />
-              <circle cx="210" cy="146" r="4" fill="#bae6fd" class="steam" style="animation-delay:0.65s" />
-              <circle cx="244" cy="140" r="5" fill="#bae6fd" class="steam" style="animation-delay:1.3s" />
-              <g id="rod-pack" class="rod-layer">
-                <rect x="166" y="44" width="12" height="58" rx="3" fill="#cbd5e1" />
-                <rect x="204" y="44" width="12" height="58" rx="3" fill="#cbd5e1" />
-                <rect x="242" y="44" width="12" height="58" rx="3" fill="#cbd5e1" />
-              </g>
-              <text x="210" y="21" text-anchor="middle" fill="#8fb0d2" font-size="12" font-weight="700">SMR CORE UNIT</text>
-            </svg>
+          <div class="stage-3d-wrap">
+            <div id="reactor-stage" class="stage">
+              <svg id="reactor-3d-svg" viewBox="0 0 420 220" style="width:100%; max-height:245px; display:block;">
+                <defs>
+                  <linearGradient id="vessel3dGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0b1b2e" />
+                    <stop offset="28%" stop-color="#1e4068" />
+                    <stop offset="55%" stop-color="#2c5c91" />
+                    <stop offset="85%" stop-color="#152d49" />
+                    <stop offset="100%" stop-color="#08121f" />
+                  </linearGradient>
+                  <radialGradient id="core3dGlow" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                    <stop offset="45%" stop-color="#22d3ee" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.1" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="210" cy="196" rx="112" ry="16" fill="rgba(2, 6, 23, 0.72)" />
+                <rect x="115" y="34" width="190" height="156" rx="34" fill="url(#vessel3dGrad)" stroke="#67e8f9" stroke-width="2.5" />
+                <ellipse cx="210" cy="36" rx="95" ry="14" fill="#1d3f66" stroke="#7dd3fc" stroke-width="1.5" />
+                <rect id="core-zone" x="146" y="96" width="128" height="72" rx="16" fill="#22d3ee" opacity="0.38" />
+                <ellipse cx="210" cy="132" rx="56" ry="28" fill="url(#core3dGlow)" />
+                <circle cx="176" cy="138" r="5" fill="#bae6fd" class="steam" />
+                <circle cx="210" cy="146" r="4" fill="#bae6fd" class="steam" style="animation-delay:0.65s" />
+                <circle cx="244" cy="140" r="5" fill="#bae6fd" class="steam" style="animation-delay:1.3s" />
+                <g id="rod-pack" class="rod-layer">
+                  <rect x="166" y="44" width="12" height="58" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
+                  <rect x="204" y="44" width="12" height="58" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
+                  <rect x="242" y="44" width="12" height="58" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
+                </g>
+                <text x="210" y="20" text-anchor="middle" fill="#8fb0d2" font-size="12" font-weight="800">SMR 3D CORE UNIT</text>
+              </svg>
+            </div>
           </div>
 
           <div style="margin-top:16px;">
@@ -632,8 +677,8 @@
           <div id="tab-aerial" class="sim-tab" style="display:none;">
             <div class="row" style="justify-content:space-between; margin-bottom:10px;">
               <div>
-                <h3 data-i18n="aerialHeading" style="margin:0;">상공 조감 뷰 &amp; 재난·폭발 모니터</h3>
-                <div data-i18n="aerialSub" class="muted" style="font-size:0.8rem;">상공에서 내려다본 마을·도로·송전선·SMR 부지</div>
+                <h3 data-i18n="aerialHeading" style="margin:0;">3D 상공 조감 뷰 &amp; 재난·폭발 모니터</h3>
+                <div data-i18n="aerialSub" class="muted" style="font-size:0.8rem;">3D 원근으로 내려다본 마을·도로·송전선·SMR 부지</div>
               </div>
               <span id="aerial-status-badge" class="tag"></span>
             </div>
@@ -671,22 +716,23 @@
                 <path d="M 145 142 L 122 56" stroke="#334155" stroke-width="6" fill="none" />
                 <path d="M 245 132 L 265 38 L 430 24" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 3" fill="none" opacity="0.7" />
                 <g id="aerial-village">
-                  <rect x="46" y="106" width="18" height="13" rx="2" fill="#cbd5e1" />
-                  <rect x="69" y="103" width="21" height="14" rx="2" fill="#94a3b8" />
-                  <rect x="95" y="107" width="16" height="12" rx="2" fill="#e2e8f0" />
-                  <rect x="52" y="125" width="20" height="13" rx="2" fill="#94a3b8" />
-                  <rect x="78" y="123" width="17" height="14" rx="2" fill="#cbd5e1" />
-                  <rect x="100" y="126" width="19" height="12" rx="2" fill="#64748b" />
-                  <text x="82" y="94" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800" data-i18n="mapVillage">인근 마을</text>
+                  <rect x="46" y="102" width="18" height="17" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+                  <rect x="69" y="99" width="21" height="18" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1" />
+                  <rect x="95" y="103" width="16" height="16" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
+                  <rect x="52" y="121" width="20" height="17" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1" />
+                  <rect x="78" y="119" width="17" height="18" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+                  <rect x="100" y="122" width="19" height="16" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1" />
+                  <text x="82" y="90" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800" data-i18n="mapVillage">인근 마을</text>
                 </g>
                 <circle id="aerial-danger-ring" cx="245" cy="132" r="66" fill="rgba(34,211,238,0.08)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 4" />
                 <g id="aerial-smr" transform="translate(245, 132)">
-                  <rect x="-26" y="-12" width="20" height="24" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1.2" />
-                  <circle id="aerial-dome" cx="8" cy="0" r="18" fill="#1e293b" stroke="#22d3ee" stroke-width="2.5" />
-                  <circle id="aerial-core-glow" cx="8" cy="0" r="8" fill="#22d3ee" opacity="0.75" />
+                  <ellipse cx="0" cy="8" rx="34" ry="12" fill="rgba(2,6,23,0.55)" />
+                  <rect x="-26" y="-16" width="20" height="28" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1.2" />
+                  <circle id="aerial-dome" cx="8" cy="-2" r="19" fill="#1e293b" stroke="#22d3ee" stroke-width="2.5" />
+                  <circle id="aerial-core-glow" cx="8" cy="-2" r="8" fill="#22d3ee" opacity="0.78" />
                   <text x="0" y="30" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" data-i18n="mapSmrSite">SMR 부지</text>
                 </g>
-                <g id="map-blast-group" transform="translate(253, 132)">
+                <g id="map-blast-group" transform="translate(253, 130)">
                   <circle id="map-blast-shock-outer" class="blast-wave" cx="0" cy="0" r="16" stroke="rgba(253, 186, 116, 0.85)" stroke-width="2.2" />
                   <circle id="map-blast-shock-inner" class="blast-wave" cx="0" cy="0" r="12" stroke="rgba(254, 240, 138, 0.92)" stroke-width="2.5" />
                   <g id="map-blast-smoke" class="blast-smoke">
@@ -817,6 +863,30 @@
 
   <script>
     const UPDATE_NOTES = [
+      {
+        version: "v1.6",
+        date: "2026-12-30",
+        tag: { ko: "3D 업데이트", en: "3D Update", jp: "3Dアップデート" },
+        title: {
+          ko: "원전 코어·상공 조감 뷰·세계지도 3D 그래픽 전환",
+          en: "Switched Reactor Core, Aerial View & World Map to 3D Graphics",
+          jp: "原子炉コア・上空俯瞰ビュー・世界地図を3Dグラフィック化"
+        },
+        items: {
+          ko: [
+            "원전 코어 스테이지에 입체 원통·광원 셰이딩과 출력/냉각/제어봉 슬라이더 연동 3D 기울기 효과를 적용했습니다.",
+            "상공 조감 뷰와 세계지도에 3D 원근 투영과 입체 그림자를 더해 공간감을 높였습니다."
+          ],
+          en: [
+            "Added 3D cylinder/core lighting shading and slider-linked 3D tilt on the reactor stage.",
+            "Enhanced aerial and world map views with 3D perspective depth and shadows."
+          ],
+          jp: [
+            "原子炉ステージに立体シェーディングとスライダー連動の3D傾き効果を追加しました。",
+            "上空俯瞰ビューと世界地図に3D遠近感と立体シャドウを適用しました。"
+          ]
+        }
+      },
       {
         version: "v1.5",
         date: "2026-12-29",
@@ -1000,7 +1070,7 @@
         cool: "냉각 펌프 (%)",
         rod: "제어봉 삽입률 (%)",
         tabCustom: "상점·스킨·정책",
-        tabAerial: "상공 뷰·재난",
+        tabAerial: "3D 상공·재난",
         tabSites: "계정·프로필·부지",
         tabQuest: "퀘스트",
         tabDaily: "일일 보상",
@@ -1028,8 +1098,8 @@
         wait: "대기",
         milestonePrefix: "마일스톤",
         logoPreviewHeading: "기업 로고 미리보기",
-        aerialHeading: "상공 조감 뷰 & 재난·폭발 모니터",
-        aerialSub: "상공에서 내려다본 마을·도로·송전선·SMR 부지",
+        aerialHeading: "3D 상공 조감 뷰 & 재난·폭발 모니터",
+        aerialSub: "3D 원근으로 내려다본 마을·도로·송전선·SMR 부지",
         mapVillage: "인근 마을",
         mapSmrSite: "SMR 부지",
         blastLabel: "폭발 100%",
@@ -1043,7 +1113,7 @@
         aerialSumBlast: "경고 100% 도달! 지도 내 SMR 부지에서 폭발 연출이 재생됩니다.",
         aerialSumDanger: (w) => `경고 ${w}% 위험 단계입니다. 온도와 출력을 낮추면 매년 경고가 감소하고, 방열 조치로 즉시 줄일 수 있습니다.`,
         aerialSumWarn: (w, f) => `경고 ${w}% 주의 단계 · 인근 마을 호감 ${f}% · 안정 운전 시 경고가 점차 낮아집니다.`,
-        aerialSumSafe: (w, f) => `상공 조감 감시 정상 (경고 ${w}%, 주민 호감 ${f}%).`,
+        aerialSumSafe: (w, f) => `3D 상공 감시 정상 (경고 ${w}%, 주민 호감 ${f}%).`,
         sitesHeading: "계정 로그인 · 개인 프로필 & 다중 부지 저장",
         sitesSub: "계정 ID를 설정하고 프로필 사진과 부지를 저장·불러오기할 수 있습니다. 부지를 선택한 뒤 지우기 버튼으로 삭제하세요.",
         applyAccountBtn: "계정 적용",
@@ -1163,7 +1233,7 @@
         cool: "Cooling Pump (%)",
         rod: "Control Rods (%)",
         tabCustom: "Shop·Skins·Policy",
-        tabAerial: "Aerial·Disaster",
+        tabAerial: "3D Aerial·Disaster",
         tabSites: "Account·Profile·Slots",
         tabQuest: "Quests",
         tabDaily: "Daily Reward",
@@ -1191,8 +1261,8 @@
         wait: "Pending",
         milestonePrefix: "Milestones",
         logoPreviewHeading: "Company Logo Preview",
-        aerialHeading: "Aerial View & Disaster Monitor",
-        aerialSub: "Top-down view of town, road, power line, and SMR site",
+        aerialHeading: "3D Aerial View & Disaster Monitor",
+        aerialSub: "3D perspective view of town, road, power line, and SMR site",
         mapVillage: "Nearby Town",
         mapSmrSite: "SMR Site",
         blastLabel: "BLAST 100%",
@@ -1206,7 +1276,7 @@
         aerialSumBlast: "Warning reached 100%! Explosion effect is playing on the SMR site.",
         aerialSumDanger: (w) => `Warning at ${w}% (Danger). Lower output/temp or use cooling to reduce it.`,
         aerialSumWarn: (w, f) => `Warning at ${w}% (Caution) · Town favor ${f}% · Safe operation lowers warning.`,
-        aerialSumSafe: (w, f) => `Aerial monitoring normal (Warning ${w}%, Favor ${f}%).`,
+        aerialSumSafe: (w, f) => `3D aerial monitoring normal (Warning ${w}%, Favor ${f}%).`,
         sitesHeading: "Account Login · Personal Profile & Multi-Site Slots",
         sitesSub: "Set an account ID to customize your profile and save/load sites. Select a slot and click Delete to remove it.",
         applyAccountBtn: "Apply ID",
@@ -1326,7 +1396,7 @@
         cool: "冷却ポンプ (%)",
         rod: "制御棒挿入率 (%)",
         tabCustom: "ショップ·スキン·政策",
-        tabAerial: "上空ビュー·災害",
+        tabAerial: "3D上空·災害",
         tabSites: "アカウント·プロフィール·保存",
         tabQuest: "クエスト",
         tabDaily: "デイリー報酬",
@@ -1354,8 +1424,8 @@
         wait: "待機",
         milestonePrefix: "マイルストーン",
         logoPreviewHeading: "企業ロゴプレビュー",
-        aerialHeading: "上空俯瞰ビュー＆災害·爆発モニター",
-        aerialSub: "上空から見た村·道路·送電線·SMRサイト",
+        aerialHeading: "3D上空俯瞰ビュー＆災害·爆発モニター",
+        aerialSub: "3D遠近感で見た村·道路·送電線·SMRサイト",
         mapVillage: "近隣の村",
         mapSmrSite: "SMRサイト",
         blastLabel: "爆発 100%",
@@ -1369,7 +1439,7 @@
         aerialSumBlast: "警告が100%に到達しました！SMRサイトで爆発演出が再生されます。",
         aerialSumDanger: (w) => `警告${w}%の危険段階です。出力・温度を下げるか放熱措置を行ってください。`,
         aerialSumWarn: (w, f) => `警告${w}%の注意段階 · 近隣好感 ${f}% · 安全運転で警告が下がります。`,
-        aerialSumSafe: (w, f) => `上空監視正常（警告 ${w}%、住民好感 ${f}%）。`,
+        aerialSumSafe: (w, f) => `3D上空監視正常（警告 ${w}%、住民好感 ${f}%）。`,
         sitesHeading: "アカウントログイン·個人プロフィール＆複数サイト保存",
         sitesSub: "アカウントIDを設定してプロフィール装飾やサイト保存・読込ができます。選択後に「削除」ボタンで消去できます。",
         applyAccountBtn: "アカウント適用",
@@ -2023,7 +2093,7 @@
       });
     }
 
-    /* ==================== CORE SIMULATION ==================== */
+    /* ==================== CORE SIMULATION & 3D TILT ==================== */
     function gotoScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
@@ -2234,6 +2304,13 @@
       document.getElementById("txt-cool").textContent = `${state.coolPct}%`;
       document.getElementById("txt-rod").textContent = `${state.rodPct}%`;
       document.getElementById("rod-pack").style.transform = `translateY(${(state.rodPct / 100) * 34}px)`;
+
+      const stageEl = document.getElementById("reactor-stage");
+      if (stageEl) {
+        const rotY = ((state.outPct - 65) * 0.14).toFixed(1);
+        const rotX = ((state.coolPct - 55) * 0.08).toFixed(1);
+        stageEl.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      }
 
       const skin = SKINS[state.skinIdx] || SKINS[0];
       const core = document.getElementById("core-zone");
