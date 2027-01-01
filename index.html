@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>나도 SMR 관리자!</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
     :root {
       --bg-0: #050c15;
@@ -80,8 +81,6 @@
       display: grid;
       place-items: center;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-      transform-style: preserve-3d;
-      perspective: 700px;
     }
 
     .orbit {
@@ -103,8 +102,8 @@
 
     @keyframes spin3d { to { transform: rotate3d(1, 0.6, 0.3, 360deg); } }
     @keyframes pulse3d {
-      0%, 100% { transform: scale(0.92) translateZ(4px); }
-      50% { transform: scale(1.1) translateZ(18px); }
+      0%, 100% { transform: scale(0.92); }
+      50% { transform: scale(1.1); }
     }
 
     .meter {
@@ -193,7 +192,6 @@
       padding: 10px;
       overflow: hidden;
       margin-bottom: 12px;
-      perspective: 1100px;
     }
 
     .world-toolbar {
@@ -218,22 +216,22 @@
     .island-mass { fill: #24527d; stroke: #67a3d9; stroke-width: 1.1; stroke-linejoin: round; }
     .mountain-shade { fill: rgba(148, 163, 184, 0.16); stroke: rgba(226, 232, 240, 0.22); stroke-width: 0.8; }
     .coast-detail { fill: none; stroke: rgba(103, 232, 249, 0.26); stroke-width: 0.85; }
-    .grid-line-arc { fill: none; stroke: rgba(34, 211, 238, 0.26); stroke-width: 1.1; stroke-dasharray: 5 4; }
+    .grid-line-arc { fill: none; stroke: rgba(34, 211, 238, 0.24); stroke-width: 1.05; stroke-dasharray: 5 4; }
     .graticule { stroke: rgba(143, 176, 210, 0.14); stroke-width: 0.7; stroke-dasharray: 3 3; }
     .equator-line { stroke: rgba(34, 211, 238, 0.28); stroke-width: 0.95; }
 
     .map-pin { cursor: pointer; }
     .map-pin circle.pin-ring { fill: rgba(34, 211, 238, 0.16); stroke: rgba(34, 211, 238, 0.6); stroke-width: 1.2; }
     .map-pin circle.pin-dot { fill: #22d3ee; stroke: #ffffff; stroke-width: 2; }
-    .map-pin.selected circle.pin-ring { fill: rgba(251, 191, 36, 0.25); stroke: #fbbf24; r: 14; }
-    .map-pin.selected circle.pin-dot { fill: #fbbf24; r: 8.5; }
+    .map-pin.selected circle.pin-ring { fill: rgba(251, 191, 36, 0.25); stroke: #fbbf24; r: 13; }
+    .map-pin.selected circle.pin-dot { fill: #fbbf24; r: 7.5; }
     .map-pin text {
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 800;
       fill: #f2f8ff;
       paint-order: stroke;
       stroke: #050c15;
-      stroke-width: 3px;
+      stroke-width: 2.8px;
       stroke-linejoin: round;
     }
 
@@ -275,31 +273,56 @@
     .warn-bar-wrap { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 8px; }
     .warn-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--gold), var(--rose)); transition: width 0.25s ease; }
 
-    /* Interactive 3D Drag Stages */
-    .stage-3d-wrap {
-      perspective: 950px;
+    /* Real Three.js 3D Containers */
+    .three-stage {
+      width: 100%;
+      height: 245px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      background: radial-gradient(circle at 50% 25%, #112d4e 0%, #050f1b 100%);
+      position: relative;
       user-select: none;
       touch-action: none;
-    }
-    .stage {
-      background:
-        radial-gradient(circle at 50% 24%, rgba(34, 211, 238, 0.18), transparent 58%),
-        linear-gradient(180deg, #0b213a 0%, #050f1b 100%);
-      border: 1px solid rgba(103, 232, 249, 0.28);
-      border-radius: 16px;
-      padding: 12px;
-      position: relative;
-      overflow: hidden;
-      transform-style: preserve-3d;
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       cursor: grab;
-      transition: transform 0.08s ease-out;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
     }
-    .stage.dragging { cursor: grabbing; }
-    .stage.shake { animation: subtleTremor 0.34s ease-in-out infinite; }
+    .three-stage.dragging { cursor: grabbing; }
+    .three-stage.shake, .three-aerial.map-tremor { animation: subtleTremor 0.3s ease-in-out 5; }
     @keyframes subtleTremor {
       0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(1.4px, -0.9px); }
+      25% { transform: translate(-2px, 1.5px); }
+      75% { transform: translate(2px, -1.5px); }
+    }
+
+    .three-aerial {
+      width: 100%;
+      height: 255px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: radial-gradient(circle at 50% 35%, #133147 0%, #091622 100%);
+      position: relative;
+      user-select: none;
+      touch-action: none;
+      cursor: grab;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55), 0 16px 32px rgba(0, 0, 0, 0.42);
+    }
+    .three-aerial.dragging { cursor: grabbing; }
+
+    .three-overlay-tag {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      pointer-events: none;
+      z-index: 2;
+      background: rgba(5, 14, 26, 0.76);
+      border: 1px solid rgba(103, 232, 249, 0.32);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--cyan);
     }
 
     .drag-hint {
@@ -311,43 +334,6 @@
       font-size: 0.78rem;
       color: var(--muted);
     }
-
-    .rod-layer { transition: transform 0.35s ease; }
-    .steam { animation: floatUp 2.3s linear infinite; }
-    @keyframes floatUp {
-      0% { transform: translateY(0); opacity: 0.85; }
-      100% { transform: translateY(-44px); opacity: 0; }
-    }
-
-    .aerial-frame {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      background: radial-gradient(circle at 50% 35%, #133147 0%, #091622 100%);
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55), 0 16px 32px rgba(0, 0, 0, 0.42);
-      perspective: 900px;
-      user-select: none;
-      touch-action: none;
-      cursor: grab;
-    }
-    .aerial-frame.dragging { cursor: grabbing; }
-    .aerial-frame.map-tremor { animation: mapMildShake 0.28s ease-in-out 5; }
-    @keyframes mapMildShake {
-      0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-1.8px, 1.2px); }
-      75% { transform: translate(1.8px, -1.2px); }
-    }
-    .aerial-svg {
-      width: 100%;
-      height: 255px;
-      display: block;
-      transform-origin: center center;
-      transition: transform 0.08s ease-out;
-    }
-
-    #map-blast-group { opacity: 0; pointer-events: none; }
-    #map-blast-group.is-playing { opacity: 1; }
-    .blast-wave { fill: none; }
 
     .slider-block { margin-bottom: 14px; }
     .slider-top { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
@@ -396,7 +382,7 @@
 
   <!-- 1. LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
-    <div class="badge">SMR SIM · v1.7 3D</div>
+    <div class="badge">SMR SIM · v1.8 THREE.JS</div>
     <h1 class="title-hero" data-i18n="appTitle">나도 SMR 관리자!</h1>
     <div class="cartoon-loader">
       <div class="orbit"></div>
@@ -413,7 +399,7 @@
   <section id="main-screen" class="screen">
     <header class="topbar">
       <div class="brand-group">
-        <span class="badge">SMR SIM · v1.7 3D</span>
+        <span class="badge">SMR SIM · v1.8 THREE.JS</span>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
         <span id="main-user-badge" class="tag">프로필: 게스트</span>
         <span id="main-title-badge" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
@@ -433,7 +419,7 @@
     <main class="shell">
       <div class="panel">
         <h2 data-i18n="mainTitle" style="margin:0 0 6px 0;">소형모듈원전(SMR) 운영 시뮬레이터</h2>
-        <p data-i18n="mainSub" class="muted" style="margin:0 0 16px 0;">기업 이름, 4종 원전 타입, 난이도(상/중/하), 상세 세계지도 부지, 운영 기간(2026년 시작·5~100년)을 설정하세요.</p>
+        <p data-i18n="mainSub" class="muted" style="margin:0 0 16px 0;">기업 이름, 4종 원전 타입, 난이도(상/중/하), 10개 세계지도 부지, 운영 기간(2026년 시작·5~100년)을 설정하세요.</p>
 
         <div class="grid-2" style="margin-bottom:18px;">
           <div>
@@ -456,7 +442,7 @@
         <div id="reactor-cards" class="grid-4" style="margin-bottom:18px;"></div>
 
         <div class="world-toolbar">
-          <div data-i18n="mapLabel" style="font-weight:700;">4. 상세 세계지도에서 건설 부지 선택</div>
+          <div data-i18n="mapLabel" style="font-weight:700;">4. 상세 세계지도에서 건설 부지 선택 (10개 권역)</div>
           <div class="row">
             <button type="button" class="btn" id="map-zoom-in-btn">확대 +</button>
             <button type="button" class="btn" id="map-zoom-out-btn">축소 -</button>
@@ -464,8 +450,7 @@
           </div>
         </div>
         <div class="world-wrap">
-          <svg id="world-map" class="world-svg" viewBox="0 0 800 380" role="img" aria-label="Detailed 3D World Map for SMR Site Selection">
-            <!-- Bathymetry & Graticule -->
+          <svg id="world-map" class="world-svg" viewBox="0 0 800 380" role="img" aria-label="Detailed World Map with 10 SMR Sites">
             <ellipse cx="400" cy="190" rx="360" ry="165" class="bathymetry" />
             <ellipse cx="400" cy="190" rx="285" ry="130" class="bathymetry" />
             <line x1="0" y1="64" x2="800" y2="64" class="graticule" />
@@ -479,10 +464,11 @@
             <line x1="533" y1="0" x2="533" y2="380" class="graticule" />
             <line x1="666" y1="0" x2="666" y2="380" class="graticule" />
 
-            <!-- Regional Grid Lines -->
             <path class="grid-line-arc" d="M 152 98 Q 280 56 405 86 T 668 124" />
-            <path class="grid-line-arc" d="M 232 242 Q 190 170 152 98" />
-            <path class="grid-line-arc" d="M 668 124 Q 710 205 676 286" />
+            <path class="grid-line-arc" d="M 668 124 Q 706 116 716 126" />
+            <path class="grid-line-arc" d="M 668 124 Q 656 176 642 214" />
+            <path class="grid-line-arc" d="M 405 86 Q 465 124 506 164" />
+            <path class="grid-line-arc" d="M 176 58 Q 164 78 152 98" />
 
             <!-- North America + Greenland -->
             <path class="landmass" d="M 38 56 L 76 42 L 118 46 L 158 34 L 202 36 L 238 52 L 256 76 L 232 94 L 206 88 L 194 108 L 222 126 L 238 148 L 214 158 L 192 148 L 176 168 L 150 162 L 132 144 L 106 130 L 82 104 L 50 84 Z" />
@@ -521,30 +507,56 @@
             <path class="island-mass" d="M 684 326 L 704 326 L 700 338 L 682 336 Z" />
             <path class="island-mass" d="M 744 314 L 760 322 L 748 346 L 734 340 Z" />
 
+            <!-- 10 Site Pins -->
             <g class="map-pin selected" data-site="korea" transform="translate(668, 124)">
-              <circle class="pin-ring" cx="0" cy="0" r="12" />
-              <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="12" y="4" data-site-label="korea">동해·한반도</text>
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="10" y="3" data-site-label="korea">동해·한반도</text>
             </g>
             <g class="map-pin" data-site="na" transform="translate(152, 98)">
-              <circle class="pin-ring" cx="0" cy="0" r="12" />
-              <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="12" y="4" data-site-label="na">북미 그리드</text>
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="10" y="3" data-site-label="na">북미 그리드</text>
             </g>
             <g class="map-pin" data-site="eu" transform="translate(405, 86)">
-              <circle class="pin-ring" cx="0" cy="0" r="12" />
-              <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="12" y="4" data-site-label="eu">북유럽 연안</text>
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="10" y="3" data-site-label="eu">북유럽 연안</text>
             </g>
             <g class="map-pin" data-site="sa" transform="translate(232, 242)">
-              <circle class="pin-ring" cx="0" cy="0" r="12" />
-              <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="12" y="4" data-site-label="sa">안데스 고원</text>
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="10" y="3" data-site-label="sa">안데스 고원</text>
             </g>
             <g class="map-pin" data-site="au" transform="translate(676, 286)">
-              <circle class="pin-ring" cx="0" cy="0" r="12" />
-              <circle class="pin-dot" cx="0" cy="0" r="7" />
-              <text x="-82" y="4" data-site-label="au">오세아니아</text>
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="-76" y="3" data-site-label="au">오세아니아</text>
+            </g>
+            <g class="map-pin" data-site="sea" transform="translate(642, 214)">
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="10" y="3" data-site-label="sea">동남아 해안</text>
+            </g>
+            <g class="map-pin" data-site="mena" transform="translate(506, 164)">
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="10" y="3" data-site-label="mena">중동 사막·연안</text>
+            </g>
+            <g class="map-pin" data-site="za" transform="translate(454, 286)">
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="10" y="3" data-site-label="za">남아프리카 연안</text>
+            </g>
+            <g class="map-pin" data-site="ca" transform="translate(176, 58)">
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="10" y="3" data-site-label="ca">캐나다 호수권</text>
+            </g>
+            <g class="map-pin" data-site="jp" transform="translate(716, 126)">
+              <circle class="pin-ring" cx="0" cy="0" r="11" />
+              <circle class="pin-dot" cx="0" cy="0" r="6.5" />
+              <text x="10" y="3" data-site-label="jp">일본·태평양 연안</text>
             </g>
           </svg>
           <div id="world-map-tooltip" class="map-tooltip"></div>
@@ -613,7 +625,7 @@
       <div class="brand-group">
         <button id="home-btn" class="btn" data-i18n="home">홈</button>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
-        <span class="badge">v1.7 3D</span>
+        <span class="badge">v1.8 THREE.JS</span>
         <span id="hud-user" class="tag">프로필: 게스트</span>
         <span id="hud-title" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
         <span id="hud-company" class="tag">SMR 기업</span>
@@ -647,43 +659,12 @@
 
       <div class="grid-2">
         <div class="panel">
-          <div class="stage-3d-wrap">
-            <div id="reactor-stage" class="stage">
-              <svg id="reactor-3d-svg" viewBox="0 0 420 220" style="width:100%; max-height:245px; display:block;">
-                <defs>
-                  <linearGradient id="vessel3dGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#0b1b2e" />
-                    <stop offset="28%" stop-color="#1e4068" />
-                    <stop offset="55%" stop-color="#2c5c91" />
-                    <stop offset="85%" stop-color="#152d49" />
-                    <stop offset="100%" stop-color="#08121f" />
-                  </linearGradient>
-                  <radialGradient id="core3dGlow" cx="50%" cy="45%" r="55%">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-                    <stop offset="45%" stop-color="#22d3ee" stop-opacity="0.72" />
-                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.1" />
-                  </radialGradient>
-                </defs>
-                <ellipse cx="210" cy="196" rx="112" ry="16" fill="rgba(2, 6, 23, 0.72)" />
-                <rect x="115" y="34" width="190" height="156" rx="34" fill="url(#vessel3dGrad)" stroke="#67e8f9" stroke-width="2.5" />
-                <ellipse cx="210" cy="36" rx="95" ry="14" fill="#1d3f66" stroke="#7dd3fc" stroke-width="1.5" />
-                <rect id="core-zone" x="146" y="96" width="128" height="72" rx="16" fill="#22d3ee" opacity="0.38" />
-                <ellipse cx="210" cy="132" rx="56" ry="28" fill="url(#core3dGlow)" />
-                <circle cx="176" cy="138" r="5" fill="#bae6fd" class="steam" />
-                <circle cx="210" cy="146" r="4" fill="#bae6fd" class="steam" style="animation-delay:0.65s" />
-                <circle cx="244" cy="140" r="5" fill="#bae6fd" class="steam" style="animation-delay:1.3s" />
-                <g id="rod-pack" class="rod-layer">
-                  <rect x="166" y="44" width="12" height="58" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
-                  <rect x="204" y="44" width="12" height="58" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
-                  <rect x="242" y="44" width="12" height="58" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
-                </g>
-                <text id="reactor-3d-label" x="210" y="20" text-anchor="middle" fill="#8fb0d2" font-size="12" font-weight="800">PWR-SMR 3D CORE UNIT</text>
-              </svg>
-            </div>
+          <div id="three-core-container" class="three-stage">
+            <div id="reactor-3d-label" class="three-overlay-tag">PWR-SMR · THREE.JS 3D</div>
           </div>
 
           <div class="drag-hint">
-            <span id="core-3d-angle-txt" data-i18n="dragCoreHint">드래그하여 원전 코어를 3D로 회전하세요</span>
+            <span id="core-3d-angle-txt" data-i18n="dragCoreHint">드래그하여 3D 원전 코어를 회전하세요</span>
             <button type="button" class="btn" id="reset-core-3d-btn" style="padding:5px 10px; font-size:0.78rem;" data-i18n="reset3dBtn">각도 리셋</button>
           </div>
 
@@ -762,77 +743,13 @@
             <div class="row" style="justify-content:space-between; margin-bottom:10px;">
               <div>
                 <h3 data-i18n="aerialHeading" style="margin:0;">3D 상공 조감 뷰 &amp; 재난·폭발 모니터</h3>
-                <div data-i18n="aerialSub" class="muted" style="font-size:0.8rem;">드래그하여 3D 시점을 회전하며 마을·도로·송전선·SMR 부지 확인</div>
+                <div data-i18n="aerialSub" class="muted" style="font-size:0.8rem;">드래그하여 Three.js 3D 부지·마을·송전선 시점 회전</div>
               </div>
               <span id="aerial-status-badge" class="tag"></span>
             </div>
 
-            <div id="aerial-frame" class="aerial-frame" style="margin-bottom:10px;">
-              <svg id="aerial-svg" class="aerial-svg" viewBox="0 0 460 255">
-                <defs>
-                  <linearGradient id="groundGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#1b3328" />
-                    <stop offset="55%" stop-color="#152924" />
-                    <stop offset="100%" stop-color="#0f2336" />
-                  </linearGradient>
-                  <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.7" />
-                    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.55" />
-                  </linearGradient>
-                  <radialGradient id="fireballGrad" cx="45%" cy="45%" r="55%">
-                    <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.98" />
-                    <stop offset="32%" stop-color="#fb923c" stop-opacity="0.92" />
-                    <stop offset="72%" stop-color="#dc2626" stop-opacity="0.78" />
-                    <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0" />
-                  </radialGradient>
-                  <radialGradient id="smokePlumeGrad" cx="50%" cy="50%" r="55%">
-                    <stop offset="0%" stop-color="#334155" stop-opacity="0.78" />
-                    <stop offset="65%" stop-color="#1e293b" stop-opacity="0.55" />
-                    <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-                <rect x="0" y="0" width="460" height="255" fill="url(#groundGrad)" />
-                <ellipse cx="78" cy="52" rx="52" ry="26" fill="#234232" opacity="0.75" />
-                <ellipse cx="395" cy="206" rx="58" ry="30" fill="#1e3d31" opacity="0.7" />
-                <path d="M 330 0 Q 295 88 348 170 T 315 255 L 368 255 Q 332 170 385 88 T 370 0 Z" fill="url(#riverGrad)" />
-                <path d="M 0 162 L 145 142 L 245 132 L 460 116" stroke="#334155" stroke-width="9" fill="none" stroke-linecap="round" />
-                <path d="M 0 162 L 145 142 L 245 132 L 460 116" stroke="#eab308" stroke-width="1.2" stroke-dasharray="6 6" fill="none" />
-                <path d="M 145 142 L 122 56" stroke="#334155" stroke-width="6" fill="none" />
-                <path d="M 245 132 L 265 38 L 430 24" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 3" fill="none" opacity="0.7" />
-                <g id="aerial-village">
-                  <rect x="46" y="102" width="18" height="17" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
-                  <rect x="69" y="99" width="21" height="18" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1" />
-                  <rect x="95" y="103" width="16" height="16" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
-                  <rect x="52" y="121" width="20" height="17" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1" />
-                  <rect x="78" y="119" width="17" height="18" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
-                  <rect x="100" y="122" width="19" height="16" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1" />
-                  <text x="82" y="90" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800" data-i18n="mapVillage">인근 마을</text>
-                </g>
-                <circle id="aerial-danger-ring" cx="245" cy="132" r="66" fill="rgba(34,211,238,0.08)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 4" />
-                <g id="aerial-smr" transform="translate(245, 132)">
-                  <ellipse cx="0" cy="8" rx="34" ry="12" fill="rgba(2,6,23,0.55)" />
-                  <rect x="-26" y="-16" width="20" height="28" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1.2" />
-                  <circle id="aerial-dome" cx="8" cy="-2" r="19" fill="#1e293b" stroke="#22d3ee" stroke-width="2.5" />
-                  <circle id="aerial-core-glow" cx="8" cy="-2" r="8" fill="#22d3ee" opacity="0.78" />
-                  <text x="0" y="30" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" data-i18n="mapSmrSite">SMR 부지</text>
-                </g>
-                <g id="map-blast-group" transform="translate(253, 130)">
-                  <circle id="map-blast-shock-outer" class="blast-wave" cx="0" cy="0" r="16" stroke="rgba(253, 186, 116, 0.85)" stroke-width="2.2" />
-                  <circle id="map-blast-shock-inner" class="blast-wave" cx="0" cy="0" r="12" stroke="rgba(254, 240, 138, 0.92)" stroke-width="2.5" />
-                  <g id="map-blast-smoke" class="blast-smoke">
-                    <circle cx="-10" cy="-9" r="16" fill="url(#smokePlumeGrad)" />
-                    <circle cx="11" cy="-11" r="15" fill="url(#smokePlumeGrad)" />
-                    <circle cx="0" cy="-16" r="18" fill="url(#smokePlumeGrad)" />
-                  </g>
-                  <g id="map-blast-fireball" class="blast-fire">
-                    <circle cx="0" cy="0" r="24" fill="url(#fireballGrad)" />
-                    <circle cx="-7" cy="-5" r="13" fill="rgba(251, 146, 60, 0.78)" />
-                    <circle cx="8" cy="-4" r="12" fill="rgba(239, 68, 68, 0.72)" />
-                  </g>
-                  <circle id="map-blast-flash" class="blast-fire" cx="0" cy="0" r="13" fill="#fffbeb" opacity="0.92" />
-                  <text id="map-blast-label" x="0" y="-26" text-anchor="middle" fill="#fef08a" font-size="9.5" font-weight="800">폭발 100%</text>
-                </g>
-              </svg>
+            <div id="three-aerial-container" class="three-aerial" style="margin-bottom:10px;">
+              <div class="three-overlay-tag">AERIAL · THREE.JS 3D</div>
             </div>
 
             <div class="drag-hint" style="margin-bottom:10px;">
@@ -953,6 +870,30 @@
   <script>
     const UPDATE_NOTES = [
       {
+        version: "v1.8",
+        date: "2026-12-30",
+        tag: { ko: "Three.js·10개 부지", en: "Three.js & 10 Sites", jp: "Three.js・10サイト" },
+        title: {
+          ko: "Three.js 진짜 3D 원전·상공 뷰 및 세계지도 설치 지역 10곳 확장",
+          en: "Real Three.js 3D Core & Aerial Views + Expanded to 10 World Map Sites",
+          jp: "Three.jsによる3D炉心・上空ビュー＆世界地図10サイト拡張"
+        },
+        items: {
+          ko: [
+            "원전 코어와 상공 조감 뷰를 CSS 2D 기울기가 아닌 Three.js 실제 3D 메시·조명·카메라 회전으로 업그레이드했습니다.",
+            "원전 설치 부지를 5곳에서 10곳(동남아 해안·중동 사막·남아프리카·캐나다 호수권·일본·태평양 연안 추가)으로 늘렸습니다."
+          ],
+          en: [
+            "Replaced pseudo-3D tilt with real Three.js 3D meshes, lighting, and drag orbit controls for core and aerial views.",
+            "Expanded nuclear site options from 5 to 10 regions including SEA Coast, MENA Grid, Southern Africa, Canada Lakes, and Pacific Rim."
+          ],
+          jp: [
+            "炉心と上空ビューをCSS傾きからThree.jsの3Dメッシュ・照明・ドラッグ回転へと刷新しました。",
+            "設置サイトを5か所から10か所へ拡張しました。"
+          ]
+        }
+      },
+      {
         version: "v1.7",
         date: "2026-12-30",
         tag: { ko: "3D·원전 확장", en: "3D & Reactors", jp: "3D・原子炉拡張" },
@@ -964,18 +905,15 @@
         items: {
           ko: [
             "세계지도에 산맥 음영·등심선·광역 전력망·핀 정보 툴팁 및 확대/축소 기능을 추가했습니다.",
-            "경수형 SMR·고온가스로(HTGR)·용융염 원자로(MSR)·고속증식로(SFR) 4종 원전 타입을 선택할 수 있게 했습니다.",
-            "원전 코어와 3D 상공 조감 뷰를 마우스·터치 드래그로 3D 회전하고 리셋할 수 있도록 추가했습니다."
+            "경수형 SMR·고온가스로(HTGR)·용융염 원자로(MSR)·고속증식로(SFR) 4종 원전 타입을 선택할 수 있게 했습니다."
           ],
           en: [
             "Added mountain shading, bathymetry lines, grid arcs, site info tooltip, and zoom controls on the world map.",
-            "Added 4 reactor types: PWR-SMR, HTGR, MSR, and SFR with distinct power, heat, warning, and favor traits.",
-            "Added interactive mouse/touch 3D drag rotation and angle reset for both the reactor core and aerial views."
+            "Added 4 reactor types: PWR-SMR, HTGR, MSR, and SFR."
           ],
           jp: [
             "世界地図に山岳陰影・等深線・送電網・サイト情報ツールチップ・拡大縮小機能を追加しました。",
-            "PWR-SMR・HTGR・MSR・SFRの4種類の原子炉タイプを選択できるようになりました。",
-            "原子炉コアと3D上空ビューをドラッグで3D回転・リセットできるよう追加しました。"
+            "PWR-SMR・HTGR・MSR・SFRの4種類の原子炉タイプを選択できるようになりました。"
           ]
         }
       },
@@ -990,16 +928,13 @@
         },
         items: {
           ko: [
-            "원전 코어 스테이지에 입체 원통·광원 셰이딩과 출력/냉각/제어봉 슬라이더 연동 3D 기울기 효과를 적용했습니다.",
-            "상공 조감 뷰와 세계지도에 3D 원근 투영과 입체 그림자를 더해 공간감을 높였습니다."
+            "원전 코어 스테이지와 상공 조감 뷰, 세계지도에 입체 연출과 시각 효과를 적용했습니다."
           ],
           en: [
-            "Added 3D cylinder/core lighting shading and slider-linked 3D tilt on the reactor stage.",
-            "Enhanced aerial and world map views with 3D perspective depth and shadows."
+            "Added depth shading and visual feedback to the reactor stage, aerial view, and world map."
           ],
           jp: [
-            "原子炉ステージに立体シェーディングとスライダー連動の3D傾き効果を追加しました。",
-            "上空俯瞰ビューと世界地図に3D遠近感と立体シャドウを適用しました。"
+            "原子炉ステージ・上空ビュー・世界地図に立体演出を追加しました。"
           ]
         }
       },
@@ -1014,165 +949,36 @@
         },
         items: {
           ko: [
-            "패치 노트와 업데이트 내역을 「업데이트」 하나로 통합했습니다.",
-            "운영 시작 후에도 그린 로고와 미리보기가 초기화되지 않고 유지되도록 했습니다.",
-            "영어·일본어 모드에서 누락되거나 영어로 남아 있던 안내 및 로그 문구를 보완했습니다.",
-            "로그인/부지 저장 모달과 부지 슬롯 탭에서 저장된 부지를 삭제할 수 있도록 했습니다."
+            "업데이트 내역을 통합하고, 그린 로고 유지·다국어 문구 보완·저장 부지 삭제 기능을 추가했습니다."
           ],
           en: [
-            "Merged patch and update entries into a single Updates section.",
-            "Kept custom drawn logos and previews intact when starting operation.",
-            "Completed localized text across English and Japanese modes including logs and modal prompts.",
-            "Added site slot deletion in the Login / Save Sites modal and slot tab."
+            "Unified update entries, preserved custom logos during operation, and added site deletion."
           ],
           jp: [
-            "パッチ履歴と更新履歴を「アップデート」に統合しました。",
-            "運転開始後も描いたロゴとプレビューが維持されるようにしました。",
-            "英語・日本語モードの案内やログ文言を各言語に合わせて補完しました。",
-            "ログイン/サイト保存モーダルとスロットタブで保存済みサイトを削除できるようにしました。"
-          ]
-        }
-      },
-      {
-        version: "v1.5",
-        date: "2026-12-23",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "SMR 설비 스킨 6종 확장 및 연간 지역 상생 사업 비용 조정",
-          en: "Expanded SMR Skins to 6 Styles & Annual Community Cost Scaling",
-          jp: "SMRスキン6種拡張＆毎年の地域共生事業コスト調整"
-        },
-        items: {
-          ko: [
-            "설비 스킨에 '오로라 바이올렛'과 '마그마 오렌지'를 추가해 총 6종을 지원합니다.",
-            "매년 1년 진행 시 '지역 상생 사업' 비용이 50 CR씩 오르도록 조정했습니다."
-          ],
-          en: [
-            "Added Aurora Violet and Magma Orange skins, bringing the total to 6 skins.",
-            "Community Program cost now increases by +50 CR each year as time advances."
-          ],
-          jp: [
-            "「オーロラバイオレット」「マグマオレンジ」を追加し、全6種類のスキンに対応しました。",
-            "毎年1年進むごとに「地域共生事業」の必要CRが50ずつ増加するよう変更しました。"
-          ]
-        }
-      },
-      {
-        version: "v1.4",
-        date: "2026-12-22",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "세계지도 상세화 및 기업 이름 입력란 여백 시작",
-          en: "Detailed World Map & Blank Company Name Start",
-          jp: "世界地図詳細化＆企業名入力欄の初期余白化"
-        },
-        items: {
-          ko: [
-            "대륙·도서 윤곽과 적도·위경도 격자, 핀 링을 추가해 세계지도를 보완했습니다.",
-            "기업 이름 입력칸을 초기값 대신 여백(빈칸)으로 시작하도록 변경했습니다."
-          ],
-          en: [
-            "Refined continent and island outlines with equator/grid lines and pin rings.",
-            "Changed the company name field to start blank instead of pre-filled."
-          ],
-          jp: [
-            "大陸・島々の輪郭と赤道・グリッド・ピンリングを追加しました。",
-            "企業名入力欄を初期入力なし（余白）から始まるよう変更しました。"
-          ]
-        }
-      },
-      {
-        version: "v1.3",
-        date: "2026-12-22",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "로고 캔버스 여백 시작·지우개 도구·주민 호감 하락 반영",
-          en: "Blank Logo Canvas Start, Eraser Tool & Favor Drop When Skipped",
-          jp: "ロゴ余白開始・消しゴム追加・政策未実施時の好感低下"
-        },
-        items: {
-          ko: [
-            "로고 캔버스를 여백으로 시작하도록 하고 부분 수정용 지우개 버튼을 추가했습니다.",
-            "매년 1년 진행 시 '지역 상생 사업'을 미실시하면 주민 호감이 떨어지도록 했습니다."
-          ],
-          en: [
-            "Started the logo canvas blank and added an Eraser tool for partial edits.",
-            "Resident favor now decreases each year when Community Program is skipped."
-          ],
-          jp: [
-            "ロゴキャンバスを余白開始にし、部分修正用の消しゴムボタンを追加しました。",
-            "毎年1年進むごとに「地域共生事業」を実施しない場合、住民好感が下がる仕様を追加しました。"
-          ]
-        }
-      },
-      {
-        version: "v1.2",
-        date: "2026-12-21",
-        tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
-        title: {
-          ko: "비상 정지(SCRAM) 버튼 추가",
-          en: "Added Emergency Shutdown (SCRAM) Button",
-          jp: "緊急停止（SCRAM）ボタンを追加"
-        },
-        items: {
-          ko: [
-            "상단바에 비상 정지(SCRAM) 버튼을 추가해 출력 감소·냉각 강화·경고 감소를 즉시 실행할 수 있게 했습니다."
-          ],
-          en: [
-            "Added a SCRAM button in the top bar to drop output, boost cooling, and lower warning."
-          ],
-          jp: [
-            "上部バーにSCRAMボタンを追加し、出力低下・冷却強化・警告低減を行えるようにしました。"
+            "更新履歴を統合し、ロゴ維持・多言語補完・サイト削除を追加しました。"
           ]
         }
       }
     ];
 
     const REACTOR_TYPES = [
-      {
-        id: "pwr_smr",
-        code: "PWR-SMR",
-        name: { ko: "경수형 SMR", en: "PWR-SMR", jp: "軽水型SMR" },
-        note: {
-          ko: "균형 표준형 · 발전 +5% · 냉각 +6",
-          en: "Balanced · Gen +5% · Cool +6",
-          jp: "標準バランス · 発電+5% · 冷却+6"
-        },
-        genMult: 1.05, coolBonus: 6, heatMult: 1.0, warnMult: 1.0, favorDelta: 0
-      },
-      {
-        id: "htgr",
-        code: "HTGR",
-        name: { ko: "고온가스로 (HTGR)", en: "HTGR", jp: "高温ガス炉 (HTGR)" },
-        note: {
-          ko: "고온 내성 · 열 -15% · 경고 -20%",
-          en: "High-temp safe · Heat -15% · Warn -20%",
-          jp: "高温耐性 · 熱-15% · 警告-20%"
-        },
-        genMult: 1.06, coolBonus: 10, heatMult: 0.85, warnMult: 0.8, favorDelta: 1
-      },
-      {
-        id: "msr",
-        code: "MSR",
-        name: { ko: "용융염 원자로 (MSR)", en: "MSR", jp: "溶融塩炉 (MSR)" },
-        note: {
-          ko: "저위험 안정형 · 경고 -30% · 호감 +1",
-          en: "Low-risk · Warn -30% · Favor +1",
-          jp: "低リスク安定 · 警告-30% · 好感+1"
-        },
-        genMult: 1.08, coolBonus: 8, heatMult: 0.9, warnMult: 0.7, favorDelta: 1
-      },
-      {
-        id: "sfr",
-        code: "SFR",
-        name: { ko: "고속증식로 (SFR)", en: "SFR", jp: "高速増殖炉 (SFR)" },
-        note: {
-          ko: "고출력 고난도 · 발전 +22% · 열 +12%",
-          en: "High output · Gen +22% · Heat +12%",
-          jp: "高出力高難度 · 発電+22% · 熱+12%"
-        },
-        genMult: 1.22, coolBonus: -4, heatMult: 1.12, warnMult: 1.15, favorDelta: -1
-      }
+      { id: "pwr_smr", code: "PWR-SMR", name: { ko: "경수형 SMR", en: "PWR-SMR", jp: "軽水型SMR" }, note: { ko: "균형 표준형 · 발전 +5% · 냉각 +6", en: "Balanced · Gen +5% · Cool +6", jp: "標準バランス · 発電+5% · 冷却+6" }, genMult: 1.05, coolBonus: 6, heatMult: 1.0, warnMult: 1.0, favorDelta: 0 },
+      { id: "htgr", code: "HTGR", name: { ko: "고온가스로 (HTGR)", en: "HTGR", jp: "高温ガス炉 (HTGR)" }, note: { ko: "고온 내성 · 열 -15% · 경고 -20%", en: "High-temp safe · Heat -15% · Warn -20%", jp: "高温耐性 · 熱-15% · 警告-20%" }, genMult: 1.06, coolBonus: 10, heatMult: 0.85, warnMult: 0.8, favorDelta: 1 },
+      { id: "msr", code: "MSR", name: { ko: "용융염 원자로 (MSR)", en: "MSR", jp: "溶融塩炉 (MSR)" }, note: { ko: "저위험 안정형 · 경고 -30% · 호감 +1", en: "Low-risk · Warn -30% · Favor +1", jp: "低リスク安定 · 警告-30% · 好感+1" }, genMult: 1.08, coolBonus: 8, heatMult: 0.9, warnMult: 0.7, favorDelta: 1 },
+      { id: "sfr", code: "SFR", name: { ko: "고속증식로 (SFR)", en: "SFR", jp: "高速増殖炉 (SFR)" }, note: { ko: "고출력 고난도 · 발전 +22% · 열 +12%", en: "High output · Gen +22% · Heat +12%", jp: "高出力高難度 · 発電+22% · 熱+12%" }, genMult: 1.22, coolBonus: -4, heatMult: 1.12, warnMult: 1.15, favorDelta: -1 }
+    ];
+
+    const SITES = [
+      { id: "korea", name: { ko: "동해·한반도", en: "East Sea / Korea", jp: "東海・韓半島" }, note: { ko: "냉각 +14 · 발전 +5%", en: "Cool +14 · Gen +5%", jp: "冷却+14 · 発電+5%" }, climate: { ko: "온대 해안 · 송전 연계", en: "Temperate coast · Grid hub", jp: "温帯沿岸 · 送電連携" }, recReactor: "PWR-SMR", genMult: 1.05, coolBonus: 14, favorDelta: 0 },
+      { id: "na", name: { ko: "북미 그리드", en: "North America Grid", jp: "北米グリッド" }, note: { ko: "발전 +12% · 호감 -1", en: "Gen +12% · Favor -1", jp: "発電+12% · 好感-1" }, climate: { ko: "광역 전력망 · 고수요", en: "Wide grid · High load", jp: "広域送電網 · 高需要" }, recReactor: "SFR", genMult: 1.12, coolBonus: 0, favorDelta: -1 },
+      { id: "eu", name: { ko: "북유럽 연안", en: "North Sea Coast", jp: "北海沿岸" }, note: { ko: "냉각 +20 · 호감 +1", en: "Cool +20 · Favor +1", jp: "冷却+20 · 好感+1" }, climate: { ko: "한랭 해안 · 풍부한 냉각수", en: "Cool coast · Abundant water", jp: "寒冷沿岸 · 冷却水豊富" }, recReactor: "HTGR", genMult: 1.02, coolBonus: 20, favorDelta: 1 },
+      { id: "sa", name: { ko: "안데스 고원", en: "Andes Highland", jp: "アンデス高原" }, note: { ko: "발전 +15% · 냉각 -8", en: "Gen +15% · Cool -8", jp: "発電+15% · 冷却-8" }, climate: { ko: "고산 지대 · 희박한 공기", en: "Highland · Thin air", jp: "高山地帯 · 放熱注意" }, recReactor: "MSR", genMult: 1.15, coolBonus: -8, favorDelta: 0 },
+      { id: "au", name: { ko: "오세아니아", en: "Oceania Hub", jp: "オセアニア拠点" }, note: { ko: "발전 +8% · 냉각 +8", en: "Gen +8% · Cool +8", jp: "発電+8% · 冷却+8" }, climate: { ko: "아열대 연안 · 안정 그리드", en: "Subtropical · Steady grid", jp: "亜熱帯沿岸 · 安定送電" }, recReactor: "PWR-SMR", genMult: 1.08, coolBonus: 8, favorDelta: 0 },
+      { id: "sea", name: { ko: "동남아 해안", en: "SEA Coast", jp: "東南アジア沿岸" }, note: { ko: "냉각 +10 · 발전 +10%", en: "Cool +10 · Gen +10%", jp: "冷却+10 · 発電+10%" }, climate: { ko: "열대 해안 · 성장 그리드", en: "Tropical coast · Growing grid", jp: "熱帯沿岸 · 成長送電網" }, recReactor: "MSR", genMult: 1.1, coolBonus: 10, favorDelta: 0 },
+      { id: "mena", name: { ko: "중동 사막·연안", en: "MENA Grid", jp: "中東沿岸・砂漠" }, note: { ko: "발전 +18% · 냉각 -10", en: "Gen +18% · Cool -10", jp: "発電+18% · 冷却-10" }, climate: { ko: "고온 건조 · 고전력 수요", en: "Hot arid · High demand", jp: "高温乾燥 · 高需要" }, recReactor: "HTGR", genMult: 1.18, coolBonus: -10, favorDelta: -1 },
+      { id: "za", name: { ko: "남아프리카 연안", en: "Southern Africa", jp: "南アフリカ沿岸" }, note: { ko: "냉각 +12 · 발전 +9%", en: "Cool +12 · Gen +9%", jp: "冷却+12 · 発電+9%" }, climate: { ko: "남반구 해안 · 기저부하", en: "Southern coast · Baseload", jp: "南半球沿岸 · ベースロード" }, recReactor: "PWR-SMR", genMult: 1.09, coolBonus: 12, favorDelta: 0 },
+      { id: "ca", name: { ko: "캐나다 호수권", en: "Canada Lakes", jp: "カナダ湖沼圏" }, note: { ko: "냉각 +22 · 발전 +6%", en: "Cool +22 · Gen +6%", jp: "冷却+22 · 発電+6%" }, climate: { ko: "한랭 담수 · 고안정 냉각", en: "Cold freshwater · Stable cool", jp: "寒冷淡水 · 高安定冷却" }, recReactor: "HTGR", genMult: 1.06, coolBonus: 22, favorDelta: 1 },
+      { id: "jp", name: { ko: "일본·태평양 연안", en: "Pacific Rim", jp: "太平洋沿岸" }, note: { ko: "발전 +14% · 호감 -1", en: "Gen +14% · Favor -1", jp: "発電+14% · 好感-1" }, climate: { ko: "태평양 연안 · 대도시 그리드", en: "Pacific coast · Metro grid", jp: "太平洋沿岸 · 都市送電網" }, recReactor: "SFR", genMult: 1.14, coolBonus: 6, favorDelta: -1 }
     ];
 
     const I18N = {
@@ -1188,7 +994,7 @@
         defaultTitle: "신입 SMR 관리자",
         loginSiteBtn: "로그인 / 부지 저장",
         mainTitle: "소형모듈원전(SMR) 운영 시뮬레이터",
-        mainSub: "기업 이름, 4종 원전 타입, 난이도(상/중/하), 상세 세계지도 부지, 운영 기간(2026년 시작·5~100년)을 설정하세요.",
+        mainSub: "기업 이름, 4종 원전 타입, 난이도(상/중/하), 10개 세계지도 부지, 운영 기간(2026년 시작·5~100년)을 설정하세요.",
         companyLabel: "1. 기업 이름 설정 (여백 입력)",
         companyPlaceholder: "기업 이름을 입력하세요",
         diffLabel: "2. 운영 난이도 선택 (상/중/하)",
@@ -1196,7 +1002,7 @@
         diffMidBtn: "중 (표준)",
         diffHighBtn: "상 (도전)",
         reactorLabel: "3. 원자로 타입 선택 (경수형 SMR · HTGR · MSR · SFR)",
-        mapLabel: "4. 상세 세계지도에서 건설 부지 선택",
+        mapLabel: "4. 상세 세계지도에서 건설 부지 선택 (10개 권역)",
         yearsLabel: "5. 운영 기간 설정 (2026년 시작 · 5~100년)",
         yearUnit: "년",
         customYr: "직접 입력 (5~100년):",
@@ -1211,9 +1017,9 @@
         logoGuide: "여백에서 시작합니다. 색상·굵기를 고르고 그리거나 지우개로 부분 수정하세요.",
         rulesHeading: "운영 핵심 규칙",
         rules: [
+          "Three.js 실제 3D 메시로 구현된 원전 코어와 상공 부지를 마우스·터치 드래그로 회전할 수 있습니다.",
+          "세계지도에서 10개 권역 핀을 클릭하거나 마우스를 올려 냉각·발전 특성과 추천 원자로를 확인하세요.",
           "경수형 SMR·HTGR·MSR·SFR 4종 원전 타입마다 발전량·열·경고·주민 호감 특성이 다릅니다.",
-          "상세 세계지도에서 핀에 마우스를 올리면 지역 기후·전력망·추천 원전 정보를 확인할 수 있습니다.",
-          "원전 코어와 3D 상공 뷰를 드래그해 3D 각도를 자유롭게 회전해 보세요.",
           "주민 호감이 65%에서 시작하며, 연간 지역 상생 사업을 미실시하면 호감이 떨어지고 10% 미만 시 파산합니다.",
           "체류 시간 10분(600초) 경과 시마다 +250 CR 보너스가 지급됩니다."
         ],
@@ -1233,7 +1039,7 @@
         out: "출력 설정 (%)",
         cool: "냉각 펌프 (%)",
         rod: "제어봉 삽입률 (%)",
-        dragCoreHint: "드래그하여 원전 코어를 3D로 회전하세요",
+        dragCoreHint: "드래그하여 3D 원전 코어를 회전하세요",
         dragAerialHint: "드래그하여 3D 상공 시점을 회전하세요",
         reset3dBtn: "각도 리셋",
         tabCustom: "상점·스킨·정책",
@@ -1266,9 +1072,7 @@
         milestonePrefix: "마일스톤",
         logoPreviewHeading: "기업 로고 미리보기",
         aerialHeading: "3D 상공 조감 뷰 & 재난·폭발 모니터",
-        aerialSub: "드래그하여 3D 시점을 회전하며 마을·도로·송전선·SMR 부지 확인",
-        mapVillage: "인근 마을",
-        mapSmrSite: "SMR 부지",
+        aerialSub: "드래그하여 Three.js 3D 부지·마을·송전선 시점 회전",
         blastLabel: "폭발 100%",
         aerialControlTitle: "재난·경고 제어 (0~100% 범위, 안전 운전 시 감소)",
         aerialCoolBtn: "방열·감압 조치 (-180 CR, 경고 -15%)",
@@ -1277,7 +1081,7 @@
         aerialBadgeDanger: (w) => `경고 ${w}% · 위험`,
         aerialBadgeWarn: (w) => `경고 ${w}% · 주의`,
         aerialBadgeSafe: (w) => `경고 ${w}% · 안정`,
-        aerialSumBlast: "경고 100% 도달! 지도 내 SMR 부지에서 폭발 연출이 재생됩니다.",
+        aerialSumBlast: "경고 100% 도달! 3D 부지에서 폭발 연출이 재생됩니다.",
         aerialSumDanger: (w) => `경고 ${w}% 위험 단계입니다. 온도와 출력을 낮추면 매년 경고가 감소하고, 방열 조치로 즉시 줄일 수 있습니다.`,
         aerialSumWarn: (w, f) => `경고 ${w}% 주의 단계 · 인근 마을 호감 ${f}% · 안정 운전 시 경고가 점차 낮아집니다.`,
         aerialSumSafe: (w, f) => `3D 상공 감시 정상 (경고 ${w}%, 주민 호감 ${f}%).`,
@@ -1355,7 +1159,7 @@
         defaultTitle: "Rookie SMR Operator",
         loginSiteBtn: "Login / Save Sites",
         mainTitle: "Small Modular Reactor (SMR) Simulator",
-        mainSub: "Set company name, 4 reactor types, difficulty, detailed world map site, and duration (2026·5–100 yrs).",
+        mainSub: "Set company name, 4 reactor types, difficulty, 10 world sites, and duration (2026·5–100 yrs).",
         companyLabel: "1. Company Name (Blank Input)",
         companyPlaceholder: "Enter company name",
         diffLabel: "2. Difficulty (High / Mid / Low)",
@@ -1363,7 +1167,7 @@
         diffMidBtn: "Mid (Normal)",
         diffHighBtn: "High (Hard)",
         reactorLabel: "3. Reactor Type (PWR-SMR · HTGR · MSR · SFR)",
-        mapLabel: "4. Select Site on Detailed World Map",
+        mapLabel: "4. Select Site on Detailed World Map (10 Sites)",
         yearsLabel: "5. Operating Span (Starts 2026 · 5–100 yrs)",
         yearUnit: "y",
         customYr: "Custom (5–100 yrs):",
@@ -1378,9 +1182,9 @@
         logoGuide: "Starts blank. Pick color/width to draw or use Eraser for partial edits.",
         rulesHeading: "Core Rules",
         rules: [
+          "Rotate real Three.js 3D reactor core and aerial site meshes with pointer drag.",
+          "Hover or click any of the 10 map sites to inspect cooling, output, and recommended reactors.",
           "PWR-SMR, HTGR, MSR, and SFR each bring distinct generation, heat, warning, and favor traits.",
-          "Hovering map pins shows grid links, climate notes, and recommended reactor types.",
-          "Drag the reactor core and 3D aerial stage to rotate in 3D.",
           "Favor starts at 65%; skipping Community Program lowers favor each year, and below 10% causes bankruptcy.",
           "Every 10 minutes (600s) spent playing grants a +250 CR bonus."
         ],
@@ -1400,7 +1204,7 @@
         out: "Output Target (%)",
         cool: "Cooling Pump (%)",
         rod: "Control Rods (%)",
-        dragCoreHint: "Drag to rotate the reactor core in 3D",
+        dragCoreHint: "Drag to rotate the 3D reactor core",
         dragAerialHint: "Drag to rotate the 3D aerial view",
         reset3dBtn: "Reset Angle",
         tabCustom: "Shop·Skins·Policy",
@@ -1433,9 +1237,7 @@
         milestonePrefix: "Milestones",
         logoPreviewHeading: "Company Logo Preview",
         aerialHeading: "3D Aerial View & Disaster Monitor",
-        aerialSub: "Drag to rotate 3D camera across town, road, power line, and SMR site",
-        mapVillage: "Nearby Town",
-        mapSmrSite: "SMR Site",
+        aerialSub: "Drag to rotate Three.js 3D site, town, and grid towers",
         blastLabel: "BLAST 100%",
         aerialControlTitle: "Disaster & Warning Control (0–100%)",
         aerialCoolBtn: "Emergency Cooling (-180 CR, Warn -15%)",
@@ -1444,7 +1246,7 @@
         aerialBadgeDanger: (w) => `Warning ${w}% · Danger`,
         aerialBadgeWarn: (w) => `Warning ${w}% · Caution`,
         aerialBadgeSafe: (w) => `Warning ${w}% · Stable`,
-        aerialSumBlast: "Warning reached 100%! Explosion effect is playing on the SMR site.",
+        aerialSumBlast: "Warning reached 100%! 3D blast effect is playing.",
         aerialSumDanger: (w) => `Warning at ${w}% (Danger). Lower output/temp or use cooling to reduce it.`,
         aerialSumWarn: (w, f) => `Warning at ${w}% (Caution) · Town favor ${f}% · Safe operation lowers warning.`,
         aerialSumSafe: (w, f) => `3D aerial monitoring normal (Warning ${w}%, Favor ${f}%).`,
@@ -1522,7 +1324,7 @@
         defaultTitle: "見習いSMR管理者",
         loginSiteBtn: "ログイン / サイト保存",
         mainTitle: "小型モジュール炉（SMR）運用シミュレーター",
-        mainSub: "企業名・4種原子炉・難易度・詳細世界地図サイト・運用期間（2026年開始・5〜100年）を設定しましょう。",
+        mainSub: "企業名・4種原子炉・難易度・10サイト・運用期間（2026年開始・5〜100年）を設定しましょう。",
         companyLabel: "1. 企業名設定（初期余白）",
         companyPlaceholder: "企業名を入力してください",
         diffLabel: "2. 運用難易度選択（上/中/下）",
@@ -1530,7 +1332,7 @@
         diffMidBtn: "中（標準）",
         diffHighBtn: "上（挑戦）",
         reactorLabel: "3. 原子炉タイプ選択（PWR-SMR · HTGR · MSR · SFR）",
-        mapLabel: "4. 詳細世界地図から建設サイトを選択",
+        mapLabel: "4. 詳細世界地図から建設サイトを選択（10か所）",
         yearsLabel: "5. 運用期間設定（2026年開始・5〜100年）",
         yearUnit: "年",
         customYr: "直接入力（5〜100年）:",
@@ -1545,9 +1347,9 @@
         logoGuide: "余白から始まります。色・太さを選んで描くか、消しゴムで部分修正してください。",
         rulesHeading: "運用ルール",
         rules: [
+          "Three.jsの3D炉心と上空ビューをドラッグで回転できます。",
+          "10か所のサイトピンをクリックまたはホバーして冷却・発電特性と推奨炉を確認できます。",
           "PWR-SMR・HTGR・MSR・SFRの4種で発電量・熱・警告・好感特性が異なります。",
-          "地図のピンにカーソルを合わせると気候・送電網・推奨炉を確認できます。",
-          "原子炉コアと3D上空ビューをドラッグして3D回転できます。",
           "好感は65%から始まり、地域共生事業を実施しない年は好感が下がり、10%未満で破産します。",
           "滞在時間10分（600秒）ごとに+250 CRのボーナスが付与されます。"
         ],
@@ -1567,7 +1369,7 @@
         out: "出力設定 (%)",
         cool: "冷却ポンプ (%)",
         rod: "制御棒挿入率 (%)",
-        dragCoreHint: "ドラッグして原子炉コアを3D回転",
+        dragCoreHint: "ドラッグして3D原子炉コアを回転",
         dragAerialHint: "ドラッグして3D上空視点を回転",
         reset3dBtn: "角度リセット",
         tabCustom: "ショップ·スキン·政策",
@@ -1600,9 +1402,7 @@
         milestonePrefix: "マイルストーン",
         logoPreviewHeading: "企業ロゴプレビュー",
         aerialHeading: "3D上空俯瞰ビュー＆災害·爆発モニター",
-        aerialSub: "ドラッグで3D視点を回転し、村·道路·送電線·SMRサイトを確認",
-        mapVillage: "近隣の村",
-        mapSmrSite: "SMRサイト",
+        aerialSub: "ドラッグでThree.js 3Dサイト・村・送電線を回転",
         blastLabel: "爆発 100%",
         aerialControlTitle: "災害·警告制御（0〜100%、安全運転で低下）",
         aerialCoolBtn: "放熱·減圧措置 (-180 CR, 警告 -15%)",
@@ -1611,7 +1411,7 @@
         aerialBadgeDanger: (w) => `警告 ${w}% · 危険`,
         aerialBadgeWarn: (w) => `警告 ${w}% · 注意`,
         aerialBadgeSafe: (w) => `警告 ${w}% · 安定`,
-        aerialSumBlast: "警告が100%に到達しました！SMRサイトで爆発演出が再生されます。",
+        aerialSumBlast: "警告が100%に到達しました！3D爆発演出が再生されます。",
         aerialSumDanger: (w) => `警告${w}%の危険段階です。出力・温度を下げるか放熱措置を行ってください。`,
         aerialSumWarn: (w, f) => `警告${w}%の注意段階 · 近隣好感 ${f}% · 安全運転で警告が下がります。`,
         aerialSumSafe: (w, f) => `3D上空監視正常（警告 ${w}%、住民好感 ${f}%）。`,
@@ -1680,42 +1480,10 @@
     };
 
     const DIFF_CONFIG = {
-      low: {
-        label: { ko: "하", en: "Low", jp: "下" },
-        desc: {
-          ko: "초기 자금·크리스탈이 넉넉하고 열·경고 누적이 완만한 난이도입니다.",
-          en: "Generous starting resources with gentler heat and warning buildup.",
-          jp: "初期資金・クリスタルが多く、発熱や警告蓄積が緩やかな難易度です。"
-        },
-        cr: 1200, cry: 140, upkeep: 200, heatMult: 0.85, warnGain: 14
-      },
-      mid: {
-        label: { ko: "중", en: "Mid", jp: "中" },
-        desc: {
-          ko: "표준 자원 지급과 균형 잡힌 열·경고 누적 밸런스입니다.",
-          en: "Balanced starting resources and standard thermal/warning dynamics.",
-          jp: "標準的な初期リソースとバランスの取れた熱・警告バランスです。"
-        },
-        cr: 900, cry: 100, upkeep: 280, heatMult: 1.0, warnGain: 22
-      },
-      high: {
-        label: { ko: "상", en: "High", jp: "上" },
-        desc: {
-          ko: "초기 여유 자원이 적고 열·경고 누적이 빠른 도전 난이도입니다.",
-          en: "Tighter starting funds with faster heat buildup and warning accumulation.",
-          jp: "初期資金が抑えられ、発熱や警告蓄積が速い挑戦難易度です。"
-        },
-        cr: 700, cry: 70, upkeep: 360, heatMult: 1.22, warnGain: 30
-      }
+      low: { label: { ko: "하", en: "Low", jp: "下" }, desc: { ko: "초기 자금·크리스탈이 넉넉하고 열·경고 누적이 완만한 난이도입니다.", en: "Generous starting resources with gentler heat and warning buildup.", jp: "初期資金・クリスタルが多く、発熱や警告蓄積が緩やかな難易度です。" }, cr: 1200, cry: 140, upkeep: 200, heatMult: 0.85, warnGain: 14 },
+      mid: { label: { ko: "중", en: "Mid", jp: "中" }, desc: { ko: "표준 자원 지급과 균형 잡힌 열·경고 누적 밸런스입니다.", en: "Balanced starting resources and standard thermal/warning dynamics.", jp: "標準的な初期リソースとバランスの取れた熱・警告バランスです。" }, cr: 900, cry: 100, upkeep: 280, heatMult: 1.0, warnGain: 22 },
+      high: { label: { ko: "상", en: "High", jp: "上" }, desc: { ko: "초기 여유 자원이 적고 열·경고 누적이 빠른 도전 난이도입니다.", en: "Tighter starting funds with faster heat buildup and warning accumulation.", jp: "初期資金が抑えられ、発熱や警告蓄積が速い挑戦難易度です。" }, cr: 700, cry: 70, upkeep: 360, heatMult: 1.22, warnGain: 30 }
     };
-
-    const SITES = [
-      { id: "korea", name: { ko: "동해·한반도", en: "East Sea / Korea", jp: "東海・韓半島" }, note: { ko: "냉각 +14 · 발전 +5%", en: "Cool +14 · Gen +5%", jp: "冷却+14 · 発電+5%" }, climate: { ko: "온대 해안 · 송전 연계", en: "Temperate coast · Grid hub", jp: "温帯沿岸 · 送電連携" }, recReactor: "PWR-SMR", genMult: 1.05, coolBonus: 14, favorDelta: 0 },
-      { id: "na", name: { ko: "북미 그리드", en: "North America Grid", jp: "北米グリッド" }, note: { ko: "발전 +12% · 호감 -1", en: "Gen +12% · Favor -1", jp: "発電+12% · 好感-1" }, climate: { ko: "광역 전력망 · 고수요", en: "Wide grid · High load", jp: "広域送電網 · 高需要" }, recReactor: "SFR", genMult: 1.12, coolBonus: 0, favorDelta: -1 },
-      { id: "eu", name: { ko: "북유럽 연안", en: "North Sea Coast", jp: "北海沿岸" }, note: { ko: "냉각 +20 · 호감 +1", en: "Cool +20 · Favor +1", jp: "冷却+20 · 好感+1" }, climate: { ko: "한랭 해안 · 풍부한 냉각수", en: "Cool coast · Abundant water", jp: "寒冷沿岸 · 冷却水豊富" }, recReactor: "HTGR", genMult: 1.02, coolBonus: 20, favorDelta: 1 },
-      { id: "sa", name: { ko: "안데스 고원", en: "Andes Highland", jp: "アンデス高原" }, note: { ko: "발전 +15% · 냉각 -8", en: "Gen +15% · Cool -8", jp: "発電+15% · 冷却-8" }, climate: { ko: "고산 지대 · 희박한 공기", en: "Highland · Thin air", jp: "高山地帯 · 放熱注意" }, recReactor: "MSR", genMult: 1.15, coolBonus: -8, favorDelta: 0 },
-      { id: "au", name: { ko: "오세아니아", en: "Oceania Hub", jp: "オセアニア拠点" }, note: { ko: "발전 +8% · 냉각 +8", en: "Gen +8% · Cool +8", jp: "発電+8% · 冷却+8" }, climate: { ko: "아열대 연안 · 안정 그리드", en: "Subtropical · Steady grid", jp: "亜熱帯沿岸 · 安定送電" }, recReactor: "PWR-SMR", genMult: 1.08, coolBonus: 8, favorDelta: 0 }
-    ];
 
     const SKINS = [
       { id: "cyber_blue", label: { ko: "사이버 블루", en: "Cyber Blue", jp: "サイバーブルー" }, hex: "#22d3ee", costCr: 0, unlocked: true },
@@ -1778,18 +1546,21 @@
 
     let selectedSlotIndex = null;
     let mapZoom = 1.0;
-    let coreRotX = 6;
-    let coreRotY = 0;
-    let aerialRotX = 18;
-    let aerialRotY = 0;
+    let coreYaw = 0.35;
+    let corePitch = 0.25;
+    let aerialYaw = 0.45;
+    let aerialPitch = 0.72;
+    let blastAnimProgress = 0;
+    let blastAnimActive = false;
+
     const t = () => I18N[state.lang] || I18N.ko;
-
-    function getReactorType() {
-      return REACTOR_TYPES.find((r) => r.id === state.reactorType) || REACTOR_TYPES[0];
-    }
-
-    function getWelfareCost() {
-      return 200 + Math.max(0, state.yearStep - 1) * 50;
+    function getReactorType() { return REACTOR_TYPES.find((r) => r.id === state.reactorType) || REACTOR_TYPES[0]; }
+    function getWelfareCost() { return 200 + Math.max(0, state.yearStep - 1) * 50; }
+    function getActiveSite() { return SITES.find((s) => s.id === state.siteId) || SITES[0]; }
+    function getGenBuffRate() {
+      const site = getActiveSite();
+      const rx = getReactorType();
+      return (1 + state.buffLv * 0.15 + state.gridBonusPct / 100) * site.genMult * rx.genMult;
     }
 
     function computeEndingTitle() {
@@ -1811,10 +1582,208 @@
       return "신입 SMR 관리자";
     }
 
-    function currentTitleText() {
-      return state.earnedTitle || computeEndingTitle();
-    }
+    function currentTitleText() { return state.earnedTitle || computeEndingTitle(); }
 
+    /* ==================== REAL THREE.JS 3D ENGINE ==================== */
+    const Three3D = {
+      ready: false,
+      coreScene: null, coreCamera: null, coreRenderer: null, coreGroup: null, rodsGroup: null, coreSphere: null, coreMat: null,
+      aerialScene: null, aerialCamera: null, aerialRenderer: null, aerialGroup: null, blastMesh: null, shockMesh: null, domeMat: null,
+      init() {
+        if (!window.THREE || this.ready) return;
+        const coreBox = document.getElementById("three-core-container");
+        const aerialBox = document.getElementById("three-aerial-container");
+        if (!coreBox || !aerialBox) return;
+
+        try {
+          // 1. 3D Reactor Core Scene
+          this.coreScene = new THREE.Scene();
+          const cw = Math.max(280, coreBox.clientWidth || 420);
+          const ch = Math.max(180, coreBox.clientHeight || 245);
+          this.coreCamera = new THREE.PerspectiveCamera(42, cw / ch, 0.1, 100);
+          this.coreCamera.position.set(0, 1.4, 5.4);
+          this.coreCamera.lookAt(0, 0, 0);
+
+          this.coreRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+          this.coreRenderer.setSize(cw, ch);
+          this.coreRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          coreBox.appendChild(this.coreRenderer.domElement);
+
+          const amb1 = new THREE.AmbientLight(0x93c5fd, 1.1);
+          const dir1 = new THREE.DirectionalLight(0xffffff, 1.8);
+          dir1.position.set(4, 6, 5);
+          const pt1 = new THREE.PointLight(0x22d3ee, 2.2, 8);
+          pt1.position.set(0, -0.3, 0);
+          this.coreScene.add(amb1, dir1, pt1);
+
+          this.coreGroup = new THREE.Group();
+          const vesselGeo = new THREE.CylinderGeometry(1.15, 1.15, 2.5, 32);
+          const vesselMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, metalness: 0.65, roughness: 0.28, transparent: true, opacity: 0.45 });
+          const vesselMesh = new THREE.Mesh(vesselGeo, vesselMat);
+          this.coreGroup.add(vesselMesh);
+
+          const capGeo = new THREE.CylinderGeometry(1.2, 1.2, 0.22, 32);
+          const capMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.25 });
+          const topCap = new THREE.Mesh(capGeo, capMat); topCap.position.y = 1.32;
+          const botCap = new THREE.Mesh(capGeo, capMat); botCap.position.y = -1.32;
+          this.coreGroup.add(topCap, botCap);
+
+          const coreGeo = new THREE.SphereGeometry(0.68, 28, 28);
+          this.coreMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.85, roughness: 0.2 });
+          this.coreSphere = new THREE.Mesh(coreGeo, this.coreMat);
+          this.coreSphere.position.y = -0.25;
+          this.coreGroup.add(this.coreSphere);
+
+          this.rodsGroup = new THREE.Group();
+          const rodGeo = new THREE.CylinderGeometry(0.09, 0.09, 1.3, 16);
+          const rodMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.5, roughness: 0.3 });
+          [-0.42, 0, 0.42].forEach((xPos) => {
+            const rod = new THREE.Mesh(rodGeo, rodMat);
+            rod.position.set(xPos, 0.45, 0);
+            this.rodsGroup.add(rod);
+          });
+          this.coreGroup.add(this.rodsGroup);
+          this.coreScene.add(this.coreGroup);
+
+          // 2. 3D Aerial View Scene
+          this.aerialScene = new THREE.Scene();
+          const aw = Math.max(280, aerialBox.clientWidth || 440);
+          const ah = Math.max(180, aerialBox.clientHeight || 255);
+          this.aerialCamera = new THREE.PerspectiveCamera(45, aw / ah, 0.1, 100);
+          this.aerialCamera.position.set(0, 5.2, 6.2);
+          this.aerialCamera.lookAt(0, 0, 0);
+
+          this.aerialRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+          this.aerialRenderer.setSize(aw, ah);
+          this.aerialRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          aerialBox.appendChild(this.aerialRenderer.domElement);
+
+          const amb2 = new THREE.AmbientLight(0xbae6fd, 1.05);
+          const dir2 = new THREE.DirectionalLight(0xffffff, 1.75);
+          dir2.position.set(5, 8, 4);
+          this.aerialScene.add(amb2, dir2);
+
+          this.aerialGroup = new THREE.Group();
+          const groundMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(8.5, 0.24, 6.2),
+            new THREE.MeshStandardMaterial({ color: 0x163228, roughness: 0.85 })
+          );
+          groundMesh.position.y = -0.12;
+          this.aerialGroup.add(groundMesh);
+
+          const riverMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1.1, 0.26, 6.22),
+            new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.2 })
+          );
+          riverMesh.position.set(2.3, -0.11, 0);
+          this.aerialGroup.add(riverMesh);
+
+          // Town blocks
+          const bldgMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.5 });
+          [[-2.5, -1.2, 0.65, 0.55], [-1.7, -1.0, 0.55, 0.7], [-2.3, -0.3, 0.7, 0.5], [-1.5, -0.2, 0.6, 0.6]].forEach(([x, z, h, d]) => {
+            const b = new THREE.Mesh(new THREE.BoxGeometry(0.65, h, d), bldgMat);
+            b.position.set(x, h / 2, z);
+            this.aerialGroup.add(b);
+          });
+
+          // SMR Containment Dome + Turbine Hall
+          this.domeMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0e7490, emissiveIntensity: 0.45, roughness: 0.3 });
+          const domeMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), this.domeMat);
+          domeMesh.position.set(0.7, 0, 0.2);
+          this.aerialGroup.add(domeMesh);
+
+          const hallMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1.3, 0.75, 1.0),
+            new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.4, roughness: 0.45 })
+          );
+          hallMesh.position.set(-0.45, 0.375, 0.2);
+          this.aerialGroup.add(hallMesh);
+
+          // Blast sphere & shock ring
+          this.blastMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.7, 20, 20),
+            new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0 })
+          );
+          this.blastMesh.position.set(0.7, 0.5, 0.2);
+          this.aerialGroup.add(this.blastMesh);
+
+          this.shockMesh = new THREE.Mesh(
+            new THREE.RingGeometry(0.6, 0.82, 32),
+            new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0 })
+          );
+          this.shockMesh.rotation.x = -Math.PI / 2;
+          this.shockMesh.position.set(0.7, 0.08, 0.2);
+          this.aerialGroup.add(this.shockMesh);
+
+          this.aerialScene.add(this.aerialGroup);
+          this.ready = true;
+          this.resize();
+          window.addEventListener("resize", () => this.resize());
+          this.startLoop();
+        } catch {
+          this.ready = false;
+        }
+      },
+      resize() {
+        if (!this.ready) return;
+        const coreBox = document.getElementById("three-core-container");
+        if (coreBox && coreBox.clientWidth > 0 && coreBox.clientHeight > 0) {
+          this.coreCamera.aspect = coreBox.clientWidth / coreBox.clientHeight;
+          this.coreCamera.updateProjectionMatrix();
+          this.coreRenderer.setSize(coreBox.clientWidth, coreBox.clientHeight);
+        }
+        const aerialBox = document.getElementById("three-aerial-container");
+        if (aerialBox && aerialBox.clientWidth > 0 && aerialBox.clientHeight > 0) {
+          this.aerialCamera.aspect = aerialBox.clientWidth / aerialBox.clientHeight;
+          this.aerialCamera.updateProjectionMatrix();
+          this.aerialRenderer.setSize(aerialBox.clientWidth, aerialBox.clientHeight);
+        }
+      },
+      updateVisuals() {
+        if (!this.ready) return;
+        const skin = SKINS[state.skinIdx] || SKINS[0];
+        const activeHex = state.temp > 465 ? "#fb7185" : skin.hex;
+        this.coreMat.color.set(activeHex);
+        this.coreMat.emissive.set(activeHex);
+        this.coreMat.emissiveIntensity = 0.45 + (state.outPct / 120) * 1.1;
+
+        const scalePulse = 0.78 + (state.outPct / 120) * 0.42;
+        this.coreSphere.scale.setScalar(scalePulse);
+        this.rodsGroup.position.y = -(state.rodPct / 100) * 0.45;
+
+        const warnColor = state.warnPct >= 65 ? "#fb7185" : state.warnPct >= 30 ? "#fbbf24" : "#22d3ee";
+        this.domeMat.color.set(warnColor);
+        this.domeMat.emissive.set(warnColor);
+      },
+      startLoop() {
+        const tick = () => {
+          requestAnimationFrame(tick);
+          if (!this.ready) return;
+          if (this.coreGroup) {
+            this.coreGroup.rotation.y = coreYaw;
+            this.coreGroup.rotation.x = corePitch;
+          }
+          if (this.aerialGroup) {
+            this.aerialGroup.rotation.y = aerialYaw;
+            this.aerialGroup.rotation.x = aerialPitch - 0.55;
+          }
+          if (blastAnimActive) {
+            blastAnimProgress = Math.min(1, blastAnimProgress + 0.025);
+            const s = 0.5 + blastAnimProgress * 2.6;
+            this.blastMesh.scale.setScalar(s);
+            this.blastMesh.material.opacity = Math.max(0, (1 - blastAnimProgress) * 0.88);
+            this.shockMesh.scale.setScalar(1 + blastAnimProgress * 3.8);
+            this.shockMesh.material.opacity = Math.max(0, (1 - blastAnimProgress) * 0.92);
+            if (blastAnimProgress >= 1) blastAnimActive = false;
+          }
+          this.coreRenderer.render(this.coreScene, this.coreCamera);
+          this.aerialRenderer.render(this.aerialScene, this.aerialCamera);
+        };
+        tick();
+      }
+    };
+
+    /* ==================== PROFILE & AUDIO ==================== */
     function renderAvatarHtml(avatarVal, sizePx = 68) {
       if (avatarVal && avatarVal.startsWith("data:image/")) {
         return `<img src="${avatarVal}" alt="avatar" style="width:${sizePx}px; height:${sizePx}px; object-fit:cover; border-radius:${Math.round(sizePx * 0.25)}px;" />`;
@@ -1824,9 +1793,7 @@
 
     function syncProfileAvatarUI() {
       const box = document.getElementById("profile-avatar-view");
-      if (box) {
-        box.innerHTML = renderAvatarHtml(state.avatar, 64);
-      }
+      if (box) box.innerHTML = renderAvatarHtml(state.avatar, 64);
       const titleEl = document.getElementById("profile-title-info");
       if (titleEl) titleEl.textContent = `${t().titlePrefix}: ${currentTitleText()}`;
       const mainBadge = document.getElementById("main-title-badge");
@@ -1897,7 +1864,6 @@
       });
     }
 
-    /* ==================== WEB AUDIO ==================== */
     const AudioEngine = {
       ctx: null, bgmTimer: null, stepIdx: 0,
       ensure() {
@@ -1977,14 +1943,11 @@
       if (volRng) volRng.value = String(Math.round(state.volume * 100));
     }
 
-    /* ==================== UPDATE NOTES RENDER ==================== */
     function buildUpdateCardsHtml(entries) {
       return entries.map((p) => `
         <div class="note-card">
           <div class="note-head">
-            <div>
-              <strong>${p.version}</strong> · <span class="muted">${p.date}</span>
-            </div>
+            <div><strong>${p.version}</strong> · <span class="muted">${p.date}</span></div>
             <span class="tag">${p.tag[state.lang] || p.tag.ko}</span>
           </div>
           <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">${p.title[state.lang] || p.title.ko}</div>
@@ -2001,11 +1964,9 @@
 
     function openUpdateModal() {
       const c = t();
-      const cardsHtml = `<div style="display:grid; gap:10px;">${buildUpdateCardsHtml(UPDATE_NOTES)}</div>`;
-      showModal(c.updateHeading, c.updateSub, [{ label: c.close, kind: "primary" }], cardsHtml);
+      showModal(c.updateHeading, c.updateSub, [{ label: c.close, kind: "primary" }], `<div style="display:grid; gap:10px;">${buildUpdateCardsHtml(UPDATE_NOTES)}</div>`);
     }
 
-    /* ==================== I18N APPLY ==================== */
     function applyLang() {
       const c = t();
       document.documentElement.lang = state.lang === "jp" ? "ja" : state.lang;
@@ -2031,9 +1992,6 @@
       const rulesList = document.getElementById("ui-rules-list");
       if (rulesList) rulesList.innerHTML = c.rules.map((r) => `<li>${r}</li>`).join("");
 
-      const blastLabel = document.getElementById("map-blast-label");
-      if (blastLabel) blastLabel.textContent = c.blastLabel;
-
       document.getElementById("main-user-badge").textContent = `${c.profile}: ${state.user}`;
       document.querySelectorAll("#lang-group .btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
 
@@ -2045,20 +2003,15 @@
       syncSoundUI();
       refreshDailyStatus();
       syncProfileAvatarUI();
-      apply3dTransforms();
+      updateAngleHints();
       syncHud();
     }
 
-    /* ==================== SLOTS & AUTH ==================== */
-    function slotsStorageKey(username) {
-      return `smr_site_slots_${encodeURIComponent((username || "게스트").trim() || "게스트")}`;
-    }
+    function slotsStorageKey(username) { return `smr_site_slots_${encodeURIComponent((username || "게스트").trim() || "게스트")}`; }
     function readUserSlots(username) {
       try { const raw = localStorage.getItem(slotsStorageKey(username)); const p = raw ? JSON.parse(raw) : []; return Array.isArray(p) ? p : []; } catch { return []; }
     }
-    function writeUserSlots(username, slots) {
-      localStorage.setItem(slotsStorageKey(username), JSON.stringify(slots));
-    }
+    function writeUserSlots(username, slots) { localStorage.setItem(slotsStorageKey(username), JSON.stringify(slots)); }
 
     function serializeCurrentState() {
       return {
@@ -2086,8 +2039,7 @@
         cr: typeof snap.cr === "number" ? snap.cr : 900, cry: typeof snap.cry === "number" ? snap.cry : 100,
         gwh: snap.gwh || 0, temp: snap.temp || 315, warnPct: typeof snap.warnPct === "number" ? snap.warnPct : 0,
         favor: typeof snap.favor === "number" ? snap.favor : 65,
-        welfareDone: Boolean(snap.welfareDone),
-        buffLv: snap.buffLv || 0,
+        welfareDone: Boolean(snap.welfareDone), buffLv: snap.buffLv || 0,
         gridBonusPct: snap.gridBonusPct || 0, modCoolingLv: snap.modCoolingLv || 0,
         modRodsLv: snap.modRodsLv || 0, modVentLv: snap.modVentLv || 0,
         earnedTitle: snap.earnedTitle || state.earnedTitle,
@@ -2112,12 +2064,14 @@
       document.getElementById("log-list").innerHTML = state.logs.map((item) => `<div class="log-entry">${item}</div>`).join("");
       applyLang();
       gotoScreen("sim-screen");
+      Three3D.init();
+      Three3D.resize();
     }
 
     function saveToSlot(slotIndex) {
       const c = t();
       const slots = readUserSlots(state.user);
-      const site = SITES.find((s) => s.id === state.siteId) || SITES[0];
+      const site = getActiveSite();
       const title = slots[slotIndex]?.slotName || `${c.slotName(slotIndex)} (${site.name[state.lang]})`;
       slots[slotIndex] = { slotName: title, snapshot: serializeCurrentState() };
       writeUserSlots(state.user, slots);
@@ -2127,9 +2081,8 @@
 
     function loadFromSlot(slotIndex) {
       const slots = readUserSlots(state.user);
-      const item = slots[slotIndex];
-      if (!item?.snapshot) return;
-      restoreSnapshot(item.snapshot);
+      if (!slots[slotIndex]?.snapshot) return;
+      restoreSnapshot(slots[slotIndex].snapshot);
       renderSiteSlots();
     }
 
@@ -2282,7 +2235,6 @@
       });
     }
 
-    /* ==================== MAP, REACTOR CARDS & 3D DRAG ==================== */
     function updateMapTooltip(siteId) {
       const tip = document.getElementById("world-map-tooltip");
       const site = SITES.find((s) => s.id === siteId) || SITES[0];
@@ -2295,9 +2247,7 @@
 
     function applyMapTransform() {
       const svg = document.getElementById("world-map");
-      if (svg) {
-        svg.style.transform = `rotateX(12deg) scale(${mapZoom.toFixed(2)})`;
-      }
+      if (svg) svg.style.transform = `scale(${mapZoom.toFixed(2)})`;
     }
 
     function renderReactorCards() {
@@ -2317,42 +2267,24 @@
       });
     }
 
-    function apply3dTransforms() {
-      const stageEl = document.getElementById("reactor-stage");
-      const aerialSvg = document.getElementById("aerial-svg");
+    function updateAngleHints() {
       const coreAngleTxt = document.getElementById("core-3d-angle-txt");
       const aerialAngleTxt = document.getElementById("aerial-3d-angle-txt");
-
-      const sliderTiltY = (state.outPct - 65) * 0.12;
-      const sliderTiltX = (state.coolPct - 55) * 0.06;
-
-      if (stageEl) {
-        stageEl.style.transform = `rotateX(${(coreRotX + sliderTiltX).toFixed(1)}deg) rotateY(${(coreRotY + sliderTiltY).toFixed(1)}deg)`;
-      }
-      if (aerialSvg) {
-        aerialSvg.style.transform = `rotateX(${aerialRotX.toFixed(1)}deg) rotateY(${aerialRotY.toFixed(1)}deg) scale(1.03)`;
-      }
-      if (coreAngleTxt) {
-        coreAngleTxt.textContent = `${t().dragCoreHint} (X:${Math.round(coreRotX)}° Y:${Math.round(coreRotY)}°)`;
-      }
-      if (aerialAngleTxt) {
-        aerialAngleTxt.textContent = `${t().dragAerialHint} (X:${Math.round(aerialRotX)}° Y:${Math.round(aerialRotY)}°)`;
-      }
+      if (coreAngleTxt) coreAngleTxt.textContent = `${t().dragCoreHint} (Yaw:${Math.round((coreYaw * 180) / Math.PI)}° Pitch:${Math.round((corePitch * 180) / Math.PI)}°)`;
+      if (aerialAngleTxt) aerialAngleTxt.textContent = `${t().dragAerialHint} (Yaw:${Math.round((aerialYaw * 180) / Math.PI)}° Pitch:${Math.round((aerialPitch * 180) / Math.PI)}°)`;
     }
 
-    function bindDragRotation(el, onDelta) {
+    function bindThreeDrag(el, onDelta) {
       if (!el) return;
       let dragging = false;
       let lastX = 0;
       let lastY = 0;
-
       el.addEventListener("pointerdown", (e) => {
         dragging = true;
         lastX = e.clientX;
         lastY = e.clientY;
         el.classList.add("dragging");
       });
-
       window.addEventListener("pointermove", (e) => {
         if (!dragging) return;
         const dx = e.clientX - lastX;
@@ -2360,9 +2292,8 @@
         lastX = e.clientX;
         lastY = e.clientY;
         onDelta(dx, dy);
-        apply3dTransforms();
+        updateAngleHints();
       });
-
       window.addEventListener("pointerup", () => {
         if (!dragging) return;
         dragging = false;
@@ -2370,24 +2301,16 @@
       });
     }
 
-    /* ==================== CORE SIMULATION ==================== */
     function gotoScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
     }
+
     function pushLog(msg) {
       const yr = 2026 + state.yearStep - 1;
       state.logs.unshift(`[${yr}] ${msg}`);
       if (state.logs.length > 35) state.logs.pop();
       document.getElementById("log-list").innerHTML = state.logs.map((item) => `<div class="log-entry">${item}</div>`).join("");
-    }
-    function getActiveSite() {
-      return SITES.find((s) => s.id === state.siteId) || SITES[0];
-    }
-    function getGenBuffRate() {
-      const site = getActiveSite();
-      const rx = getReactorType();
-      return (1 + state.buffLv * 0.15 + state.gridBonusPct / 100) * site.genMult * rx.genMult;
     }
 
     function syncSiteSelection() {
@@ -2473,76 +2396,32 @@
       const warn = Math.max(0, Math.min(100, Math.round(state.warnPct)));
       const favor = Math.round(state.favor);
       const badge = document.getElementById("aerial-status-badge");
-      const ring = document.getElementById("aerial-danger-ring");
-      const dome = document.getElementById("aerial-dome");
-      const glow = document.getElementById("aerial-core-glow");
       const summary = document.getElementById("aerial-summary-txt");
-      if (!badge || !ring || !dome || !glow || !summary) return;
+      if (!badge || !summary) return;
       if (warn >= 100) {
         badge.textContent = c.aerialBadgeBlast; badge.style.color = "#fecdd3";
-        ring.setAttribute("stroke", "#fb7185"); ring.setAttribute("fill", "rgba(251,113,133,0.20)");
-        dome.setAttribute("stroke", "#fef08a"); glow.setAttribute("fill", "#fb7185");
         summary.textContent = c.aerialSumBlast;
       } else if (warn >= 65) {
         badge.textContent = c.aerialBadgeDanger(warn); badge.style.color = "#fecdd3";
-        ring.setAttribute("stroke", "#fb7185"); ring.setAttribute("fill", "rgba(251,113,133,0.13)");
-        dome.setAttribute("stroke", "#fb7185"); glow.setAttribute("fill", "#fb7185");
         summary.textContent = c.aerialSumDanger(warn);
       } else if (warn >= 30) {
         badge.textContent = c.aerialBadgeWarn(warn); badge.style.color = "#fde68a";
-        ring.setAttribute("stroke", "#fbbf24"); ring.setAttribute("fill", "rgba(251,191,36,0.10)");
-        dome.setAttribute("stroke", "#fbbf24"); glow.setAttribute("fill", "#fbbf24");
         summary.textContent = c.aerialSumWarn(warn, favor);
       } else {
         badge.textContent = c.aerialBadgeSafe(warn); badge.style.color = "#a7f3d0";
-        ring.setAttribute("stroke", "#38bdf8"); ring.setAttribute("fill", "rgba(34,211,238,0.08)");
-        dome.setAttribute("stroke", "#22d3ee"); glow.setAttribute("fill", "#22d3ee");
         summary.textContent = c.aerialSumSafe(warn, favor);
       }
     }
 
-    function triggerMapExplosion(labelText) {
-      const frame = document.getElementById("aerial-frame");
-      const group = document.getElementById("map-blast-group");
-      const labelEl = document.getElementById("map-blast-label");
-      const outerRing = document.getElementById("map-blast-shock-outer");
-      const innerRing = document.getElementById("map-blast-shock-inner");
-      const fireball = document.getElementById("map-blast-fireball");
-      const flash = document.getElementById("map-blast-flash");
-      const smoke = document.getElementById("map-blast-smoke");
-      if (labelEl) labelEl.textContent = labelText || t().blastLabel;
-      if (frame) { frame.classList.remove("map-tremor"); void frame.offsetWidth; frame.classList.add("map-tremor"); }
-      if (!group) return;
-      if (group._rafId) cancelAnimationFrame(group._rafId);
-      group.classList.add("is-playing"); group.style.opacity = "1";
-      const start = performance.now();
-      function tick(now) {
-        const p = Math.min(1, (now - start) / 1700);
-        const e = 1 - Math.pow(1 - p, 3);
-        if (outerRing) {
-          outerRing.setAttribute("r", String(16 + e * 78));
-          outerRing.style.opacity = String(Math.max(0.01, (1 - p) * 0.9));
-        }
-        if (innerRing) {
-          innerRing.setAttribute("r", String(12 + e * 54));
-          innerRing.style.opacity = String(Math.max(0.01, (1 - p * 1.15) * 0.95));
-        }
-        if (fireball) {
-          fireball.setAttribute("transform", `translate(0, ${(-e * 10).toFixed(1)}) scale(${(0.75 + e * 1.85).toFixed(2)})`);
-          fireball.style.opacity = String(p < 0.75 ? 0.95 : Math.max(0.01, (1 - (p - 0.75) / 0.25) * 0.95));
-        }
-        if (flash) {
-          flash.setAttribute("r", String(10 + p * 28));
-          flash.style.opacity = String(p < 0.25 ? 1 - p * 2 : Math.max(0.01, (1 - p) * 0.5));
-        }
-        if (smoke) {
-          smoke.setAttribute("transform", `translate(0, ${(-e * 22).toFixed(1)}) scale(${(0.85 + e * 1.55).toFixed(2)})`);
-          smoke.style.opacity = String(p < 0.2 ? Math.max(0.1, p * 3.5) : Math.max(0.01, (1 - (p - 0.2) / 0.8) * 0.75));
-        }
-        if (p < 1) group._rafId = requestAnimationFrame(tick);
-        else { group.classList.remove("is-playing"); group.style.opacity = "0"; }
+    function triggerMapExplosion() {
+      const aerialBox = document.getElementById("three-aerial-container");
+      if (aerialBox) {
+        aerialBox.classList.remove("map-tremor");
+        void aerialBox.offsetWidth;
+        aerialBox.classList.add("map-tremor");
       }
-      group._rafId = requestAnimationFrame(tick);
+      blastAnimProgress = 0;
+      blastAnimActive = true;
       AudioEngine.playExplosion();
     }
 
@@ -2571,7 +2450,7 @@
       document.getElementById("hud-year").textContent = `${calYr}${c.yearUnit} (${state.yearStep}/${state.years}${c.yearUnit})`;
 
       const core3dLabel = document.getElementById("reactor-3d-label");
-      if (core3dLabel) core3dLabel.textContent = `${rx.code} 3D CORE UNIT`;
+      if (core3dLabel) core3dLabel.textContent = `${rx.code} · THREE.JS 3D`;
 
       document.getElementById("val-cr").textContent = Math.round(state.cr).toLocaleString();
       document.getElementById("val-cry").textContent = Math.round(state.cry).toLocaleString();
@@ -2591,16 +2470,10 @@
       document.getElementById("txt-out").textContent = `${state.outPct}%`;
       document.getElementById("txt-cool").textContent = `${state.coolPct}%`;
       document.getElementById("txt-rod").textContent = `${state.rodPct}%`;
-      document.getElementById("rod-pack").style.transform = `translateY(${(state.rodPct / 100) * 34}px)`;
 
-      apply3dTransforms();
+      document.getElementById("three-core-container").classList.toggle("shake", state.temp > 485 || state.warnPct >= 75);
+      Three3D.updateVisuals();
 
-      const skin = SKINS[state.skinIdx] || SKINS[0];
-      const core = document.getElementById("core-zone");
-      core.setAttribute("fill", state.temp > 465 ? "#fb7185" : skin.hex);
-      core.setAttribute("opacity", String(Math.min(0.86, 0.22 + state.outPct / 145)));
-
-      document.getElementById("reactor-stage").classList.toggle("shake", state.temp > 485 || state.warnPct >= 75);
       document.getElementById("buff-status-txt").textContent = c.buffStatus(state.buffLv);
       document.getElementById("mod-cooling-btn").textContent = c.modCoolingLabel(state.modCoolingLv);
       document.getElementById("mod-rods-btn").textContent = c.modRodsLabel(state.modRodsLv);
@@ -2613,6 +2486,7 @@
       document.getElementById("milestone-line").textContent = `${c.milestonePrefix}: ${ms}`;
 
       syncProfileAvatarUI();
+      updateAngleHints();
       updateTimerHud();
       syncAerialView();
       renderSkins();
@@ -2639,22 +2513,19 @@
     function switchToAerialTab() {
       document.querySelectorAll(".tab-bar .btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === "aerial"));
       document.querySelectorAll(".sim-tab").forEach((p) => p.style.display = p.id === "tab-aerial" ? "block" : "none");
+      Three3D.init();
+      Three3D.resize();
     }
 
     function executeScram() {
       const c = t();
-      state.outPct = 10;
-      state.coolPct = 100;
-      state.rodPct = 100;
-      state.temp = Math.max(270, state.temp - 85);
-      state.warnPct = Math.max(0, state.warnPct - 25);
-      state.cr -= 120;
+      state.outPct = 10; state.coolPct = 100; state.rodPct = 100;
+      state.temp = Math.max(270, state.temp - 85); state.warnPct = Math.max(0, state.warnPct - 25); state.cr -= 120;
       document.getElementById("rng-out").value = state.outPct;
       document.getElementById("rng-cool").value = state.coolPct;
       document.getElementById("rng-rod").value = state.rodPct;
       AudioEngine.playTone(320, 0.2, "sawtooth", 0.25, 0);
-      pushLog(c.logScram);
-      syncHud();
+      pushLog(c.logScram); syncHud();
     }
 
     function advanceYear() {
@@ -2675,15 +2546,9 @@
       state.cry += state.temp >= 295 && state.temp <= 445 ? 25 : 10;
 
       let favorChange = site.favorDelta + rx.favorDelta;
-      if (!state.welfareDone) {
-        favorChange -= 4;
-      }
-      if (state.temp > 460 || state.outPct > 105) {
-        favorChange -= 5;
-      }
-      if (favorChange !== 0) {
-        state.favor = Math.max(0, Math.min(100, state.favor + favorChange));
-      }
+      if (!state.welfareDone) favorChange -= 4;
+      if (state.temp > 460 || state.outPct > 105) favorChange -= 5;
+      if (favorChange !== 0) state.favor = Math.max(0, Math.min(100, state.favor + favorChange));
 
       const welfareNote = state.welfareDone ? ` · ${c.logWelfareDone}` : ` · ${c.logWelfareSkip}`;
       if (state.temp > 460 || state.outPct > 105) {
@@ -2711,7 +2576,7 @@
         state.warnPct = 100;
         switchToAerialTab();
         syncHud();
-        triggerMapExplosion(c.blastLabel);
+        triggerMapExplosion();
         setTimeout(() => showModal(c.aerialBadgeBlast, c.aerialSumBlast, [
           {
             label: c.resetWarnBtn, kind: "primary",
@@ -2722,7 +2587,7 @@
             }
           },
           { label: c.home, action: () => gotoScreen("main-screen") }
-        ]), 1950);
+        ]), 1800);
         return;
       }
 
@@ -2760,8 +2625,7 @@
 
     function resetBlankCanvas() {
       ctx.clearRect(0, 0, pad.width, pad.height);
-      ctx.fillStyle = CANVAS_BG;
-      ctx.fillRect(0, 0, pad.width, pad.height);
+      ctx.fillStyle = CANVAS_BG; ctx.fillRect(0, 0, pad.width, pad.height);
       syncMiniLogo();
     }
 
@@ -2782,25 +2646,18 @@
       syncMiniLogo();
     }
 
-    document.getElementById("logo-eraser-btn").addEventListener("click", () => {
-      state.eraserMode = !state.eraserMode;
-      syncEraserUI();
-    });
-
+    document.getElementById("logo-eraser-btn").addEventListener("click", () => { state.eraserMode = !state.eraserMode; syncEraserUI(); });
     document.querySelectorAll("#color-swatches .swatch").forEach((sw) => {
       sw.addEventListener("click", () => {
-        state.brushColor = sw.dataset.color;
-        state.eraserMode = false;
+        state.brushColor = sw.dataset.color; state.eraserMode = false;
         document.querySelectorAll("#color-swatches .swatch").forEach((el) => el.classList.toggle("active", el === sw));
         syncEraserUI();
       });
     });
-
     document.getElementById("brush-width").addEventListener("input", (e) => {
       state.brushWidth = Number(e.target.value) || 4;
       document.getElementById("brush-width-val").textContent = `${state.brushWidth}px`;
     });
-
     pad.addEventListener("pointerdown", (e) => {
       isDrawing = true;
       const r = pad.getBoundingClientRect();
@@ -2809,67 +2666,44 @@
       ctx.lineCap = "round"; ctx.lineJoin = "round";
       ctx.beginPath(); ctx.moveTo((e.clientX - r.left) * (pad.width / r.width), (e.clientY - r.top) * (pad.height / r.height));
     });
-
     pad.addEventListener("pointermove", (e) => {
       if (!isDrawing) return;
       const r = pad.getBoundingClientRect();
       ctx.lineTo((e.clientX - r.left) * (pad.width / r.width), (e.clientY - r.top) * (pad.height / r.height));
       ctx.stroke(); syncMiniLogo();
     });
-
     window.addEventListener("pointerup", () => { if (isDrawing) { isDrawing = false; syncMiniLogo(); } });
     document.getElementById("logo-ai-1").addEventListener("click", () => paintPreset("a"));
     document.getElementById("logo-ai-2").addEventListener("click", () => paintPreset("b"));
-    document.getElementById("logo-clear").addEventListener("click", () => {
-      state.eraserMode = false;
-      syncEraserUI();
-      resetBlankCanvas();
-    });
+    document.getElementById("logo-clear").addEventListener("click", () => { state.eraserMode = false; syncEraserUI(); resetBlankCanvas(); });
     resetBlankCanvas();
     syncEraserUI();
 
-    /* ==================== EVENTS & 3D BINDINGS ==================== */
-    bindDragRotation(document.getElementById("reactor-stage"), (dx, dy) => {
-      coreRotY = Math.max(-36, Math.min(36, coreRotY + dx * 0.25));
-      coreRotX = Math.max(-18, Math.min(24, coreRotX - dy * 0.18));
+    /* ==================== EVENTS & INIT ==================== */
+    bindThreeDrag(document.getElementById("three-core-container"), (dx, dy) => {
+      coreYaw += dx * 0.01;
+      corePitch = Math.max(-0.65, Math.min(0.75, corePitch + dy * 0.008));
     });
 
-    bindDragRotation(document.getElementById("aerial-frame"), (dx, dy) => {
-      aerialRotY = Math.max(-32, Math.min(32, aerialRotY + dx * 0.22));
-      aerialRotX = Math.max(4, Math.min(34, aerialRotX - dy * 0.16));
+    bindThreeDrag(document.getElementById("three-aerial-container"), (dx, dy) => {
+      aerialYaw += dx * 0.01;
+      aerialPitch = Math.max(0.25, Math.min(1.15, aerialPitch + dy * 0.007));
     });
 
     document.getElementById("reset-core-3d-btn").addEventListener("click", () => {
-      coreRotX = 6;
-      coreRotY = 0;
-      apply3dTransforms();
+      coreYaw = 0.35; corePitch = 0.25; updateAngleHints();
     });
-
     document.getElementById("reset-aerial-3d-btn").addEventListener("click", () => {
-      aerialRotX = 18;
-      aerialRotY = 0;
-      apply3dTransforms();
+      aerialYaw = 0.45; aerialPitch = 0.72; updateAngleHints();
     });
 
-    document.getElementById("map-zoom-in-btn").addEventListener("click", () => {
-      mapZoom = Math.min(1.35, Number((mapZoom + 0.1).toFixed(2)));
-      applyMapTransform();
-    });
-    document.getElementById("map-zoom-out-btn").addEventListener("click", () => {
-      mapZoom = Math.max(0.9, Number((mapZoom - 0.1).toFixed(2)));
-      applyMapTransform();
-    });
-    document.getElementById("map-zoom-reset-btn").addEventListener("click", () => {
-      mapZoom = 1.0;
-      applyMapTransform();
-    });
+    document.getElementById("map-zoom-in-btn").addEventListener("click", () => { mapZoom = Math.min(1.35, Number((mapZoom + 0.1).toFixed(2))); applyMapTransform(); });
+    document.getElementById("map-zoom-out-btn").addEventListener("click", () => { mapZoom = Math.max(0.9, Number((mapZoom - 0.1).toFixed(2))); applyMapTransform(); });
+    document.getElementById("map-zoom-reset-btn").addEventListener("click", () => { mapZoom = 1.0; applyMapTransform(); });
 
     document.querySelectorAll(".map-pin").forEach((pin) => {
       pin.addEventListener("mouseenter", () => updateMapTooltip(pin.dataset.site));
-      pin.addEventListener("click", () => {
-        state.siteId = pin.dataset.site;
-        syncSiteSelection();
-      });
+      pin.addEventListener("click", () => { state.siteId = pin.dataset.site; syncSiteSelection(); });
     });
 
     function todayKey() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
@@ -2883,45 +2717,21 @@
     }
 
     document.querySelectorAll(".avatar-preset-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.avatar = btn.dataset.avatar;
-        localStorage.setItem("smr_profile_avatar", state.avatar);
-        syncProfileAvatarUI();
-      });
+      btn.addEventListener("click", () => { state.avatar = btn.dataset.avatar; localStorage.setItem("smr_profile_avatar", state.avatar); syncProfileAvatarUI(); });
     });
-
     document.getElementById("profile-photo-input").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") {
-          state.avatar = reader.result;
-          localStorage.setItem("smr_profile_avatar", state.avatar);
-          syncProfileAvatarUI();
-        }
-      };
+      reader.onload = () => { if (typeof reader.result === "string") { state.avatar = reader.result; localStorage.setItem("smr_profile_avatar", state.avatar); syncProfileAvatarUI(); } };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById("mod-cooling-btn").addEventListener("click", () => {
-      if (state.cr < 250) return;
-      state.cr -= 250; state.modCoolingLv += 1;
-      pushLog(t().logModCooling(state.modCoolingLv)); syncHud();
-    });
-    document.getElementById("mod-rods-btn").addEventListener("click", () => {
-      if (state.cr < 250) return;
-      state.cr -= 250; state.modRodsLv += 1;
-      pushLog(t().logModRods(state.modRodsLv)); syncHud();
-    });
-    document.getElementById("mod-vent-btn").addEventListener("click", () => {
-      if (state.cr < 250) return;
-      state.cr -= 250; state.modVentLv += 1;
-      pushLog(t().logModVent(state.modVentLv)); syncHud();
-    });
+    document.getElementById("mod-cooling-btn").addEventListener("click", () => { if (state.cr < 250) return; state.cr -= 250; state.modCoolingLv += 1; pushLog(t().logModCooling(state.modCoolingLv)); syncHud(); });
+    document.getElementById("mod-rods-btn").addEventListener("click", () => { if (state.cr < 250) return; state.cr -= 250; state.modRodsLv += 1; pushLog(t().logModRods(state.modRodsLv)); syncHud(); });
+    document.getElementById("mod-vent-btn").addEventListener("click", () => { if (state.cr < 250) return; state.cr -= 250; state.modVentLv += 1; pushLog(t().logModVent(state.modVentLv)); syncHud(); });
 
     document.getElementById("scram-btn").addEventListener("click", executeScram);
-
     document.getElementById("claim-daily-btn").addEventListener("click", () => {
       if (localStorage.getItem("smr_daily_claimed_date") === todayKey()) return;
       localStorage.setItem("smr_daily_claimed_date", todayKey());
@@ -2939,6 +2749,7 @@
         tabBtn.classList.add("active");
         const target = tabBtn.dataset.tab;
         document.querySelectorAll(".sim-tab").forEach((p) => p.style.display = p.id === `tab-${target}` ? "block" : "none");
+        if (target === "aerial") { Three3D.init(); Three3D.resize(); }
       });
     });
 
@@ -2962,7 +2773,7 @@
       state.cr -= 180; state.warnPct = Math.max(0, state.warnPct - 15); state.temp = Math.max(270, state.temp - 20);
       syncHud();
     });
-    document.getElementById("aerial-test-blast-btn").addEventListener("click", () => triggerMapExplosion(t().blastLabel));
+    document.getElementById("aerial-test-blast-btn").addEventListener("click", triggerMapExplosion);
 
     document.getElementById("start-btn").addEventListener("click", () => {
       state.company = document.getElementById("company-input").value.trim();
@@ -2974,13 +2785,12 @@
         claimedQuests: [], level: 1, seconds: 0, tenMinCount: 0, got45Reward: false, hiddenDone: false, logs: []
       });
       selectedSlotIndex = null;
-      coreRotX = 6;
-      coreRotY = 0;
-      aerialRotX = 18;
-      aerialRotY = 0;
+      coreYaw = 0.35; corePitch = 0.25; aerialYaw = 0.45; aerialPitch = 0.72;
       syncMiniLogo();
       gotoScreen("sim-screen");
       applyLang();
+      Three3D.init();
+      Three3D.resize();
     });
 
     document.getElementById("home-btn").addEventListener("click", () => gotoScreen("main-screen"));
@@ -2992,13 +2802,7 @@
     document.getElementById("buy-buff-btn").addEventListener("click", () => { if (state.cry >= 20) { state.cry -= 20; state.buffLv += 1; syncHud(); } });
     document.getElementById("policy-welfare-btn").addEventListener("click", () => {
       const cost = getWelfareCost();
-      if (state.cr >= cost) {
-        state.cr -= cost;
-        state.welfareDone = true;
-        state.favor = Math.min(100, state.favor + 10);
-        pushLog(t().logWelfareAction(cost));
-        syncHud();
-      }
+      if (state.cr >= cost) { state.cr -= cost; state.welfareDone = true; state.favor = Math.min(100, state.favor + 10); pushLog(t().logWelfareAction(cost)); syncHud(); }
     });
     document.getElementById("policy-grid-btn").addEventListener("click", () => { if (state.cr >= 250) { state.cr -= 250; state.gridBonusPct += 12; state.favor = Math.max(0, state.favor - 6); syncHud(); } });
     document.getElementById("cool-warn-btn").addEventListener("click", () => { if (state.cr >= 180) { state.cr -= 180; state.warnPct = Math.max(0, state.warnPct - 15); state.temp = Math.max(270, state.temp - 20); syncHud(); } });
@@ -3006,11 +2810,10 @@
 
     document.getElementById("dilemma-btn").addEventListener("click", () => {
       const c = t();
-      const opts = [
+      showModal(c.dilemma, "", [
         { label: c.dilemmaOpt1, kind: "primary", action: () => { if (state.cr >= 150) { state.cr -= 150; state.cry += 30; state.warnPct = Math.max(0, state.warnPct - 10); state.favor = Math.min(100, state.favor + 4); } syncHud(); } },
         { label: c.dilemmaOpt2, action: () => { state.cr += 120; state.temp = Math.min(620, state.temp + 15); state.warnPct = Math.min(100, state.warnPct + 8); state.favor = Math.max(0, state.favor - 4); syncHud(); } }
-      ];
-      showModal(c.dilemma, "", opts);
+      ]);
     });
 
     setInterval(() => {
