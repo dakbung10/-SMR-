@@ -20,6 +20,7 @@
       --rose: #fb7185;
       --line: #0c141d;
       --radius: 18px;
+      --font-kr: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -33,10 +34,12 @@
         radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.22), transparent 38%),
         linear-gradient(180deg, #355273 0%, #203247 52%, #15202e 100%);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-family: var(--font-kr);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
-    button, input, select { font-family: inherit; color: inherit; }
+    button, input, select { font-family: var(--font-kr); color: inherit; }
 
     .screen { display: none; min-height: 100vh; }
     .screen.active { display: flex; flex-direction: column; }
@@ -58,9 +61,9 @@
       background: #0ea5e9;
       border: 2px solid var(--line);
       color: #ffffff;
-      font-weight: 900;
+      font-weight: 800;
       font-size: 0.82rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
       box-shadow: 0 3px 0 var(--line);
     }
 
@@ -68,8 +71,8 @@
       margin: 0;
       font-size: clamp(2.1rem, 5.4vw, 3.4rem);
       font-weight: 900;
-      letter-spacing: -0.025em;
-      -webkit-text-stroke: 1.5px var(--line);
+      letter-spacing: -0.02em;
+      -webkit-text-stroke: 1.2px var(--line);
       text-shadow: 0 5px 0 var(--line);
     }
 
@@ -148,7 +151,7 @@
       border-radius: 11px;
       padding: 8px 14px;
       font-size: 0.9rem;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: 0 3px 0 var(--line);
       transition: transform 0.1s ease, background 0.15s ease;
@@ -227,7 +230,7 @@
     .map-pin.selected circle.pin-dot { fill: #facc15; r: 7.5; }
     .map-pin text {
       font-size: 9.5px;
-      font-weight: 900;
+      font-weight: 800;
       fill: #ffffff;
       paint-order: stroke;
       stroke: #0c141d;
@@ -275,7 +278,7 @@
       box-shadow: 0 3px 0 var(--line);
     }
     .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
-    .kpi-val { font-size: 1.22rem; font-weight: 900; margin-top: 4px; }
+    .kpi-val { font-size: 1.22rem; font-weight: 800; margin-top: 4px; }
 
     .warn-bar-wrap { height: 10px; border-radius: 999px; background: #0e1925; border: 1.5px solid var(--line); overflow: hidden; margin-top: 8px; }
     .warn-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4ade80, #facc15, #fb7185); transition: width 0.25s ease; }
@@ -327,7 +330,7 @@
       border-radius: 8px;
       padding: 4px 8px;
       font-size: 0.74rem;
-      font-weight: 900;
+      font-weight: 800;
       color: #7dd3fc;
     }
 
@@ -381,7 +384,7 @@
 
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .muted { color: var(--muted); font-size: 0.88rem; }
-    .tag { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #101d2c; border: 1.5px solid var(--line); }
+    .tag { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #101d2c; border: 1.5px solid var(--line); }
   </style>
 </head>
 <body>
@@ -476,44 +479,37 @@
             <path class="grid-line-arc" d="M 405 86 Q 465 124 506 164" />
             <path class="grid-line-arc" d="M 176 58 Q 164 78 152 98" />
 
-            <!-- North America + Greenland -->
             <path class="landmass" d="M 38 56 L 76 42 L 118 46 L 158 34 L 202 36 L 238 52 L 256 76 L 232 94 L 206 88 L 194 108 L 222 126 L 238 148 L 214 158 L 192 148 L 176 168 L 150 162 L 132 144 L 106 130 L 82 104 L 50 84 Z" />
             <path class="mountain-shade" d="M 102 68 L 128 88 L 116 118 L 94 94 Z" />
             <path class="coast-detail" d="M 96 68 L 146 64 L 182 82 L 164 114 L 126 108 Z" />
             <path class="landmass" d="M 252 18 L 316 12 L 344 36 L 312 70 L 270 64 L 252 44 Z" />
             <path class="island-mass" d="M 338 56 L 358 53 L 362 66 L 342 68 Z" />
 
-            <!-- South America -->
             <path class="landmass" d="M 184 178 L 220 176 L 250 188 L 280 212 L 294 240 L 278 274 L 256 310 L 234 352 L 218 362 L 208 344 L 214 296 L 202 252 L 184 218 Z" />
             <path class="mountain-shade" d="M 206 196 L 218 248 L 224 326 L 214 334 L 208 256 Z" />
             <path class="coast-detail" d="M 212 192 L 222 246 L 226 312" />
 
-            <!-- Europe & UK/Iceland -->
             <path class="landmass" d="M 358 106 L 386 102 L 392 122 L 364 126 Z" />
             <path class="island-mass" d="M 354 74 L 368 68 L 374 88 L 358 92 Z" />
             <path class="landmass" d="M 378 56 L 414 38 L 452 34 L 462 56 L 432 76 L 406 72 L 394 94 L 378 84 Z" />
             <path class="landmass" d="M 388 94 L 434 88 L 458 106 L 444 128 L 418 124 L 408 142 L 396 138 L 402 118 L 386 112 Z" />
 
-            <!-- Africa & Madagascar -->
             <path class="landmass" d="M 362 146 L 412 140 L 456 148 L 486 172 L 502 196 L 482 216 L 468 258 L 446 296 L 424 304 L 408 274 L 398 226 L 368 202 L 358 176 Z" />
             <path class="mountain-shade" d="M 436 192 L 462 210 L 454 246 L 434 228 Z" />
             <path class="island-mass" d="M 492 246 L 506 244 L 502 282 L 488 278 Z" />
 
-            <!-- Asia, Korean Peninsula & Japan -->
             <path class="landmass" d="M 458 62 L 524 44 L 598 42 L 676 52 L 724 76 L 708 106 L 682 114 L 674 134 L 656 128 L 648 156 L 616 184 L 594 214 L 578 196 L 566 168 L 542 154 L 516 146 L 486 138 L 464 122 Z" />
             <path class="mountain-shade" d="M 526 118 L 576 112 L 592 134 L 544 142 Z" />
             <path class="coast-detail" d="M 556 154 L 578 198 L 594 156" />
             <path class="island-mass" d="M 672 114 L 682 118 L 676 134 L 668 128 Z" />
             <path class="island-mass" d="M 696 106 L 724 114 L 716 134 L 692 124 Z" />
 
-            <!-- Maritime SE Asia, Australia & NZ -->
             <path class="island-mass" d="M 604 206 L 636 212 L 628 224 L 598 216 Z" />
             <path class="island-mass" d="M 644 208 L 678 214 L 672 228 L 642 222 Z" />
             <path class="landmass" d="M 622 254 L 664 246 L 702 252 L 726 276 L 722 308 L 694 320 L 656 314 L 622 302 L 614 276 Z" />
             <path class="island-mass" d="M 684 326 L 704 326 L 700 338 L 682 336 Z" />
             <path class="island-mass" d="M 744 314 L 760 322 L 748 346 L 734 340 Z" />
 
-            <!-- 10 Site Pins -->
             <g class="map-pin selected" data-site="korea" transform="translate(668, 124)">
               <circle class="pin-ring" cx="0" cy="0" r="11" />
               <circle class="pin-dot" cx="0" cy="0" r="6.5" />
@@ -670,7 +666,7 @@
           </div>
 
           <div class="drag-hint">
-            <span id="core-3d-angle-txt" data-i18n="dragCoreHint">드래그하여 3D 원전 코어를 회전하세요</span>
+            <span id="core-3d-angle-txt" data-i18n="dragCoreHint">드래그하여 3D 원전 설비를 회전하세요</span>
             <button type="button" class="btn" id="reset-core-3d-btn" style="padding:5px 10px; font-size:0.78rem;" data-i18n="reset3dBtn">각도 리셋</button>
           </div>
 
@@ -759,7 +755,7 @@
             </div>
 
             <div class="drag-hint" style="margin-bottom:10px;">
-              <span id="aerial-3d-angle-txt" data-i18n="dragAerialHint">드래그하여 3D 상공 시점을 회전하세요</span>
+              <span id="aerial-3d-angle-txt" data-i18n="dragAerialHint">드래그하여 3D 상공 지형·마을·송전선을 회전하세요</span>
               <button type="button" class="btn" id="reset-aerial-3d-btn" style="padding:5px 10px; font-size:0.78rem;" data-i18n="reset3dBtn">각도 리셋</button>
             </div>
 
@@ -843,7 +839,7 @@
             <div class="sub-box">
               <div data-i18n="warnRuleHeading" style="font-weight:700; margin-bottom:6px;">경고 시스템 안내</div>
               <div data-i18n="warnRuleSub" class="muted" style="font-size:0.84rem; line-height:1.5;">
-                경고 수치는 0~100% 범위에서 변하며, 안전 운전 시 조금씩 낮아집니다. 폭발 이펙트는 경고가 100%에 도달할 때와 지도 폭발 미리보기를 누를 때만 재생됩니다.
+                경고 수치는 0~100% 범위에서 변하며, 안전 운전 시 조금씩 낮아집니다. 지도 폭발 미리보기는 5초 후 완전 복구되며, 가동 중 경고 100%로 발생한 폭발은 복구되지 않습니다.
               </div>
             </div>
           </div>
@@ -1074,8 +1070,8 @@
         logoGuide: "여백에서 시작합니다. 색상·굵기를 고르고 그리거나 지우개로 부분 수정하세요.",
         rulesHeading: "운영 핵심 규칙",
         rules: [
-          "카툰 3D로 구현된 실제 원전 설비와 상공 지형·마을·송전선을 마우스·터치 드래그로 회전할 수 있습니다.",
-          "폭발 시 원전 격납·증기 계통이 파손되며 주변 지형과 마을에 그을음·파편 피해가 발생합니다.",
+          "카툰 3D로 구현된 실제 SMR 설비와 상공 지형·마을·송전선을 마우스·터치 드래그로 회전할 수 있습니다.",
+          "지도 폭발 미리보기는 5초 후 완전 복구되지만, 원전 가동 중 경고 100%로 발생한 폭발은 복구되지 않습니다.",
           "경수형 SMR·HTGR·MSR·SFR 4종 원전 타입마다 발전량·열·경고·주민 호감 특성이 다릅니다.",
           "주민 호감이 65%에서 시작하며, 연간 지역 상생 사업을 미실시하면 호감이 떨어지고 10% 미만 시 파산합니다.",
           "체류 시간 10분(600초) 경과 시마다 +250 CR 보너스가 지급됩니다."
@@ -1133,12 +1129,13 @@
         blastLabel: "폭발 100%",
         aerialControlTitle: "재난·경고 제어 (0~100% 범위, 안전 운전 시 감소)",
         aerialCoolBtn: "방열·감압 조치 (-180 CR, 경고 -15%)",
-        aerialBlastBtn: "지도 폭발 미리보기",
+        aerialBlastBtn: "지도 폭발 미리보기 (5초 후 복구)",
         aerialBadgeBlast: "경고 100% · 폭발 발생",
         aerialBadgeDanger: (w) => `경고 ${w}% · 위험`,
         aerialBadgeWarn: (w) => `경고 ${w}% · 주의`,
         aerialBadgeSafe: (w) => `경고 ${w}% · 안정`,
-        aerialSumBlast: "경고 100% 도달! 원전이 폭발하며 주변 지형과 마을에 피해가 발생했습니다.",
+        aerialSumBlast: "경고 100% 가동 폭발! 원전이 손상되었으며 가동 폭발은 자동 복구되지 않습니다.",
+        aerialSumBlastPreview: "지도 폭발 미리보기 진행 중! 5초 뒤 지형과 SMR 설비가 원래대로 완전 복구됩니다.",
         aerialSumDanger: (w) => `경고 ${w}% 위험 단계입니다. 온도와 출력을 낮추면 매년 경고가 감소하고, 방열 조치로 즉시 줄일 수 있습니다.`,
         aerialSumWarn: (w, f) => `경고 ${w}% 주의 단계 · 인근 마을 호감 ${f}% · 안정 운전 시 경고가 점차 낮아집니다.`,
         aerialSumSafe: (w, f) => `3D 상공 감시 정상 (경고 ${w}%, 주민 호감 ${f}%).`,
@@ -1174,7 +1171,7 @@
         testSoundBtn: "소리 테스트",
         volumeLabel: "전체 음량:",
         warnRuleHeading: "경고 시스템 안내",
-        warnRuleSub: "경고 수치는 0~100% 범위에서 변하며, 안전 운전 시 조금씩 낮아집니다. 폭발 이펙트는 경고가 100%에 도달할 때와 지도 폭발 미리보기를 누를 때만 재생됩니다.",
+        warnRuleSub: "지도 폭발 미리보기는 5초 후 완전 복구되지만, 원전 가동 중 경고 100%로 발생한 폭발은 복구되지 않습니다.",
         logHeading: "운영 로그",
         updateHeading: "업데이트",
         updateSub: "주요 업데이트 및 수정 내역을 확인할 수 있습니다.",
@@ -1240,7 +1237,7 @@
         rulesHeading: "Core Rules",
         rules: [
           "Rotate cartoon 3D reactor structures and aerial terrain, towns, and power lines with drag.",
-          "Explosions damage the reactor unit and leave scorch craters and debris across nearby terrain and towns.",
+          "Map blast previews recover fully after 5s, whereas explosions caused during reactor operation do not recover.",
           "PWR-SMR, HTGR, MSR, and SFR each bring distinct generation, heat, warning, and favor traits.",
           "Favor starts at 65%; skipping Community Program lowers favor each year, and below 10% causes bankruptcy.",
           "Every 10 minutes (600s) spent playing grants a +250 CR bonus."
@@ -1298,12 +1295,13 @@
         blastLabel: "BLAST 100%",
         aerialControlTitle: "Disaster & Warning Control (0–100%)",
         aerialCoolBtn: "Emergency Cooling (-180 CR, Warn -15%)",
-        aerialBlastBtn: "Preview Map Blast",
+        aerialBlastBtn: "Preview Map Blast (5s Recover)",
         aerialBadgeBlast: "Warning 100% · BLAST",
         aerialBadgeDanger: (w) => `Warning ${w}% · Danger`,
         aerialBadgeWarn: (w) => `Warning ${w}% · Caution`,
         aerialBadgeSafe: (w) => `Warning ${w}% · Stable`,
-        aerialSumBlast: "Warning reached 100%! Reactor exploded and damaged surrounding terrain and town.",
+        aerialSumBlast: "Operation explosion at 100% warning! Reactor is damaged and does not auto-recover.",
+        aerialSumBlastPreview: "Map blast preview active! Terrain and SMR module will fully recover in 5 seconds.",
         aerialSumDanger: (w) => `Warning at ${w}% (Danger). Lower output/temp or use cooling to reduce it.`,
         aerialSumWarn: (w, f) => `Warning at ${w}% (Caution) · Town favor ${f}% · Safe operation lowers warning.`,
         aerialSumSafe: (w, f) => `3D aerial monitoring normal (Warning ${w}%, Favor ${f}%).`,
@@ -1339,7 +1337,7 @@
         testSoundBtn: "Test Sound",
         volumeLabel: "Master Volume:",
         warnRuleHeading: "Warning System Info",
-        warnRuleSub: "Warning ranges from 0–100% and drops under safe operation. Blast plays only at 100% or via preview.",
+        warnRuleSub: "Map blast previews recover fully after 5s, while explosions during operation do not recover.",
         logHeading: "Operation Logs",
         updateHeading: "Updates",
         updateSub: "Review update entries.",
@@ -1404,8 +1402,8 @@
         logoGuide: "余白から始まります。色・太さを選んで描くか、消しゴムで部分修正してください。",
         rulesHeading: "運用ルール",
         rules: [
-          "カートゥーン3Dの原子炉設備と上空の地形・村・送電線をドラッグで回転できます。",
-          "爆発時は原子炉が損傷し、周囲の地形や村に焦げ跡と破片被害が広がります。",
+          "カートゥーン3DのSMR設備と上空の地形・村・送電線をドラッグで回転できます。",
+          "地図爆発プレビューは5秒後に完全復旧しますが、稼働中の爆発は復旧しません。",
           "PWR-SMR・HTGR・MSR・SFRの4種で発電量・熱・警告・好感特性が異なります。",
           "好感は65%から始まり、地域共生事業を実施しない年は好感が下がり、10%未満で破産します。",
           "滞在時間10分（600秒）ごとに+250 CRのボーナスが付与されます。"
@@ -1463,12 +1461,13 @@
         blastLabel: "爆発 100%",
         aerialControlTitle: "災害·警告制御（0〜100%、安全運転で低下）",
         aerialCoolBtn: "放熱·減圧措置 (-180 CR, 警告 -15%)",
-        aerialBlastBtn: "地図爆発プレビュー",
+        aerialBlastBtn: "地図爆発プレビュー（5秒後復旧）",
         aerialBadgeBlast: "警告 100% · 爆発発生",
         aerialBadgeDanger: (w) => `警告 ${w}% · 危険`,
         aerialBadgeWarn: (w) => `警告 ${w}% · 注意`,
         aerialBadgeSafe: (w) => `警告 ${w}% · 安定`,
-        aerialSumBlast: "警告100%到達！原子炉が爆発し、周辺地形と村に被害が発生しました。",
+        aerialSumBlast: "稼働中の警告100%爆発！原子炉が損傷し、自動復旧は行われません。",
+        aerialSumBlastPreview: "地図爆発プレビュー中！5秒後に地形とSMR設備が完全復旧します。",
         aerialSumDanger: (w) => `警告${w}%の危険段階です。出力・温度を下げるか放熱措置を行ってください。`,
         aerialSumWarn: (w, f) => `警告${w}%の注意段階 · 近隣好感 ${f}% · 安全運転で警告が下がります。`,
         aerialSumSafe: (w, f) => `3D上空監視正常（警告 ${w}%、住民好感 ${f}%）。`,
@@ -1504,7 +1503,7 @@
         testSoundBtn: "サウンドテスト",
         volumeLabel: "全体音量:",
         warnRuleHeading: "警告システム案内",
-        warnRuleSub: "警告値は0〜100%で変化し、安全運転で下がります。爆発は100%到達時かプレビュー時のみ再生されます。",
+        warnRuleSub: "地図爆発プレビューは5秒後に完全復旧しますが、稼働中の爆発は復旧しません。",
         logHeading: "運用ログ",
         updateHeading: "アップデート",
         updateSub: "アップデート履歴を確認できます。",
@@ -1538,7 +1537,7 @@
 
     const DIFF_CONFIG = {
       low: { label: { ko: "하", en: "Low", jp: "下" }, desc: { ko: "초기 자금·크리스탈이 넉넉하고 열·경고 누적이 완만한 난이도입니다.", en: "Generous starting resources with gentler heat and warning buildup.", jp: "初期資金・クリスタルが多く、発熱や警告蓄積が緩やかな難易度です。" }, cr: 1200, cry: 140, upkeep: 200, heatMult: 0.85, warnGain: 14 },
-      mid: { label: { ko: "중", en: "Mid", jp: "中" }, desc: { ko: "표준 자원 지급과 균형 잡힌 열·경고 밸런스입니다.", en: "Balanced starting resources and standard thermal/warning dynamics.", jp: "標準的な初期リソースとバランスの取れた熱・警告バランスです。" }, cr: 900, cry: 100, upkeep: 280, heatMult: 1.0, warnGain: 22 },
+      mid: { label: { ko: "중", en: "Mid", jp: "中" }, desc: { ko: "표준 자원 지급과 균형 잡힌 열·안전 밸런스입니다.", en: "Balanced starting resources and standard thermal/warning dynamics.", jp: "標準的な初期リソースとバランスの取れた熱・警告バランスです。" }, cr: 900, cry: 100, upkeep: 280, heatMult: 1.0, warnGain: 22 },
       high: { label: { ko: "상", en: "High", jp: "上" }, desc: { ko: "초기 여유 자원이 적고 열·경고 누적이 빠른 도전 난이도입니다.", en: "Tighter starting funds with faster heat buildup and warning accumulation.", jp: "初期資金が抑えられ、発熱や警告蓄積が速い挑戦難易度です。" }, cr: 700, cry: 70, upkeep: 360, heatMult: 1.22, warnGain: 30 }
     };
 
@@ -1610,6 +1609,8 @@
     let blastAnimProgress = 0;
     let blastAnimActive = false;
     let plantDamaged = false;
+    let operationExplosionLocked = false;
+    let previewRecoveryTimer = null;
 
     const t = () => I18N[state.lang] || I18N.ko;
     function getReactorType() { return REACTOR_TYPES.find((r) => r.id === state.reactorType) || REACTOR_TYPES[0]; }
@@ -1646,7 +1647,7 @@
     const Three3D = {
       ready: false,
       coreScene: null, coreCamera: null, coreRenderer: null, coreGroup: null, rodsGroup: null, coreSphere: null, coreMat: null, loopMat: null, coreDamagedRing: null,
-      aerialScene: null, aerialCamera: null, aerialRenderer: null, aerialGroup: null, blastMesh: null, shockMesh: null, domeMat: null, groundMat: null, scorchMesh: null, debrisGroup: null, damagedTown: [],
+      aerialScene: null, aerialCamera: null, aerialRenderer: null, aerialGroup: null, blastMesh: null, shockMesh: null, smrBodyMat: null, smrDomeMat: null, groundMat: null, scorchMesh: null, debrisGroup: null, damagedTown: [],
       init() {
         if (!window.THREE || this.ready) return;
         const coreBox = document.getElementById("three-core-container");
@@ -1654,7 +1655,6 @@
         if (!coreBox || !aerialBox) return;
 
         try {
-          // 1. Realistic Cartoon Reactor Plant (Pressure Vessel + Steam Gen Loop + Pressurizer + Rods)
           this.coreScene = new THREE.Scene();
           const cw = Math.max(280, coreBox.clientWidth || 420);
           const ch = Math.max(180, coreBox.clientHeight || 245);
@@ -1676,7 +1676,6 @@
 
           this.coreGroup = new THREE.Group();
 
-          // Concrete base & containment pedestal
           const basePad = new THREE.Mesh(
             new THREE.CylinderGeometry(1.55, 1.65, 0.24, 32),
             new THREE.MeshToonMaterial({ color: 0x94a3b8 })
@@ -1684,7 +1683,6 @@
           basePad.position.y = -1.42;
           this.coreGroup.add(basePad);
 
-          // Reactor pressure vessel (RPV)
           const vesselGeo = new THREE.CylinderGeometry(1.06, 1.06, 2.25, 32, 1, true);
           const vesselMat = new THREE.MeshToonMaterial({ color: 0x64748b, side: THREE.DoubleSide, transparent: true, opacity: 0.42 });
           this.coreGroup.add(new THREE.Mesh(vesselGeo, vesselMat));
@@ -1704,7 +1702,6 @@
           headMesh.position.y = 1.12;
           this.coreGroup.add(headMesh);
 
-          // Pressurizer on side
           const prz = new THREE.Mesh(
             new THREE.CylinderGeometry(0.24, 0.24, 1.25, 20),
             new THREE.MeshToonMaterial({ color: 0xfacc15 })
@@ -1717,7 +1714,6 @@
           przPipe.position.set(1.25, 0.25, 0);
           this.coreGroup.add(prz, przCap, przPipe);
 
-          // Primary/secondary cooling loop ring & risers
           this.loopMat = new THREE.MeshToonMaterial({ color: 0x38bdf8 });
           const coolRing = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.065, 12, 32), this.loopMat);
           coolRing.rotation.x = Math.PI / 2;
@@ -1730,13 +1726,11 @@
             this.coreGroup.add(riser);
           });
 
-          // Active reactor core
           this.coreMat = new THREE.MeshToonMaterial({ color: 0x38bdf8 });
           this.coreSphere = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.95, 24), this.coreMat);
           this.coreSphere.position.y = -0.25;
           this.coreGroup.add(this.coreSphere);
 
-          // Control rod drive shafts & clusters
           this.rodsGroup = new THREE.Group();
           const rodMat = new THREE.MeshToonMaterial({ color: 0xf8fafc });
           const collarMat = new THREE.MeshToonMaterial({ color: 0x334155 });
@@ -1749,7 +1743,6 @@
           });
           this.coreGroup.add(this.rodsGroup);
 
-          // Crack/damage ring visible on explosion
           this.coreDamagedRing = new THREE.Mesh(
             new THREE.TorusGeometry(1.12, 0.09, 10, 24),
             new THREE.MeshBasicMaterial({ color: 0xff4500, visible: false })
@@ -1759,7 +1752,6 @@
 
           this.coreScene.add(this.coreGroup);
 
-          // 2. Cartoon 3D Aerial View (Terrain, Hills, River, Detailed Town, Pylons & Power Lines)
           this.aerialScene = new THREE.Scene();
           const aw = Math.max(280, aerialBox.clientWidth || 440);
           const ah = Math.max(180, aerialBox.clientHeight || 255);
@@ -1784,7 +1776,6 @@
           groundMesh.position.y = -0.14;
           this.aerialGroup.add(groundMesh);
 
-          // Cartoon hills around perimeter
           const hillMat = new THREE.MeshToonMaterial({ color: 0x22c55e });
           [[-3.6, -2.2, 0.95, 0.65], [-3.2, 2.3, 0.85, 0.55], [1.4, -2.5, 0.9, 0.6]].forEach(([hx, hz, hr, hh]) => {
             const hill = new THREE.Mesh(new THREE.ConeGeometry(hr, hh, 7), hillMat);
@@ -1792,7 +1783,6 @@
             this.aerialGroup.add(hill);
           });
 
-          // River
           const riverMesh = new THREE.Mesh(
             new THREE.BoxGeometry(1.15, 0.3, 6.62),
             new THREE.MeshToonMaterial({ color: 0x38bdf8 })
@@ -1800,7 +1790,6 @@
           riverMesh.position.set(2.55, -0.12, 0);
           this.aerialGroup.add(riverMesh);
 
-          // Detailed town houses with pitched roofs
           this.damagedTown = [];
           const wallMat = new THREE.MeshToonMaterial({ color: 0xfef9c3 });
           const roofColors = [0xf87171, 0xfbbf24, 0x60a5fa, 0xfb923c];
@@ -1823,11 +1812,37 @@
             this.damagedTown.push(house);
           });
 
-          // Reactor dome + turbine hall
-          this.domeMat = new THREE.MeshToonMaterial({ color: 0x38bdf8 });
-          const domeMesh = new THREE.Mesh(new THREE.SphereGeometry(0.86, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), this.domeMat);
-          domeMesh.position.set(0.65, 0, 0.2);
-          this.aerialGroup.add(domeMesh);
+          // SMR Containment Module Assembly (skirt + cylindrical containment hull + dome top + vent cap)
+          const smrModule = new THREE.Group();
+          const skirtMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.82, 0.9, 0.14, 24),
+            new THREE.MeshToonMaterial({ color: 0x94a3b8 })
+          );
+          skirtMesh.position.y = 0.07;
+
+          this.smrBodyMat = new THREE.MeshToonMaterial({ color: 0xe2e8f0 });
+          const hullMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.68, 0.68, 0.66, 24),
+            this.smrBodyMat
+          );
+          hullMesh.position.y = 0.47;
+
+          this.smrDomeMat = new THREE.MeshToonMaterial({ color: 0x38bdf8 });
+          const domeTop = new THREE.Mesh(
+            new THREE.SphereGeometry(0.68, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+            this.smrDomeMat
+          );
+          domeTop.position.y = 0.8;
+
+          const topCap = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.22, 0.28, 0.18, 16),
+            new THREE.MeshToonMaterial({ color: 0xfacc15 })
+          );
+          topCap.position.y = 1.48;
+
+          smrModule.add(skirtMesh, hullMesh, domeTop, topCap);
+          smrModule.position.set(0.65, 0, 0.2);
+          this.aerialGroup.add(smrModule);
 
           const hallMesh = new THREE.Mesh(
             new THREE.BoxGeometry(1.32, 0.76, 1.02),
@@ -1836,7 +1851,6 @@
           hallMesh.position.set(-0.52, 0.38, 0.2);
           this.aerialGroup.add(hallMesh);
 
-          // Transmission pylons & power lines
           const pylonMat = new THREE.MeshToonMaterial({ color: 0xcbd5e1 });
           const wireMat = new THREE.LineBasicMaterial({ color: 0xfef08a });
           const towers = [[-0.5, -1.8], [0.9, -1.8], [2.3, -1.8], [3.5, -1.8]];
@@ -1851,7 +1865,6 @@
           });
           this.aerialGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(wirePts), wireMat));
 
-          // Scorch mark & debris group for explosion damage
           this.scorchMesh = new THREE.Mesh(
             new THREE.CircleGeometry(1.95, 28),
             new THREE.MeshBasicMaterial({ color: 0x1e1b18, transparent: true, opacity: 0 })
@@ -1872,7 +1885,6 @@
           }
           this.aerialGroup.add(this.debrisGroup);
 
-          // Blast fireball & shockwave ring
           this.blastMesh = new THREE.Mesh(
             new THREE.SphereGeometry(0.75, 20, 20),
             new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0 })
@@ -1917,6 +1929,7 @@
         if (!this.ready) return;
         if (this.scorchMesh) this.scorchMesh.material.opacity = damaged ? 0.78 : 0;
         if (this.groundMat) this.groundMat.color.set(damaged ? 0x78716c : 0x4ade80);
+        if (this.smrBodyMat) this.smrBodyMat.color.set(damaged ? 0x57534e : 0xe2e8f0);
         if (this.coreDamagedRing) this.coreDamagedRing.visible = damaged;
         if (this.debrisGroup) {
           this.debrisGroup.children.forEach((c) => { c.visible = damaged; });
@@ -1925,6 +1938,14 @@
           h.rotation.z = damaged ? (idx % 2 === 0 ? 0.14 : -0.12) : 0;
           h.position.y = damaged ? -0.05 : 0;
         });
+        if (!damaged && this.blastMesh && this.shockMesh) {
+          blastAnimActive = false;
+          blastAnimProgress = 0;
+          this.blastMesh.scale.setScalar(1);
+          this.blastMesh.material.opacity = 0;
+          this.shockMesh.scale.setScalar(1);
+          this.shockMesh.material.opacity = 0;
+        }
       },
       updateVisuals() {
         if (!this.ready) return;
@@ -1942,7 +1963,7 @@
         this.rodsGroup.position.y = -(state.rodPct / 100) * 0.45;
 
         const warnColor = plantDamaged ? "#ef4444" : (state.warnPct >= 65 ? "#fb7185" : state.warnPct >= 30 ? "#facc15" : "#38bdf8");
-        this.domeMat.color.set(warnColor);
+        if (this.smrDomeMat) this.smrDomeMat.color.set(warnColor);
       },
       startLoop() {
         const tick = () => {
@@ -2214,12 +2235,14 @@
         skinIdx: state.skinIdx, unlockedSkins: [...state.unlockedSkins], claimedQuests: [...state.claimedQuests],
         level: state.level, seconds: state.seconds, tenMinCount: state.tenMinCount,
         got45Reward: state.got45Reward, hiddenDone: state.hiddenDone, logs: [...state.logs],
+        operationExplosionLocked,
         logoDataUrl: pad.toDataURL("image/png"), savedAt: new Date().toLocaleString()
       };
     }
 
     function restoreSnapshot(snap) {
       if (!snap) return;
+      if (previewRecoveryTimer) { clearTimeout(previewRecoveryTimer); previewRecoveryTimer = null; }
       Object.assign(state, {
         lang: snap.lang || state.lang, company: snap.company || "",
         reactorType: snap.reactorType || "pwr_smr",
@@ -2240,7 +2263,8 @@
         got45Reward: Boolean(snap.got45Reward), hiddenDone: Boolean(snap.hiddenDone),
         logs: Array.isArray(snap.logs) ? [...snap.logs] : []
       });
-      Three3D.applyTerrainDamage((snap.warnPct || 0) >= 100);
+      operationExplosionLocked = Boolean(snap.operationExplosionLocked) || (snap.warnPct || 0) >= 100;
+      Three3D.applyTerrainDamage(operationExplosionLocked);
       document.getElementById("company-input").value = state.company;
       document.getElementById("rng-out").value = state.outPct;
       document.getElementById("rng-cool").value = state.coolPct;
@@ -2430,7 +2454,7 @@
       const site = SITES.find((s) => s.id === siteId) || SITES[0];
       if (!tip || !site) return;
       tip.innerHTML = `
-        <div style="font-weight:900; color:#7dd3fc; margin-bottom:2px;">${site.name[state.lang]}</div>
+        <div style="font-weight:800; color:#7dd3fc; margin-bottom:2px;">${site.name[state.lang]}</div>
         <div class="muted" style="font-size:0.76rem;">${site.climate[state.lang]}</div>
         <div style="font-size:0.76rem; margin-top:3px;">${site.note[state.lang]} · <strong>${site.recReactor}</strong></div>`;
     }
@@ -2588,9 +2612,12 @@
       const badge = document.getElementById("aerial-status-badge");
       const summary = document.getElementById("aerial-summary-txt");
       if (!badge || !summary) return;
-      if (warn >= 100 || plantDamaged) {
+      if (operationExplosionLocked || warn >= 100) {
         badge.textContent = c.aerialBadgeBlast; badge.style.color = "#fecdd3";
         summary.textContent = c.aerialSumBlast;
+      } else if (plantDamaged) {
+        badge.textContent = c.aerialBadgeBlast; badge.style.color = "#fde047";
+        summary.textContent = c.aerialSumBlastPreview;
       } else if (warn >= 65) {
         badge.textContent = c.aerialBadgeDanger(warn); badge.style.color = "#fecdd3";
         summary.textContent = c.aerialSumDanger(warn);
@@ -2603,7 +2630,15 @@
       }
     }
 
-    function triggerMapExplosion() {
+    function triggerMapExplosion(fromOperation = false) {
+      if (fromOperation) {
+        operationExplosionLocked = true;
+        if (previewRecoveryTimer) {
+          clearTimeout(previewRecoveryTimer);
+          previewRecoveryTimer = null;
+        }
+      }
+
       const coreBox = document.getElementById("three-core-container");
       const aerialBox = document.getElementById("three-aerial-container");
       if (coreBox) {
@@ -2622,9 +2657,23 @@
       blastAnimProgress = 0;
       blastAnimActive = true;
       AudioEngine.playExplosion();
+
+      if (!fromOperation && !operationExplosionLocked) {
+        if (previewRecoveryTimer) clearTimeout(previewRecoveryTimer);
+        previewRecoveryTimer = setTimeout(() => {
+          previewRecoveryTimer = null;
+          if (!operationExplosionLocked) {
+            Three3D.applyTerrainDamage(false);
+            Three3D.updateVisuals();
+            syncAerialView();
+          }
+        }, 5000);
+      }
     }
 
     function repairPlantDamage() {
+      if (previewRecoveryTimer) { clearTimeout(previewRecoveryTimer); previewRecoveryTimer = null; }
+      operationExplosionLocked = false;
       Three3D.applyTerrainDamage(false);
       state.warnPct = 35; state.temp = 350; state.rodPct = 80; state.coolPct = 95;
       document.getElementById("rng-rod").value = 80; document.getElementById("rng-cool").value = 95;
@@ -2782,10 +2831,9 @@
         state.warnPct = 100;
         switchToAerialTab();
         syncHud();
-        triggerMapExplosion();
+        triggerMapExplosion(true);
         setTimeout(() => showModal(c.aerialBadgeBlast, c.aerialSumBlast, [
-          { label: c.resetWarnBtn, kind: "primary", action: repairPlantDamage },
-          { label: c.home, action: () => gotoScreen("main-screen") }
+          { label: c.home, kind: "primary", action: () => gotoScreen("main-screen") }
         ]), 1800);
         return;
       }
@@ -2970,12 +3018,14 @@
     document.getElementById("aerial-cool-btn").addEventListener("click", () => {
       if (state.cr < 180) return;
       state.cr -= 180; state.warnPct = Math.max(0, state.warnPct - 15); state.temp = Math.max(270, state.temp - 20);
-      if (state.warnPct < 100 && plantDamaged) Three3D.applyTerrainDamage(false);
+      if (!operationExplosionLocked && state.warnPct < 100 && plantDamaged) Three3D.applyTerrainDamage(false);
       syncHud();
     });
-    document.getElementById("aerial-test-blast-btn").addEventListener("click", triggerMapExplosion);
+    document.getElementById("aerial-test-blast-btn").addEventListener("click", () => triggerMapExplosion(false));
 
     document.getElementById("start-btn").addEventListener("click", () => {
+      if (previewRecoveryTimer) { clearTimeout(previewRecoveryTimer); previewRecoveryTimer = null; }
+      operationExplosionLocked = false;
       state.company = document.getElementById("company-input").value.trim();
       const cfg = DIFF_CONFIG[state.difficulty];
       Object.assign(state, {
@@ -3006,7 +3056,7 @@
       if (state.cr >= cost) { state.cr -= cost; state.welfareDone = true; state.favor = Math.min(100, state.favor + 10); pushLog(t().logWelfareAction(cost)); syncHud(); }
     });
     document.getElementById("policy-grid-btn").addEventListener("click", () => { if (state.cr >= 250) { state.cr -= 250; state.gridBonusPct += 12; state.favor = Math.max(0, state.favor - 6); syncHud(); } });
-    document.getElementById("cool-warn-btn").addEventListener("click", () => { if (state.cr >= 180) { state.cr -= 180; state.warnPct = Math.max(0, state.warnPct - 15); state.temp = Math.max(270, state.temp - 20); if (state.warnPct < 100 && plantDamaged) Three3D.applyTerrainDamage(false); syncHud(); } });
+    document.getElementById("cool-warn-btn").addEventListener("click", () => { if (state.cr >= 180) { state.cr -= 180; state.warnPct = Math.max(0, state.warnPct - 15); state.temp = Math.max(270, state.temp - 20); if (!operationExplosionLocked && state.warnPct < 100 && plantDamaged) Three3D.applyTerrainDamage(false); syncHud(); } });
     document.getElementById("upgrade-btn").addEventListener("click", () => { if (state.cr >= 300) { state.cr -= 300; state.level += 1; syncHud(); } });
 
     document.getElementById("dilemma-btn").addEventListener("click", () => {
