@@ -8,17 +8,17 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
     :root {
-      --bg-0: #050c15;
-      --bg-1: #0b1828;
-      --card: rgba(13, 29, 48, 0.92);
-      --card-hi: rgba(22, 49, 79, 0.96);
-      --ink: #f2f8ff;
-      --muted: #8fb0d2;
-      --cyan: #22d3ee;
-      --mint: #34d399;
-      --gold: #fbbf24;
+      --bg-0: #1b2838;
+      --bg-1: #273c54;
+      --card: rgba(25, 42, 62, 0.94);
+      --card-hi: rgba(36, 61, 89, 0.98);
+      --ink: #f8fafc;
+      --muted: #b8cde0;
+      --cyan: #38bdf8;
+      --mint: #4ade80;
+      --gold: #facc15;
       --rose: #fb7185;
-      --line: rgba(143, 176, 210, 0.22);
+      --line: #0c141d;
       --radius: 18px;
     }
 
@@ -29,9 +29,9 @@
       padding: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 14% 10%, rgba(34, 211, 238, 0.14), transparent 36%),
-        radial-gradient(circle at 86% 14%, rgba(52, 211, 153, 0.12), transparent 38%),
-        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+        radial-gradient(circle at 15% 12%, rgba(250, 204, 21, 0.22), transparent 34%),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.22), transparent 38%),
+        linear-gradient(180deg, #355273 0%, #203247 52%, #15202e 100%);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Hiragino Kaku Gothic ProN", sans-serif;
     }
@@ -55,12 +55,13 @@
       gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(34, 211, 238, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.42);
-      color: var(--cyan);
-      font-weight: 800;
+      background: #0ea5e9;
+      border: 2px solid var(--line);
+      color: #ffffff;
+      font-weight: 900;
       font-size: 0.82rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
+      box-shadow: 0 3px 0 var(--line);
     }
 
     .title-hero {
@@ -68,26 +69,27 @@
       font-size: clamp(2.1rem, 5.4vw, 3.4rem);
       font-weight: 900;
       letter-spacing: -0.025em;
-      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      -webkit-text-stroke: 1.5px var(--line);
+      text-shadow: 0 5px 0 var(--line);
     }
 
     .cartoon-loader {
       width: 132px;
       height: 132px;
       border-radius: 32px;
-      background: linear-gradient(155deg, #17385c, #091727);
-      border: 2px solid var(--line);
+      background: linear-gradient(155deg, #2d537a, #16283b);
+      border: 3px solid var(--line);
       position: relative;
       display: grid;
       place-items: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 6px 0 var(--line);
     }
 
     .orbit {
       position: absolute;
       inset: 14px;
       border-radius: 50%;
-      border: 3px dashed rgba(34, 211, 238, 0.65);
+      border: 3px dashed #7dd3fc;
       animation: spin3d 4.2s linear infinite;
     }
 
@@ -95,8 +97,9 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%, #ffffff 0%, #67e8f9 36%, #0369a1 76%, #082f49 100%);
-      box-shadow: 0 0 28px rgba(34, 211, 238, 0.9), inset -6px -8px 14px rgba(2, 12, 27, 0.65);
+      background: radial-gradient(circle at 30% 28%, #ffffff 0%, #67e8f9 38%, #0284c7 80%, #0c4a6e 100%);
+      border: 2px solid var(--line);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
       animation: pulse3d 1.45s ease-in-out infinite;
     }
 
@@ -108,17 +111,17 @@
 
     .meter {
       width: min(380px, 88vw);
-      height: 12px;
+      height: 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--line);
+      background: #101b27;
+      border: 2px solid var(--line);
       overflow: hidden;
     }
 
     .meter-fill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
       transition: width 0.16s ease;
     }
 
@@ -132,42 +135,40 @@
       justify-content: space-between;
       gap: 12px;
       padding: 13px 20px;
-      background: rgba(5, 12, 21, 0.86);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      background: rgba(21, 35, 52, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--line);
     }
 
     .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .btn {
-      border: 1px solid var(--line);
-      background: var(--card);
+      border: 2px solid var(--line);
+      background: #223852;
       border-radius: 11px;
-      padding: 9px 14px;
+      padding: 8px 14px;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 3px 0 var(--line);
+      transition: transform 0.1s ease, background 0.15s ease;
     }
-    .btn:hover:not(:disabled) {
-      background: var(--card-hi);
-      border-color: rgba(34, 211, 238, 0.45);
-    }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:hover:not(:disabled) { background: #2d4a6b; }
+    .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn.primary { background: linear-gradient(135deg, var(--cyan), var(--mint)); color: #04131e; border: none; }
-    .btn.warn { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.48); color: #fde68a; }
-    .btn.danger { background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.5); color: #fecdd3; }
-    .btn.active { background: rgba(34, 211, 238, 0.22); border-color: var(--cyan); color: #cffafe; }
+    .btn.primary { background: linear-gradient(135deg, #38bdf8, #4ade80); color: #081826; }
+    .btn.warn { background: #eab308; color: #1a1402; }
+    .btn.danger { background: #f43f5e; color: #ffffff; }
+    .btn.active { background: #0284c7; color: #ffffff; }
 
     .shell { width: min(1280px, 100%); margin: 0 auto; padding: 20px; display: grid; gap: 18px; }
 
     .panel {
       background: var(--card);
-      border: 1px solid var(--line);
+      border: 3px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 0 var(--line);
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
@@ -178,19 +179,20 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 11px;
-      border: 1px solid var(--line);
-      background: #071525;
+      border: 2px solid var(--line);
+      background: #101d2c;
       font-size: 0.95rem;
     }
 
     .world-wrap {
       position: relative;
-      background: radial-gradient(circle at 50% 42%, #0e2e4d 0%, #061628 68%, #040d18 100%);
-      border: 1px solid var(--line);
+      background: radial-gradient(circle at 50% 42%, #25638f 0%, #143652 68%, #0d2236 100%);
+      border: 3px solid var(--line);
       border-radius: 16px;
       padding: 10px;
       overflow: hidden;
       margin-bottom: 12px;
+      box-shadow: 0 5px 0 var(--line);
     }
 
     .world-toolbar {
@@ -208,29 +210,28 @@
       display: block;
       transform-origin: center center;
       transition: transform 0.22s ease;
-      filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.5));
     }
-    .bathymetry { fill: none; stroke: rgba(56, 189, 248, 0.11); stroke-width: 1.2; }
-    .landmass { fill: #1d4469; stroke: #5592c8; stroke-width: 1.3; stroke-linejoin: round; }
-    .island-mass { fill: #24527d; stroke: #67a3d9; stroke-width: 1.1; stroke-linejoin: round; }
-    .mountain-shade { fill: rgba(148, 163, 184, 0.16); stroke: rgba(226, 232, 240, 0.22); stroke-width: 0.8; }
-    .coast-detail { fill: none; stroke: rgba(103, 232, 249, 0.26); stroke-width: 0.85; }
-    .grid-line-arc { fill: none; stroke: rgba(34, 211, 238, 0.24); stroke-width: 1.05; stroke-dasharray: 5 4; }
-    .graticule { stroke: rgba(143, 176, 210, 0.14); stroke-width: 0.7; stroke-dasharray: 3 3; }
-    .equator-line { stroke: rgba(34, 211, 238, 0.28); stroke-width: 0.95; }
+    .bathymetry { fill: none; stroke: rgba(186, 230, 253, 0.22); stroke-width: 1.4; }
+    .landmass { fill: #4ade80; stroke: #0c141d; stroke-width: 2; stroke-linejoin: round; }
+    .island-mass { fill: #86efac; stroke: #0c141d; stroke-width: 1.8; stroke-linejoin: round; }
+    .mountain-shade { fill: #eab308; stroke: #0c141d; stroke-width: 1.4; }
+    .coast-detail { fill: none; stroke: rgba(12, 20, 29, 0.35); stroke-width: 1.2; }
+    .grid-line-arc { fill: none; stroke: #fef08a; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .graticule { stroke: rgba(255, 255, 255, 0.16); stroke-width: 0.9; stroke-dasharray: 3 3; }
+    .equator-line { stroke: #7dd3fc; stroke-width: 1.4; }
 
     .map-pin { cursor: pointer; }
-    .map-pin circle.pin-ring { fill: rgba(34, 211, 238, 0.16); stroke: rgba(34, 211, 238, 0.6); stroke-width: 1.2; }
-    .map-pin circle.pin-dot { fill: #22d3ee; stroke: #ffffff; stroke-width: 2; }
-    .map-pin.selected circle.pin-ring { fill: rgba(251, 191, 36, 0.25); stroke: #fbbf24; r: 13; }
-    .map-pin.selected circle.pin-dot { fill: #fbbf24; r: 7.5; }
+    .map-pin circle.pin-ring { fill: rgba(255, 255, 255, 0.25); stroke: #0c141d; stroke-width: 1.8; }
+    .map-pin circle.pin-dot { fill: #38bdf8; stroke: #0c141d; stroke-width: 2; }
+    .map-pin.selected circle.pin-ring { fill: rgba(250, 204, 21, 0.45); stroke: #0c141d; r: 13; }
+    .map-pin.selected circle.pin-dot { fill: #facc15; r: 7.5; }
     .map-pin text {
       font-size: 9.5px;
-      font-weight: 800;
-      fill: #f2f8ff;
+      font-weight: 900;
+      fill: #ffffff;
       paint-order: stroke;
-      stroke: #050c15;
-      stroke-width: 2.8px;
+      stroke: #0c141d;
+      stroke-width: 3px;
       stroke-linejoin: round;
     }
 
@@ -238,59 +239,66 @@
       position: absolute;
       right: 16px;
       bottom: 16px;
-      background: rgba(5, 14, 26, 0.92);
-      border: 1px solid rgba(34, 211, 238, 0.42);
+      background: #132233;
+      border: 2px solid var(--line);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 0.8rem;
       max-width: 270px;
       pointer-events: none;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 4px 0 var(--line);
     }
 
     .site-card, .reactor-card {
       text-align: left;
       padding: 12px;
       border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(7, 17, 30, 0.85);
+      border: 2px solid var(--line);
+      background: #17293d;
       cursor: pointer;
-      transition: all 0.15s ease;
+      box-shadow: 0 3px 0 var(--line);
+      transition: all 0.14s ease;
     }
     .site-card:hover, .site-card.selected,
     .reactor-card:hover, .reactor-card.selected {
-      border-color: var(--cyan);
-      background: rgba(34, 211, 238, 0.12);
+      border-color: #facc15;
+      background: #234263;
       transform: translateY(-2px);
     }
 
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-    .kpi { background: rgba(7, 17, 30, 0.82); border: 1px solid var(--line); border-radius: 13px; padding: 12px; }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); }
-    .kpi-val { font-size: 1.22rem; font-weight: 800; margin-top: 4px; }
+    .kpi {
+      background: #17293d;
+      border: 2px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      box-shadow: 0 3px 0 var(--line);
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.22rem; font-weight: 900; margin-top: 4px; }
 
-    .warn-bar-wrap { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 8px; }
-    .warn-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--gold), var(--rose)); transition: width 0.25s ease; }
+    .warn-bar-wrap { height: 10px; border-radius: 999px; background: #0e1925; border: 1.5px solid var(--line); overflow: hidden; margin-top: 8px; }
+    .warn-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4ade80, #facc15, #fb7185); transition: width 0.25s ease; }
 
     .three-stage {
       width: 100%;
       height: 245px;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(103, 232, 249, 0.28);
-      background: radial-gradient(circle at 50% 25%, #112d4e 0%, #050f1b 100%);
+      border: 3px solid var(--line);
+      background: linear-gradient(180deg, #3b82b8 0%, #1d3c59 100%);
       position: relative;
       user-select: none;
       touch-action: none;
       cursor: grab;
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 0 var(--line);
     }
     .three-stage.dragging { cursor: grabbing; }
-    .three-stage.shake, .three-aerial.map-tremor { animation: subtleTremor 0.3s ease-in-out 5; }
+    .three-stage.shake, .three-aerial.map-tremor { animation: subtleTremor 0.28s ease-in-out 6; }
     @keyframes subtleTremor {
       0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-2px, 1.5px); }
-      75% { transform: translate(2px, -1.5px); }
+      25% { transform: translate(-3px, 2px); }
+      75% { transform: translate(3px, -2px); }
     }
 
     .three-aerial {
@@ -298,13 +306,13 @@
       height: 255px;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      background: radial-gradient(circle at 50% 35%, #133147 0%, #091622 100%);
+      border: 3px solid var(--line);
+      background: linear-gradient(180deg, #56b4e9 0%, #245b7d 100%);
       position: relative;
       user-select: none;
       touch-action: none;
       cursor: grab;
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55), 0 16px 32px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 4px 0 var(--line);
     }
     .three-aerial.dragging { cursor: grabbing; }
 
@@ -314,13 +322,13 @@
       top: 10px;
       pointer-events: none;
       z-index: 2;
-      background: rgba(5, 14, 26, 0.76);
-      border: 1px solid rgba(103, 232, 249, 0.32);
+      background: #101d2c;
+      border: 2px solid var(--line);
       border-radius: 8px;
       padding: 4px 8px;
       font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--cyan);
+      font-weight: 900;
+      color: #7dd3fc;
     }
 
     .drag-hint {
@@ -335,52 +343,52 @@
 
     .slider-block { margin-bottom: 14px; }
     .slider-top { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
-    input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+    input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
 
-    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; border-bottom: 2px solid var(--line); padding-bottom: 10px; }
 
     .log-list { max-height: 205px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; font-size: 0.86rem; }
-    .log-entry { padding: 8px 11px; border-radius: 9px; background: rgba(7, 17, 30, 0.78); border-left: 3px solid var(--cyan); }
+    .log-entry { padding: 8px 11px; border-radius: 9px; background: #142436; border: 1.5px solid var(--line); border-left: 4px solid #38bdf8; }
 
-    .sub-box { padding: 11px 12px; border-radius: 12px; background: rgba(7, 17, 30, 0.78); border: 1px solid var(--line); margin-bottom: 10px; }
+    .sub-box { padding: 11px 12px; border-radius: 12px; background: #142436; border: 2px solid var(--line); margin-bottom: 10px; }
 
-    .note-card { padding: 12px 14px; border-radius: 12px; background: rgba(7, 17, 30, 0.78); border: 1px solid var(--line); }
+    .note-card { padding: 12px 14px; border-radius: 12px; background: #142436; border: 2px solid var(--line); }
     .note-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     .note-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
 
-    .logo-pad { width: 100%; max-width: 380px; height: 176px; border-radius: 14px; background: #071423; border: 1px solid var(--line); touch-action: none; }
-    .mini-logo-square { width: 180px; height: 180px; aspect-ratio: 1 / 1; border-radius: 14px; background: #071423; border: 1px solid var(--line); display: block; }
+    .logo-pad { width: 100%; max-width: 380px; height: 176px; border-radius: 14px; background: #101d2c; border: 2px solid var(--line); touch-action: none; }
+    .mini-logo-square { width: 180px; height: 180px; aspect-ratio: 1 / 1; border-radius: 14px; background: #101d2c; border: 2px solid var(--line); display: block; }
 
     .profile-avatar {
       width: 68px;
       height: 68px;
       border-radius: 18px;
       object-fit: cover;
-      border: 2px solid rgba(34, 211, 238, 0.45);
-      background: #071525;
+      border: 2px solid var(--line);
+      background: #101d2c;
       display: grid;
       place-items: center;
       font-size: 1.6rem;
       flex-shrink: 0;
     }
 
-    .swatch { width: 26px; height: 26px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.25); cursor: pointer; padding: 0; transition: transform 0.12s ease, border-color 0.12s ease; }
-    .swatch.active { border-color: #ffffff; transform: scale(1.14); box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.65); }
+    .swatch { width: 26px; height: 26px; border-radius: 999px; border: 2px solid var(--line); cursor: pointer; padding: 0; transition: transform 0.12s ease; }
+    .swatch.active { transform: scale(1.15); box-shadow: 0 0 0 2px #ffffff; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(3, 8, 15, 0.78); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(8, 15, 24, 0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
     .modal-bg.open { display: flex; }
-    .modal-box { width: min(560px, 100%); background: var(--bg-1); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); max-height: 90vh; overflow-y: auto; }
+    .modal-box { width: min(560px, 100%); background: #1c2f45; border: 3px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 14px; box-shadow: 0 8px 0 var(--line); max-height: 90vh; overflow-y: auto; }
 
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .muted { color: var(--muted); font-size: 0.88rem; }
-    .tag { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(255, 255, 255, 0.08); }
+    .tag { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #101d2c; border: 1.5px solid var(--line); }
   </style>
 </head>
 <body>
 
   <!-- 1. LOADING SCREEN -->
   <section id="loading-screen" class="screen active">
-    <div class="badge">SMR SIM · v1.8 THREE.JS</div>
+    <div class="badge">SMR SIM · 1.8 CARTOON 3D</div>
     <h1 class="title-hero" data-i18n="appTitle">나도 SMR 관리자!</h1>
     <div class="cartoon-loader">
       <div class="orbit"></div>
@@ -397,10 +405,10 @@
   <section id="main-screen" class="screen">
     <header class="topbar">
       <div class="brand-group">
-        <span class="badge">SMR SIM · v1.8 THREE.JS</span>
+        <span class="badge">SMR SIM · 1.8</span>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
         <span id="main-user-badge" class="tag">프로필: 게스트</span>
-        <span id="main-title-badge" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
+        <span id="main-title-badge" class="tag" style="color:#fde047;">칭호: 신입 SMR 관리자</span>
       </div>
       <div class="row">
         <button id="main-profile-btn" class="btn" data-i18n="profileBtn">프로필 설정</button>
@@ -573,7 +581,7 @@
         </div>
         <div class="row">
           <label for="yr-input" class="muted" data-i18n="customYr">직접 입력 (5~100년):</label>
-          <input id="yr-input" type="number" min="5" max="100" value="10" style="width:92px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#071525;" />
+          <input id="yr-input" type="number" min="5" max="100" value="10" style="width:92px; padding:8px 10px; border-radius:10px; border:2px solid var(--line); background:#101d2c;" />
           <span class="muted" data-i18n="startYr">2026년 시작</span>
         </div>
 
@@ -623,9 +631,9 @@
       <div class="brand-group">
         <button id="home-btn" class="btn" data-i18n="home">홈</button>
         <strong data-i18n="appTitle">나도 SMR 관리자!</strong>
-        <span class="badge">v1.8 THREE.JS</span>
+        <span class="badge">1.8</span>
         <span id="hud-user" class="tag">프로필: 게스트</span>
-        <span id="hud-title" class="tag" style="color:#fde68a;">칭호: 신입 SMR 관리자</span>
+        <span id="hud-title" class="tag" style="color:#fde047;">칭호: 신입 SMR 관리자</span>
         <span id="hud-company" class="tag">SMR 기업</span>
         <span id="hud-reactor" class="tag">경수형 SMR</span>
         <span id="hud-diff" class="tag">난이도: 중</span>
@@ -658,7 +666,7 @@
       <div class="grid-2">
         <div class="panel">
           <div id="three-core-container" class="three-stage">
-            <div id="reactor-3d-label" class="three-overlay-tag">PWR-SMR · THREE.JS 3D</div>
+            <div id="reactor-3d-label" class="three-overlay-tag">PWR-SMR · 1.8</div>
           </div>
 
           <div class="drag-hint">
@@ -741,13 +749,13 @@
             <div class="row" style="justify-content:space-between; margin-bottom:10px;">
               <div>
                 <h3 data-i18n="aerialHeading" style="margin:0;">3D 상공 조감 뷰 &amp; 재난·폭발 모니터</h3>
-                <div data-i18n="aerialSub" class="muted" style="font-size:0.8rem;">드래그하여 Three.js 3D 부지·마을·송전선 시점 회전</div>
+                <div data-i18n="aerialSub" class="muted" style="font-size:0.8rem;">드래그하여 3D 지형·마을·송전선 시점 회전</div>
               </div>
               <span id="aerial-status-badge" class="tag"></span>
             </div>
 
             <div id="three-aerial-container" class="three-aerial" style="margin-bottom:10px;">
-              <div class="three-overlay-tag">AERIAL · THREE.JS 3D</div>
+              <div class="three-overlay-tag">AERIAL · 1.8</div>
             </div>
 
             <div class="drag-hint" style="margin-bottom:10px;">
@@ -778,7 +786,7 @@
                 <div id="profile-avatar-view" class="profile-avatar">⚛️</div>
                 <div style="flex:1; min-width:200px;">
                   <div id="sim-user-info" class="muted" style="margin-bottom:6px;"></div>
-                  <div id="profile-title-info" class="muted" style="margin-bottom:8px; color:#fde68a;"></div>
+                  <div id="profile-title-info" class="muted" style="margin-bottom:8px; color:#fde047;"></div>
                   <div class="row" style="margin-bottom:6px;">
                     <button type="button" class="btn avatar-preset-btn" data-avatar="⚛️">⚛️</button>
                     <button type="button" class="btn avatar-preset-btn" data-avatar="🛡️">🛡️</button>
@@ -868,7 +876,7 @@
   <script>
     const UPDATE_NOTES = [
       {
-        version: "v1.8",
+        version: "1.8",
         date: "2026-12-30",
         tag: { ko: "Three.js·10개 부지", en: "Three.js & 10 Sites", jp: "Three.js・10サイト" },
         title: {
@@ -892,7 +900,7 @@
         }
       },
       {
-        version: "v1.7",
+        version: "1.7",
         date: "2026-12-30",
         tag: { ko: "3D·원전 확장", en: "3D & Reactors", jp: "3D・原子炉拡張" },
         title: {
@@ -916,7 +924,7 @@
         }
       },
       {
-        version: "v1.6",
+        version: "1.6",
         date: "2026-12-30",
         tag: { ko: "3D 업데이트", en: "3D Update", jp: "3Dアップデート" },
         title: {
@@ -940,7 +948,7 @@
         }
       },
       {
-        version: "v1.5",
+        version: "1.5",
         date: "2026-12-29",
         tag: { ko: "업데이트", en: "Update", jp: "アップデート" },
         title: {
@@ -961,7 +969,7 @@
         }
       },
       {
-        version: "v1.4",
+        version: "1.4",
         date: "2026-12-29",
         tag: { ko: "신규 기능", en: "New Features", jp: "新機能" },
         title: {
@@ -985,7 +993,7 @@
         }
       },
       {
-        version: "v1.3",
+        version: "1.3",
         date: "2026-12-29",
         tag: { ko: "밸런스·편의", en: "Balance & UX", jp: "バランス・改善" },
         title: {
@@ -1066,8 +1074,8 @@
         logoGuide: "여백에서 시작합니다. 색상·굵기를 고르고 그리거나 지우개로 부분 수정하세요.",
         rulesHeading: "운영 핵심 규칙",
         rules: [
-          "Three.js 실제 3D 메시로 구현된 원전 코어와 상공 부지를 마우스·터치 드래그로 회전할 수 있습니다.",
-          "세계지도에서 10개 권역 핀을 클릭하거나 마우스를 올려 냉각·발전 특성과 추천 원자로를 확인하세요.",
+          "카툰 3D로 구현된 실제 원전 설비와 상공 지형·마을·송전선을 마우스·터치 드래그로 회전할 수 있습니다.",
+          "폭발 시 원전 격납·증기 계통이 파손되며 주변 지형과 마을에 그을음·파편 피해가 발생합니다.",
           "경수형 SMR·HTGR·MSR·SFR 4종 원전 타입마다 발전량·열·경고·주민 호감 특성이 다릅니다.",
           "주민 호감이 65%에서 시작하며, 연간 지역 상생 사업을 미실시하면 호감이 떨어지고 10% 미만 시 파산합니다.",
           "체류 시간 10분(600초) 경과 시마다 +250 CR 보너스가 지급됩니다."
@@ -1088,8 +1096,8 @@
         out: "출력 설정 (%)",
         cool: "냉각 펌프 (%)",
         rod: "제어봉 삽입률 (%)",
-        dragCoreHint: "드래그하여 3D 원전 코어를 회전하세요",
-        dragAerialHint: "드래그하여 3D 상공 시점을 회전하세요",
+        dragCoreHint: "드래그하여 3D 원전 설비를 회전하세요",
+        dragAerialHint: "드래그하여 3D 상공 지형·마을·송전선을 회전하세요",
         reset3dBtn: "각도 리셋",
         tabCustom: "상점·스킨·정책",
         tabAerial: "3D 상공·재난",
@@ -1121,7 +1129,7 @@
         milestonePrefix: "마일스톤",
         logoPreviewHeading: "기업 로고 미리보기",
         aerialHeading: "3D 상공 조감 뷰 & 재난·폭발 모니터",
-        aerialSub: "드래그하여 Three.js 3D 부지·마을·송전선 시점 회전",
+        aerialSub: "드래그하여 3D 지형·마을·송전선 시점 회전",
         blastLabel: "폭발 100%",
         aerialControlTitle: "재난·경고 제어 (0~100% 범위, 안전 운전 시 감소)",
         aerialCoolBtn: "방열·감압 조치 (-180 CR, 경고 -15%)",
@@ -1130,7 +1138,7 @@
         aerialBadgeDanger: (w) => `경고 ${w}% · 위험`,
         aerialBadgeWarn: (w) => `경고 ${w}% · 주의`,
         aerialBadgeSafe: (w) => `경고 ${w}% · 안정`,
-        aerialSumBlast: "경고 100% 도달! 3D 부지에서 폭발 연출이 재생됩니다.",
+        aerialSumBlast: "경고 100% 도달! 원전이 폭발하며 주변 지형과 마을에 피해가 발생했습니다.",
         aerialSumDanger: (w) => `경고 ${w}% 위험 단계입니다. 온도와 출력을 낮추면 매년 경고가 감소하고, 방열 조치로 즉시 줄일 수 있습니다.`,
         aerialSumWarn: (w, f) => `경고 ${w}% 주의 단계 · 인근 마을 호감 ${f}% · 안정 운전 시 경고가 점차 낮아집니다.`,
         aerialSumSafe: (w, f) => `3D 상공 감시 정상 (경고 ${w}%, 주민 호감 ${f}%).`,
@@ -1178,7 +1186,7 @@
         profileModalBody: "프로필 ID와 아바타·사진을 꾸미고 현재 칭호를 확인할 수 있습니다.",
         bankruptTitle: "파산 발생!",
         bankruptBody: (favor) => `주민 호감도가 기준치 미만입니다 (${Math.round(favor)}%).`,
-        resetWarnBtn: "경고 초기화 (35%)",
+        resetWarnBtn: "설비 복구 & 경고 초기화 (35%)",
         completeTitle: "운영 기간 완료!",
         completeBody: (gwh, cr, titlePrefix, titleVal) => `누적 ${gwh.toLocaleString()} GWh · 잔액 ${Math.round(cr).toLocaleString()} CR · ${titlePrefix}: ${titleVal}`,
         plusFiveYears: "+5년 연장",
@@ -1231,8 +1239,8 @@
         logoGuide: "Starts blank. Pick color/width to draw or use Eraser for partial edits.",
         rulesHeading: "Core Rules",
         rules: [
-          "Rotate real Three.js 3D reactor core and aerial site meshes with pointer drag.",
-          "Hover or click any of the 10 map sites to inspect cooling, output, and recommended reactors.",
+          "Rotate cartoon 3D reactor structures and aerial terrain, towns, and power lines with drag.",
+          "Explosions damage the reactor unit and leave scorch craters and debris across nearby terrain and towns.",
           "PWR-SMR, HTGR, MSR, and SFR each bring distinct generation, heat, warning, and favor traits.",
           "Favor starts at 65%; skipping Community Program lowers favor each year, and below 10% causes bankruptcy.",
           "Every 10 minutes (600s) spent playing grants a +250 CR bonus."
@@ -1253,8 +1261,8 @@
         out: "Output Target (%)",
         cool: "Cooling Pump (%)",
         rod: "Control Rods (%)",
-        dragCoreHint: "Drag to rotate the 3D reactor core",
-        dragAerialHint: "Drag to rotate the 3D aerial view",
+        dragCoreHint: "Drag to rotate the 3D reactor plant",
+        dragAerialHint: "Drag to rotate 3D terrain, town & grid lines",
         reset3dBtn: "Reset Angle",
         tabCustom: "Shop·Skins·Policy",
         tabAerial: "3D Aerial·Disaster",
@@ -1286,7 +1294,7 @@
         milestonePrefix: "Milestones",
         logoPreviewHeading: "Company Logo Preview",
         aerialHeading: "3D Aerial View & Disaster Monitor",
-        aerialSub: "Drag to rotate Three.js 3D site, town, and grid towers",
+        aerialSub: "Drag to rotate 3D terrain, town & grid lines",
         blastLabel: "BLAST 100%",
         aerialControlTitle: "Disaster & Warning Control (0–100%)",
         aerialCoolBtn: "Emergency Cooling (-180 CR, Warn -15%)",
@@ -1295,7 +1303,7 @@
         aerialBadgeDanger: (w) => `Warning ${w}% · Danger`,
         aerialBadgeWarn: (w) => `Warning ${w}% · Caution`,
         aerialBadgeSafe: (w) => `Warning ${w}% · Stable`,
-        aerialSumBlast: "Warning reached 100%! 3D blast effect is playing.",
+        aerialSumBlast: "Warning reached 100%! Reactor exploded and damaged surrounding terrain and town.",
         aerialSumDanger: (w) => `Warning at ${w}% (Danger). Lower output/temp or use cooling to reduce it.`,
         aerialSumWarn: (w, f) => `Warning at ${w}% (Caution) · Town favor ${f}% · Safe operation lowers warning.`,
         aerialSumSafe: (w, f) => `3D aerial monitoring normal (Warning ${w}%, Favor ${f}%).`,
@@ -1343,7 +1351,7 @@
         profileModalBody: "Customize your profile ID, avatar or photo, and view your current title.",
         bankruptTitle: "Bankrupt!",
         bankruptBody: (favor) => `Favor dropped too low (${Math.round(favor)}%).`,
-        resetWarnBtn: "Reset Warn (35%)",
+        resetWarnBtn: "Repair & Reset Warn (35%)",
         completeTitle: "Operation Complete!",
         completeBody: (gwh, cr, titlePrefix, titleVal) => `${gwh.toLocaleString()} GWh · ${Math.round(cr).toLocaleString()} CR · ${titlePrefix}: ${titleVal}`,
         plusFiveYears: "+5y",
@@ -1396,8 +1404,8 @@
         logoGuide: "余白から始まります。色・太さを選んで描くか、消しゴムで部分修正してください。",
         rulesHeading: "運用ルール",
         rules: [
-          "Three.jsの3D炉心と上空ビューをドラッグで回転できます。",
-          "10か所のサイトピンをクリックまたはホバーして冷却・発電特性と推奨炉を確認できます。",
+          "カートゥーン3Dの原子炉設備と上空の地形・村・送電線をドラッグで回転できます。",
+          "爆発時は原子炉が損傷し、周囲の地形や村に焦げ跡と破片被害が広がります。",
           "PWR-SMR・HTGR・MSR・SFRの4種で発電量・熱・警告・好感特性が異なります。",
           "好感は65%から始まり、地域共生事業を実施しない年は好感が下がり、10%未満で破産します。",
           "滞在時間10分（600秒）ごとに+250 CRのボーナスが付与されます。"
@@ -1418,8 +1426,8 @@
         out: "出力設定 (%)",
         cool: "冷却ポンプ (%)",
         rod: "制御棒挿入率 (%)",
-        dragCoreHint: "ドラッグして3D原子炉コアを回転",
-        dragAerialHint: "ドラッグして3D上空視点を回転",
+        dragCoreHint: "ドラッグして3D原子炉設備を回転",
+        dragAerialHint: "ドラッグして3D地形・村・送電線を回転",
         reset3dBtn: "角度リセット",
         tabCustom: "ショップ·スキン·政策",
         tabAerial: "3D上空·災害",
@@ -1451,7 +1459,7 @@
         milestonePrefix: "マイルストーン",
         logoPreviewHeading: "企業ロゴプレビュー",
         aerialHeading: "3D上空俯瞰ビュー＆災害·爆発モニター",
-        aerialSub: "ドラッグでThree.js 3Dサイト・村・送電線を回転",
+        aerialSub: "ドラッグで3D地形・村・送電線を回転",
         blastLabel: "爆発 100%",
         aerialControlTitle: "災害·警告制御（0〜100%、安全運転で低下）",
         aerialCoolBtn: "放熱·減圧措置 (-180 CR, 警告 -15%)",
@@ -1460,7 +1468,7 @@
         aerialBadgeDanger: (w) => `警告 ${w}% · 危険`,
         aerialBadgeWarn: (w) => `警告 ${w}% · 注意`,
         aerialBadgeSafe: (w) => `警告 ${w}% · 安定`,
-        aerialSumBlast: "警告が100%に到達しました！3D爆発演出が再生されます。",
+        aerialSumBlast: "警告100%到達！原子炉が爆発し、周辺地形と村に被害が発生しました。",
         aerialSumDanger: (w) => `警告${w}%の危険段階です。出力・温度を下げるか放熱措置を行ってください。`,
         aerialSumWarn: (w, f) => `警告${w}%の注意段階 · 近隣好感 ${f}% · 安全運転で警告が下がります。`,
         aerialSumSafe: (w, f) => `3D上空監視正常（警告 ${w}%、住民好感 ${f}%）。`,
@@ -1508,7 +1516,7 @@
         profileModalBody: "プロフィールIDやアバター・写真を設定し、現在の称号を確認できます。",
         bankruptTitle: "破産しました！",
         bankruptBody: (favor) => `住民好感度が基準を下回りました (${Math.round(favor)}%)。`,
-        resetWarnBtn: "警告リセット (35%)",
+        resetWarnBtn: "復旧＆警告リセット (35%)",
         completeTitle: "運用期間完了！",
         completeBody: (gwh, cr, titlePrefix, titleVal) => `累計 ${gwh.toLocaleString()} GWh · 資金 ${Math.round(cr).toLocaleString()} CR · ${titlePrefix}: ${titleVal}`,
         plusFiveYears: "+5年延長",
@@ -1530,16 +1538,16 @@
 
     const DIFF_CONFIG = {
       low: { label: { ko: "하", en: "Low", jp: "下" }, desc: { ko: "초기 자금·크리스탈이 넉넉하고 열·경고 누적이 완만한 난이도입니다.", en: "Generous starting resources with gentler heat and warning buildup.", jp: "初期資金・クリスタルが多く、発熱や警告蓄積が緩やかな難易度です。" }, cr: 1200, cry: 140, upkeep: 200, heatMult: 0.85, warnGain: 14 },
-      mid: { label: { ko: "중", en: "Mid", jp: "中" }, desc: { ko: "표준 자원 지급과 균형 잡힌 열·경고 누적 밸런스입니다.", en: "Balanced starting resources and standard thermal/warning dynamics.", jp: "標準的な初期リソースとバランスの取れた熱・警告バランスです。" }, cr: 900, cry: 100, upkeep: 280, heatMult: 1.0, warnGain: 22 },
+      mid: { label: { ko: "중", en: "Mid", jp: "中" }, desc: { ko: "표준 자원 지급과 균형 잡힌 열·경고 밸런스입니다.", en: "Balanced starting resources and standard thermal/warning dynamics.", jp: "標準的な初期リソースとバランスの取れた熱・警告バランスです。" }, cr: 900, cry: 100, upkeep: 280, heatMult: 1.0, warnGain: 22 },
       high: { label: { ko: "상", en: "High", jp: "上" }, desc: { ko: "초기 여유 자원이 적고 열·경고 누적이 빠른 도전 난이도입니다.", en: "Tighter starting funds with faster heat buildup and warning accumulation.", jp: "初期資金が抑えられ、発熱や警告蓄積が速い挑戦難易度です。" }, cr: 700, cry: 70, upkeep: 360, heatMult: 1.22, warnGain: 30 }
     };
 
     const SKINS = [
-      { id: "cyber_blue", label: { ko: "사이버 블루", en: "Cyber Blue", jp: "サイバーブルー" }, hex: "#22d3ee", costCr: 0, unlocked: true },
-      { id: "eco_mint", label: { ko: "에코 민트", en: "Eco Mint", jp: "エコミント" }, hex: "#34d399", costCr: 0, unlocked: true },
-      { id: "solar_gold", label: { ko: "솔라 골드", en: "Solar Gold", jp: "ソーラーゴールド" }, hex: "#fbbf24", costCr: 450, unlocked: false },
+      { id: "cyber_blue", label: { ko: "사이버 블루", en: "Cyber Blue", jp: "サイバーブルー" }, hex: "#38bdf8", costCr: 0, unlocked: true },
+      { id: "eco_mint", label: { ko: "에코 민트", en: "Eco Mint", jp: "エコミント" }, hex: "#4ade80", costCr: 0, unlocked: true },
+      { id: "solar_gold", label: { ko: "솔라 골드", en: "Solar Gold", jp: "ソーラーゴールド" }, hex: "#facc15", costCr: 450, unlocked: false },
       { id: "crimson_core", label: { ko: "크림슨 코어", en: "Crimson Core", jp: "クリムゾンコア" }, hex: "#fb7185", costCr: 750, unlocked: false },
-      { id: "aurora_violet", label: { ko: "오로라 바이올렛", en: "Aurora Violet", jp: "オーロラバイオレット" }, hex: "#a78bfa", costCr: 600, unlocked: false },
+      { id: "aurora_violet", label: { ko: "오로라 바이올렛", en: "Aurora Violet", jp: "オーロラバイオレット" }, hex: "#c084fc", costCr: 600, unlocked: false },
       { id: "magma_orange", label: { ko: "마그마 오렌지", en: "Magma Orange", jp: "マグマオレンジ" }, hex: "#fb923c", costCr: 900, unlocked: false }
     ];
 
@@ -1595,12 +1603,13 @@
 
     let selectedSlotIndex = null;
     let mapZoom = 1.0;
-    let coreYaw = 0.35;
-    let corePitch = 0.25;
-    let aerialYaw = 0.45;
+    let coreYaw = 0.38;
+    let corePitch = 0.24;
+    let aerialYaw = 0.48;
     let aerialPitch = 0.72;
     let blastAnimProgress = 0;
     let blastAnimActive = false;
+    let plantDamaged = false;
 
     const t = () => I18N[state.lang] || I18N.ko;
     function getReactorType() { return REACTOR_TYPES.find((r) => r.id === state.reactorType) || REACTOR_TYPES[0]; }
@@ -1633,11 +1642,11 @@
 
     function currentTitleText() { return state.earnedTitle || computeEndingTitle(); }
 
-    /* ==================== REAL THREE.JS 3D ENGINE ==================== */
+    /* ==================== CARTOON THREE.JS 3D ENGINE ==================== */
     const Three3D = {
       ready: false,
-      coreScene: null, coreCamera: null, coreRenderer: null, coreGroup: null, rodsGroup: null, coreSphere: null, coreMat: null, loopMat: null,
-      aerialScene: null, aerialCamera: null, aerialRenderer: null, aerialGroup: null, blastMesh: null, shockMesh: null, domeMat: null,
+      coreScene: null, coreCamera: null, coreRenderer: null, coreGroup: null, rodsGroup: null, coreSphere: null, coreMat: null, loopMat: null, coreDamagedRing: null,
+      aerialScene: null, aerialCamera: null, aerialRenderer: null, aerialGroup: null, blastMesh: null, shockMesh: null, domeMat: null, groundMat: null, scorchMesh: null, debrisGroup: null, damagedTown: [],
       init() {
         if (!window.THREE || this.ready) return;
         const coreBox = document.getElementById("three-core-container");
@@ -1645,85 +1654,117 @@
         if (!coreBox || !aerialBox) return;
 
         try {
+          // 1. Realistic Cartoon Reactor Plant (Pressure Vessel + Steam Gen Loop + Pressurizer + Rods)
           this.coreScene = new THREE.Scene();
           const cw = Math.max(280, coreBox.clientWidth || 420);
           const ch = Math.max(180, coreBox.clientHeight || 245);
           this.coreCamera = new THREE.PerspectiveCamera(42, cw / ch, 0.1, 100);
-          this.coreCamera.position.set(0, 1.35, 5.5);
-          this.coreCamera.lookAt(0, 0, 0);
+          this.coreCamera.position.set(0.35, 1.35, 5.8);
+          this.coreCamera.lookAt(0, -0.05, 0);
 
           this.coreRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
           this.coreRenderer.setSize(cw, ch);
           this.coreRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           coreBox.appendChild(this.coreRenderer.domElement);
 
-          const amb1 = new THREE.AmbientLight(0x93c5fd, 1.15);
-          const dir1 = new THREE.DirectionalLight(0xffffff, 1.85);
-          dir1.position.set(4, 6, 5);
-          const pt1 = new THREE.PointLight(0x22d3ee, 2.3, 8);
-          pt1.position.set(0, -0.25, 0);
-          this.coreScene.add(amb1, dir1, pt1);
+          const amb1 = new THREE.AmbientLight(0xe0f2fe, 1.45);
+          const dir1 = new THREE.DirectionalLight(0xfffbeb, 1.9);
+          dir1.position.set(4, 7, 5);
+          const rim1 = new THREE.DirectionalLight(0x7dd3fc, 0.85);
+          rim1.position.set(-4, 2, -4);
+          this.coreScene.add(amb1, dir1, rim1);
 
           this.coreGroup = new THREE.Group();
 
-          // Natural pressure vessel shell + support base
-          const vesselGeo = new THREE.CylinderGeometry(1.12, 1.12, 2.45, 36, 1, true);
-          const vesselMat = new THREE.MeshStandardMaterial({ color: 0x3b6998, metalness: 0.72, roughness: 0.24, side: THREE.DoubleSide, transparent: true, opacity: 0.36 });
+          // Concrete base & containment pedestal
+          const basePad = new THREE.Mesh(
+            new THREE.CylinderGeometry(1.55, 1.65, 0.24, 32),
+            new THREE.MeshToonMaterial({ color: 0x94a3b8 })
+          );
+          basePad.position.y = -1.42;
+          this.coreGroup.add(basePad);
+
+          // Reactor pressure vessel (RPV)
+          const vesselGeo = new THREE.CylinderGeometry(1.06, 1.06, 2.25, 32, 1, true);
+          const vesselMat = new THREE.MeshToonMaterial({ color: 0x64748b, side: THREE.DoubleSide, transparent: true, opacity: 0.42 });
           this.coreGroup.add(new THREE.Mesh(vesselGeo, vesselMat));
 
-          const flangeGeo = new THREE.TorusGeometry(1.14, 0.045, 14, 36);
-          const flangeMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.22 });
-          const topFlange = new THREE.Mesh(flangeGeo, flangeMat); topFlange.rotation.x = Math.PI / 2; topFlange.position.y = 1.22;
-          const botFlange = new THREE.Mesh(flangeGeo, flangeMat); botFlange.rotation.x = Math.PI / 2; botFlange.position.y = -1.22;
-          this.coreGroup.add(topFlange, botFlange);
+          const flangeMat = new THREE.MeshToonMaterial({ color: 0xe2e8f0 });
+          [-1.12, 1.12].forEach((yPos) => {
+            const fl = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.055, 12, 32), flangeMat);
+            fl.rotation.x = Math.PI / 2;
+            fl.position.y = yPos;
+            this.coreGroup.add(fl);
+          });
 
-          const capGeo = new THREE.CylinderGeometry(1.18, 1.18, 0.2, 36);
-          const capMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.75, roughness: 0.25 });
-          const topCap = new THREE.Mesh(capGeo, capMat); topCap.position.y = 1.32;
-          const botCap = new THREE.Mesh(capGeo, capMat); botCap.position.y = -1.32;
-          this.coreGroup.add(topCap, botCap);
+          const headMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(1.07, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+            new THREE.MeshToonMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.65 })
+          );
+          headMesh.position.y = 1.12;
+          this.coreGroup.add(headMesh);
 
-          // Cooling loop ring & vertical coolant risers
-          this.loopMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.5, metalness: 0.4, roughness: 0.25 });
-          const coolRing = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.055, 14, 36), this.loopMat);
+          // Pressurizer on side
+          const prz = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.24, 0.24, 1.25, 20),
+            new THREE.MeshToonMaterial({ color: 0xfacc15 })
+          );
+          prz.position.set(1.48, 0.35, 0);
+          const przCap = new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 12), new THREE.MeshToonMaterial({ color: 0xfacc15 }));
+          przCap.position.set(1.48, 0.98, 0);
+          const przPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.45, 12), new THREE.MeshToonMaterial({ color: 0xe2e8f0 }));
+          przPipe.rotation.z = Math.PI / 2;
+          przPipe.position.set(1.25, 0.25, 0);
+          this.coreGroup.add(prz, przCap, przPipe);
+
+          // Primary/secondary cooling loop ring & risers
+          this.loopMat = new THREE.MeshToonMaterial({ color: 0x38bdf8 });
+          const coolRing = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.065, 12, 32), this.loopMat);
           coolRing.rotation.x = Math.PI / 2;
           coolRing.position.y = -0.25;
           this.coreGroup.add(coolRing);
 
-          [-0.86, 0.86].forEach((xRiser) => {
-            const riser = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 12), this.loopMat);
-            riser.position.set(xRiser, 0, -0.25);
+          [-0.8, 0.8].forEach((xRiser) => {
+            const riser = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.0, 12), this.loopMat);
+            riser.position.set(xRiser, 0.05, -0.2);
             this.coreGroup.add(riser);
           });
 
-          // Reactor fuel core assembly
-          const coreGeo = new THREE.SphereGeometry(0.64, 32, 32);
-          this.coreMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.85, roughness: 0.2 });
-          this.coreSphere = new THREE.Mesh(coreGeo, this.coreMat);
+          // Active reactor core
+          this.coreMat = new THREE.MeshToonMaterial({ color: 0x38bdf8 });
+          this.coreSphere = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.95, 24), this.coreMat);
           this.coreSphere.position.y = -0.25;
           this.coreGroup.add(this.coreSphere);
 
-          // Control rods with guide collars
+          // Control rod drive shafts & clusters
           this.rodsGroup = new THREE.Group();
-          const rodGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.25, 16);
-          const rodMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.65, roughness: 0.25 });
-          const collarGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.08, 16);
-          const collarMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.7, roughness: 0.3 });
-          [-0.4, 0, 0.4].forEach((xPos) => {
-            const rod = new THREE.Mesh(rodGeo, rodMat);
-            rod.position.set(xPos, 0.45, 0);
-            const collar = new THREE.Mesh(collarGeo, collarMat);
-            collar.position.set(xPos, 0.92, 0);
+          const rodMat = new THREE.MeshToonMaterial({ color: 0xf8fafc });
+          const collarMat = new THREE.MeshToonMaterial({ color: 0x334155 });
+          [-0.36, 0, 0.36].forEach((xPos) => {
+            const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 1.35, 14), rodMat);
+            rod.position.set(xPos, 0.55, 0);
+            const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 14), collarMat);
+            collar.position.set(xPos, 1.05, 0);
             this.rodsGroup.add(rod, collar);
           });
           this.coreGroup.add(this.rodsGroup);
+
+          // Crack/damage ring visible on explosion
+          this.coreDamagedRing = new THREE.Mesh(
+            new THREE.TorusGeometry(1.12, 0.09, 10, 24),
+            new THREE.MeshBasicMaterial({ color: 0xff4500, visible: false })
+          );
+          this.coreDamagedRing.rotation.x = Math.PI / 3;
+          this.coreGroup.add(this.coreDamagedRing);
+
           this.coreScene.add(this.coreGroup);
 
+          // 2. Cartoon 3D Aerial View (Terrain, Hills, River, Detailed Town, Pylons & Power Lines)
           this.aerialScene = new THREE.Scene();
           const aw = Math.max(280, aerialBox.clientWidth || 440);
           const ah = Math.max(180, aerialBox.clientHeight || 255);
           this.aerialCamera = new THREE.PerspectiveCamera(45, aw / ah, 0.1, 100);
-          this.aerialCamera.position.set(0, 5.2, 6.2);
+          this.aerialCamera.position.set(0, 5.4, 6.4);
           this.aerialCamera.lookAt(0, 0, 0);
 
           this.aerialRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -1731,58 +1772,120 @@
           this.aerialRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           aerialBox.appendChild(this.aerialRenderer.domElement);
 
-          const amb2 = new THREE.AmbientLight(0xbae6fd, 1.05);
-          const dir2 = new THREE.DirectionalLight(0xffffff, 1.75);
+          const amb2 = new THREE.AmbientLight(0xf0f9ff, 1.5);
+          const dir2 = new THREE.DirectionalLight(0xfffbeb, 1.85);
           dir2.position.set(5, 8, 4);
           this.aerialScene.add(amb2, dir2);
 
           this.aerialGroup = new THREE.Group();
-          const groundMesh = new THREE.Mesh(
-            new THREE.BoxGeometry(8.5, 0.24, 6.2),
-            new THREE.MeshStandardMaterial({ color: 0x163228, roughness: 0.85 })
-          );
-          groundMesh.position.y = -0.12;
+
+          this.groundMat = new THREE.MeshToonMaterial({ color: 0x4ade80 });
+          const groundMesh = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.28, 6.6), this.groundMat);
+          groundMesh.position.y = -0.14;
           this.aerialGroup.add(groundMesh);
 
-          const riverMesh = new THREE.Mesh(
-            new THREE.BoxGeometry(1.1, 0.26, 6.22),
-            new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.2 })
-          );
-          riverMesh.position.set(2.3, -0.11, 0);
-          this.aerialGroup.add(riverMesh);
-
-          const bldgMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.5 });
-          [[-2.5, -1.2, 0.65, 0.55], [-1.7, -1.0, 0.55, 0.7], [-2.3, -0.3, 0.7, 0.5], [-1.5, -0.2, 0.6, 0.6]].forEach(([x, z, h, d]) => {
-            const b = new THREE.Mesh(new THREE.BoxGeometry(0.65, h, d), bldgMat);
-            b.position.set(x, h / 2, z);
-            this.aerialGroup.add(b);
+          // Cartoon hills around perimeter
+          const hillMat = new THREE.MeshToonMaterial({ color: 0x22c55e });
+          [[-3.6, -2.2, 0.95, 0.65], [-3.2, 2.3, 0.85, 0.55], [1.4, -2.5, 0.9, 0.6]].forEach(([hx, hz, hr, hh]) => {
+            const hill = new THREE.Mesh(new THREE.ConeGeometry(hr, hh, 7), hillMat);
+            hill.position.set(hx, hh / 2, hz);
+            this.aerialGroup.add(hill);
           });
 
-          this.domeMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0e7490, emissiveIntensity: 0.45, roughness: 0.3 });
-          const domeMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), this.domeMat);
-          domeMesh.position.set(0.7, 0, 0.2);
+          // River
+          const riverMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1.15, 0.3, 6.62),
+            new THREE.MeshToonMaterial({ color: 0x38bdf8 })
+          );
+          riverMesh.position.set(2.55, -0.12, 0);
+          this.aerialGroup.add(riverMesh);
+
+          // Detailed town houses with pitched roofs
+          this.damagedTown = [];
+          const wallMat = new THREE.MeshToonMaterial({ color: 0xfef9c3 });
+          const roofColors = [0xf87171, 0xfbbf24, 0x60a5fa, 0xfb923c];
+          [
+            [-2.7, -1.25, 0.55, roofColors[0]],
+            [-1.85, -1.1, 0.68, roofColors[1]],
+            [-2.5, -0.25, 0.62, roofColors[2]],
+            [-1.65, -0.15, 0.52, roofColors[3]],
+            [-2.2, 0.85, 0.58, roofColors[0]]
+          ].forEach(([bx, bz, bh, rCol]) => {
+            const house = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.BoxGeometry(0.62, bh, 0.54), wallMat);
+            body.position.y = bh / 2;
+            const roof = new THREE.Mesh(new THREE.ConeGeometry(0.52, 0.36, 4), new THREE.MeshToonMaterial({ color: rCol }));
+            roof.rotation.y = Math.PI / 4;
+            roof.position.y = bh + 0.18;
+            house.add(body, roof);
+            house.position.set(bx, 0, bz);
+            this.aerialGroup.add(house);
+            this.damagedTown.push(house);
+          });
+
+          // Reactor dome + turbine hall
+          this.domeMat = new THREE.MeshToonMaterial({ color: 0x38bdf8 });
+          const domeMesh = new THREE.Mesh(new THREE.SphereGeometry(0.86, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), this.domeMat);
+          domeMesh.position.set(0.65, 0, 0.2);
           this.aerialGroup.add(domeMesh);
 
           const hallMesh = new THREE.Mesh(
-            new THREE.BoxGeometry(1.3, 0.75, 1.0),
-            new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.4, roughness: 0.45 })
+            new THREE.BoxGeometry(1.32, 0.76, 1.02),
+            new THREE.MeshToonMaterial({ color: 0xe2e8f0 })
           );
-          hallMesh.position.set(-0.45, 0.375, 0.2);
+          hallMesh.position.set(-0.52, 0.38, 0.2);
           this.aerialGroup.add(hallMesh);
 
-          this.blastMesh = new THREE.Mesh(
-            new THREE.SphereGeometry(0.7, 20, 20),
-            new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0 })
+          // Transmission pylons & power lines
+          const pylonMat = new THREE.MeshToonMaterial({ color: 0xcbd5e1 });
+          const wireMat = new THREE.LineBasicMaterial({ color: 0xfef08a });
+          const towers = [[-0.5, -1.8], [0.9, -1.8], [2.3, -1.8], [3.5, -1.8]];
+          const wirePts = [];
+          towers.forEach(([tx, tz]) => {
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.12, 1.05, 6), pylonMat);
+            pole.position.set(tx, 0.52, tz);
+            const arm = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.05, 0.05), pylonMat);
+            arm.position.set(tx, 0.92, tz);
+            this.aerialGroup.add(pole, arm);
+            wirePts.push(new THREE.Vector3(tx, 0.92, tz));
+          });
+          this.aerialGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(wirePts), wireMat));
+
+          // Scorch mark & debris group for explosion damage
+          this.scorchMesh = new THREE.Mesh(
+            new THREE.CircleGeometry(1.95, 28),
+            new THREE.MeshBasicMaterial({ color: 0x1e1b18, transparent: true, opacity: 0 })
           );
-          this.blastMesh.position.set(0.7, 0.5, 0.2);
+          this.scorchMesh.rotation.x = -Math.PI / 2;
+          this.scorchMesh.position.set(0.55, 0.03, 0.2);
+          this.aerialGroup.add(this.scorchMesh);
+
+          this.debrisGroup = new THREE.Group();
+          const debMat = new THREE.MeshToonMaterial({ color: 0x475569 });
+          for (let i = 0; i < 14; i++) {
+            const ang = (i / 14) * Math.PI * 2;
+            const dist = 1.15 + (i % 3) * 0.48;
+            const chunk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14 + (i % 3) * 0.05, 0), debMat);
+            chunk.position.set(0.65 + Math.cos(ang) * dist, 0.14, 0.2 + Math.sin(ang) * dist);
+            chunk.visible = false;
+            this.debrisGroup.add(chunk);
+          }
+          this.aerialGroup.add(this.debrisGroup);
+
+          // Blast fireball & shockwave ring
+          this.blastMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.75, 20, 20),
+            new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0 })
+          );
+          this.blastMesh.position.set(0.65, 0.55, 0.2);
           this.aerialGroup.add(this.blastMesh);
 
           this.shockMesh = new THREE.Mesh(
-            new THREE.RingGeometry(0.6, 0.82, 32),
-            new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0 })
+            new THREE.RingGeometry(0.65, 0.9, 32),
+            new THREE.MeshBasicMaterial({ color: 0xfb7185, side: THREE.DoubleSide, transparent: true, opacity: 0 })
           );
           this.shockMesh.rotation.x = -Math.PI / 2;
-          this.shockMesh.position.set(0.7, 0.08, 0.2);
+          this.shockMesh.position.set(0.65, 0.09, 0.2);
           this.aerialGroup.add(this.shockMesh);
 
           this.aerialScene.add(this.aerialGroup);
@@ -1809,28 +1912,37 @@
           this.aerialRenderer.setSize(aerialBox.clientWidth, aerialBox.clientHeight);
         }
       },
+      applyTerrainDamage(damaged) {
+        plantDamaged = damaged;
+        if (!this.ready) return;
+        if (this.scorchMesh) this.scorchMesh.material.opacity = damaged ? 0.78 : 0;
+        if (this.groundMat) this.groundMat.color.set(damaged ? 0x78716c : 0x4ade80);
+        if (this.coreDamagedRing) this.coreDamagedRing.visible = damaged;
+        if (this.debrisGroup) {
+          this.debrisGroup.children.forEach((c) => { c.visible = damaged; });
+        }
+        this.damagedTown.forEach((h, idx) => {
+          h.rotation.z = damaged ? (idx % 2 === 0 ? 0.14 : -0.12) : 0;
+          h.position.y = damaged ? -0.05 : 0;
+        });
+      },
       updateVisuals() {
         if (!this.ready) return;
         const skin = SKINS[state.skinIdx] || SKINS[0];
-        const activeHex = state.temp > 465 ? "#fb7185" : skin.hex;
+        const activeHex = plantDamaged ? "#ef4444" : (state.temp > 465 ? "#fb7185" : skin.hex);
         this.coreMat.color.set(activeHex);
-        this.coreMat.emissive.set(activeHex);
-        this.coreMat.emissiveIntensity = 0.45 + (state.outPct / 120) * 1.1;
 
         if (this.loopMat) {
-          const coolHex = state.coolPct >= 65 ? "#38bdf8" : "#f59e0b";
+          const coolHex = state.coolPct >= 65 ? "#38bdf8" : "#facc15";
           this.loopMat.color.set(coolHex);
-          this.loopMat.emissive.set(coolHex);
-          this.loopMat.emissiveIntensity = 0.25 + (state.coolPct / 100) * 0.65;
         }
 
         const scalePulse = 0.78 + (state.outPct / 120) * 0.42;
-        this.coreSphere.scale.setScalar(scalePulse);
+        this.coreSphere.scale.set(scalePulse, 1, scalePulse);
         this.rodsGroup.position.y = -(state.rodPct / 100) * 0.45;
 
-        const warnColor = state.warnPct >= 65 ? "#fb7185" : state.warnPct >= 30 ? "#fbbf24" : "#22d3ee";
+        const warnColor = plantDamaged ? "#ef4444" : (state.warnPct >= 65 ? "#fb7185" : state.warnPct >= 30 ? "#facc15" : "#38bdf8");
         this.domeMat.color.set(warnColor);
-        this.domeMat.emissive.set(warnColor);
       },
       startLoop() {
         const tick = () => {
@@ -1845,12 +1957,12 @@
             this.aerialGroup.rotation.x = aerialPitch - 0.55;
           }
           if (blastAnimActive) {
-            blastAnimProgress = Math.min(1, blastAnimProgress + 0.025);
-            const s = 0.5 + blastAnimProgress * 2.6;
+            blastAnimProgress = Math.min(1, blastAnimProgress + 0.024);
+            const s = 0.55 + blastAnimProgress * 2.8;
             this.blastMesh.scale.setScalar(s);
-            this.blastMesh.material.opacity = Math.max(0, (1 - blastAnimProgress) * 0.88);
-            this.shockMesh.scale.setScalar(1 + blastAnimProgress * 3.8);
-            this.shockMesh.material.opacity = Math.max(0, (1 - blastAnimProgress) * 0.92);
+            this.blastMesh.material.opacity = Math.max(0, (1 - blastAnimProgress) * 0.92);
+            this.shockMesh.scale.setScalar(1 + blastAnimProgress * 4.2);
+            this.shockMesh.material.opacity = Math.max(0, (1 - blastAnimProgress) * 0.95);
             if (blastAnimProgress >= 1) blastAnimActive = false;
           }
           this.coreRenderer.render(this.coreScene, this.coreCamera);
@@ -1890,7 +2002,7 @@
           <div class="row" style="gap:12px; align-items:flex-start;">
             <div id="modal-avatar-box" class="profile-avatar">${renderAvatarHtml(state.avatar, 64)}</div>
             <div style="flex:1; min-width:190px;">
-              <div id="modal-profile-title" class="muted" style="margin-bottom:8px; color:#fde68a;">${c.titlePrefix}: ${currentTitleText()}</div>
+              <div id="modal-profile-title" class="muted" style="margin-bottom:8px; color:#fde047;">${c.titlePrefix}: ${currentTitleText()}</div>
               <div class="row">
                 <button type="button" class="btn modal-av-btn" data-av="⚛️">⚛️</button>
                 <button type="button" class="btn modal-av-btn" data-av="🛡️">🛡️</button>
@@ -2128,6 +2240,7 @@
         got45Reward: Boolean(snap.got45Reward), hiddenDone: Boolean(snap.hiddenDone),
         logs: Array.isArray(snap.logs) ? [...snap.logs] : []
       });
+      Three3D.applyTerrainDamage((snap.warnPct || 0) >= 100);
       document.getElementById("company-input").value = state.company;
       document.getElementById("rng-out").value = state.outPct;
       document.getElementById("rng-cool").value = state.coolPct;
@@ -2205,7 +2318,7 @@
           const calYr = 2026 + (sp.yearStep || 1) - 1;
           const compDisp = sp.company || c.defaultCompany;
           html += `
-            <div class="sub-box" data-select-slot="${i}" style="margin-bottom:0; cursor:pointer; ${isSelected ? "border-color:var(--cyan); background:rgba(34,211,238,0.14);" : ""}">
+            <div class="sub-box" data-select-slot="${i}" style="margin-bottom:0; cursor:pointer; ${isSelected ? "border-color:#facc15; background:#234263;" : ""}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <div>
                   <strong>${isSelected ? "✓ " : ""}${s.slotName}</strong> · <span class="muted">${compDisp} (${calYr}${c.yearUnit})</span>
@@ -2317,7 +2430,7 @@
       const site = SITES.find((s) => s.id === siteId) || SITES[0];
       if (!tip || !site) return;
       tip.innerHTML = `
-        <div style="font-weight:800; color:var(--cyan); margin-bottom:2px;">${site.name[state.lang]}</div>
+        <div style="font-weight:900; color:#7dd3fc; margin-bottom:2px;">${site.name[state.lang]}</div>
         <div class="muted" style="font-size:0.76rem;">${site.climate[state.lang]}</div>
         <div style="font-size:0.76rem; margin-top:3px;">${site.note[state.lang]} · <strong>${site.recReactor}</strong></div>`;
     }
@@ -2475,31 +2588,47 @@
       const badge = document.getElementById("aerial-status-badge");
       const summary = document.getElementById("aerial-summary-txt");
       if (!badge || !summary) return;
-      if (warn >= 100) {
+      if (warn >= 100 || plantDamaged) {
         badge.textContent = c.aerialBadgeBlast; badge.style.color = "#fecdd3";
         summary.textContent = c.aerialSumBlast;
       } else if (warn >= 65) {
         badge.textContent = c.aerialBadgeDanger(warn); badge.style.color = "#fecdd3";
         summary.textContent = c.aerialSumDanger(warn);
       } else if (warn >= 30) {
-        badge.textContent = c.aerialBadgeWarn(warn); badge.style.color = "#fde68a";
+        badge.textContent = c.aerialBadgeWarn(warn); badge.style.color = "#fde047";
         summary.textContent = c.aerialSumWarn(warn, favor);
       } else {
-        badge.textContent = c.aerialBadgeSafe(warn); badge.style.color = "#a7f3d0";
+        badge.textContent = c.aerialBadgeSafe(warn); badge.style.color = "#86efac";
         summary.textContent = c.aerialSumSafe(warn, favor);
       }
     }
 
     function triggerMapExplosion() {
+      const coreBox = document.getElementById("three-core-container");
       const aerialBox = document.getElementById("three-aerial-container");
+      if (coreBox) {
+        coreBox.classList.remove("shake");
+        void coreBox.offsetWidth;
+        coreBox.classList.add("shake");
+      }
       if (aerialBox) {
         aerialBox.classList.remove("map-tremor");
         void aerialBox.offsetWidth;
         aerialBox.classList.add("map-tremor");
       }
+      Three3D.applyTerrainDamage(true);
+      Three3D.updateVisuals();
+      syncAerialView();
       blastAnimProgress = 0;
       blastAnimActive = true;
       AudioEngine.playExplosion();
+    }
+
+    function repairPlantDamage() {
+      Three3D.applyTerrainDamage(false);
+      state.warnPct = 35; state.temp = 350; state.rodPct = 80; state.coolPct = 95;
+      document.getElementById("rng-rod").value = 80; document.getElementById("rng-cool").value = 95;
+      syncHud();
     }
 
     function updateTimerHud() {
@@ -2527,7 +2656,7 @@
       document.getElementById("hud-year").textContent = `${calYr}${c.yearUnit} (${state.yearStep}/${state.years}${c.yearUnit})`;
 
       const core3dLabel = document.getElementById("reactor-3d-label");
-      if (core3dLabel) core3dLabel.textContent = `${rx.code} · THREE.JS 3D`;
+      if (core3dLabel) core3dLabel.textContent = `${rx.code} · 1.8`;
 
       document.getElementById("val-cr").textContent = Math.round(state.cr).toLocaleString();
       document.getElementById("val-cry").textContent = Math.round(state.cry).toLocaleString();
@@ -2655,14 +2784,7 @@
         syncHud();
         triggerMapExplosion();
         setTimeout(() => showModal(c.aerialBadgeBlast, c.aerialSumBlast, [
-          {
-            label: c.resetWarnBtn, kind: "primary",
-            action: () => {
-              state.warnPct = 35; state.temp = 350; state.rodPct = 80; state.coolPct = 95;
-              document.getElementById("rng-rod").value = 80; document.getElementById("rng-cool").value = 95;
-              syncHud();
-            }
-          },
+          { label: c.resetWarnBtn, kind: "primary", action: repairPlantDamage },
           { label: c.home, action: () => gotoScreen("main-screen") }
         ]), 1800);
         return;
@@ -2685,7 +2807,7 @@
     }
 
     /* ==================== LOGO STUDIO ==================== */
-    const CANVAS_BG = "#071423";
+    const CANVAS_BG = "#101d2c";
     const pad = document.getElementById("logo-canvas");
     const ctx = pad.getContext("2d");
     const miniPad = document.getElementById("mini-logo-canvas");
@@ -2768,10 +2890,10 @@
     });
 
     document.getElementById("reset-core-3d-btn").addEventListener("click", () => {
-      coreYaw = 0.35; corePitch = 0.25; updateAngleHints();
+      coreYaw = 0.38; corePitch = 0.24; updateAngleHints();
     });
     document.getElementById("reset-aerial-3d-btn").addEventListener("click", () => {
-      aerialYaw = 0.45; aerialPitch = 0.72; updateAngleHints();
+      aerialYaw = 0.48; aerialPitch = 0.72; updateAngleHints();
     });
 
     document.getElementById("map-zoom-in-btn").addEventListener("click", () => { mapZoom = Math.min(1.35, Number((mapZoom + 0.1).toFixed(2))); applyMapTransform(); });
@@ -2848,6 +2970,7 @@
     document.getElementById("aerial-cool-btn").addEventListener("click", () => {
       if (state.cr < 180) return;
       state.cr -= 180; state.warnPct = Math.max(0, state.warnPct - 15); state.temp = Math.max(270, state.temp - 20);
+      if (state.warnPct < 100 && plantDamaged) Three3D.applyTerrainDamage(false);
       syncHud();
     });
     document.getElementById("aerial-test-blast-btn").addEventListener("click", triggerMapExplosion);
@@ -2861,8 +2984,9 @@
         skinIdx: 0, unlockedSkins: ["cyber_blue", "eco_mint"],
         claimedQuests: [], level: 1, seconds: 0, tenMinCount: 0, got45Reward: false, hiddenDone: false, logs: []
       });
+      Three3D.applyTerrainDamage(false);
       selectedSlotIndex = null;
-      coreYaw = 0.35; corePitch = 0.25; aerialYaw = 0.45; aerialPitch = 0.72;
+      coreYaw = 0.38; corePitch = 0.24; aerialYaw = 0.48; aerialPitch = 0.72;
       syncMiniLogo();
       gotoScreen("sim-screen");
       applyLang();
@@ -2882,7 +3006,7 @@
       if (state.cr >= cost) { state.cr -= cost; state.welfareDone = true; state.favor = Math.min(100, state.favor + 10); pushLog(t().logWelfareAction(cost)); syncHud(); }
     });
     document.getElementById("policy-grid-btn").addEventListener("click", () => { if (state.cr >= 250) { state.cr -= 250; state.gridBonusPct += 12; state.favor = Math.max(0, state.favor - 6); syncHud(); } });
-    document.getElementById("cool-warn-btn").addEventListener("click", () => { if (state.cr >= 180) { state.cr -= 180; state.warnPct = Math.max(0, state.warnPct - 15); state.temp = Math.max(270, state.temp - 20); syncHud(); } });
+    document.getElementById("cool-warn-btn").addEventListener("click", () => { if (state.cr >= 180) { state.cr -= 180; state.warnPct = Math.max(0, state.warnPct - 15); state.temp = Math.max(270, state.temp - 20); if (state.warnPct < 100 && plantDamaged) Three3D.applyTerrainDamage(false); syncHud(); } });
     document.getElementById("upgrade-btn").addEventListener("click", () => { if (state.cr >= 300) { state.cr -= 300; state.level += 1; syncHud(); } });
 
     document.getElementById("dilemma-btn").addEventListener("click", () => {
