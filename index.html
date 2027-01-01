@@ -183,7 +183,6 @@
       font-size: 0.95rem;
     }
 
-    /* Detailed World Map + Tooltip */
     .world-wrap {
       position: relative;
       background: radial-gradient(circle at 50% 42%, #0e2e4d 0%, #061628 68%, #040d18 100%);
@@ -273,7 +272,6 @@
     .warn-bar-wrap { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 8px; }
     .warn-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--gold), var(--rose)); transition: width 0.25s ease; }
 
-    /* Real Three.js 3D Containers */
     .three-stage {
       width: 100%;
       height: 245px;
@@ -880,15 +878,15 @@
         },
         items: {
           ko: [
-            "원전 코어와 상공 조감 뷰를 CSS 2D 기울기가 아닌 Three.js 실제 3D 메시·조명·카메라 회전으로 업그레이드했습니다.",
+            "원전 코어와 상공 조감 뷰를 Three.js 실제 3D 메시·조명·카메라 회전으로 업그레이드했습니다.",
             "원전 설치 부지를 5곳에서 10곳(동남아 해안·중동 사막·남아프리카·캐나다 호수권·일본·태평양 연안 추가)으로 늘렸습니다."
           ],
           en: [
-            "Replaced pseudo-3D tilt with real Three.js 3D meshes, lighting, and drag orbit controls for core and aerial views.",
+            "Upgraded reactor core and aerial views to real Three.js 3D meshes, lighting, and drag orbit rotation.",
             "Expanded nuclear site options from 5 to 10 regions including SEA Coast, MENA Grid, Southern Africa, Canada Lakes, and Pacific Rim."
           ],
           jp: [
-            "炉心と上空ビューをCSS傾きからThree.jsの3Dメッシュ・照明・ドラッグ回転へと刷新しました。",
+            "炉心と上空ビューをThree.jsの3Dメッシュ・照明・ドラッグ回転へと刷新しました。",
             "設置サイトを5か所から10か所へ拡張しました。"
           ]
         }
@@ -928,13 +926,16 @@
         },
         items: {
           ko: [
-            "원전 코어 스테이지와 상공 조감 뷰, 세계지도에 입체 연출과 시각 효과를 적용했습니다."
+            "원전 코어 스테이지와 상공 조감 뷰, 세계지도에 입체 연출과 시각 효과를 적용했습니다.",
+            "경고 100% 도달 및 지도 폭발 미리보기 시 상공 뷰 전환과 폭발 연출을 연동했습니다."
           ],
           en: [
-            "Added depth shading and visual feedback to the reactor stage, aerial view, and world map."
+            "Added depth shading and visual effects to the reactor stage, aerial view, and world map.",
+            "Linked 100% warning and blast preview to aerial view switching and explosion effects."
           ],
           jp: [
-            "原子炉ステージ・上空ビュー・世界地図に立体演出を追加しました。"
+            "原子炉ステージ・上空ビュー・世界地図に立体演出を追加しました。",
+            "警告100%到達および爆発プレビュー時に上空ビューへ切り替わる演出を追加しました。"
           ]
         }
       },
@@ -956,6 +957,54 @@
           ],
           jp: [
             "更新履歴を統合し、ロゴ維持・多言語補完・サイト削除を追加しました。"
+          ]
+        }
+      },
+      {
+        version: "v1.4",
+        date: "2026-12-29",
+        tag: { ko: "신규 기능", en: "New Features", jp: "新機能" },
+        title: {
+          ko: "칭호 시스템·상공 조감 뷰·로고 지우개 추가",
+          en: "Title System, Aerial View & Logo Eraser",
+          jp: "称号システム・上空俯瞰ビュー・ロゴ消しゴム追加"
+        },
+        items: {
+          ko: [
+            "운영 성과에 따라 칭호가 부여되고 프로필·상단 HUD에 표시됩니다.",
+            "상공 조감 뷰 탭과 로고 스튜디오 지우개·색상·굵기 도구를 추가했습니다."
+          ],
+          en: [
+            "Earned operator titles display on profile and top HUD based on performance.",
+            "Added Aerial View tab and logo eraser, color, and brush width tools."
+          ],
+          jp: [
+            "運用成果に応じて称号が付与され、プロフィールやHUDに表示されます。",
+            "上空俯瞰ビュータブとロゴ消しゴム・色・太さツールを追加しました。"
+          ]
+        }
+      },
+      {
+        version: "v1.3",
+        date: "2026-12-29",
+        tag: { ko: "밸런스·편의", en: "Balance & UX", jp: "バランス・改善" },
+        title: {
+          ko: "난이도(상/중/하)·세계지도 부지 선택·다중 부지 저장",
+          en: "Difficulty (High/Mid/Low), World Map Site Picker & Multi-Site Slots",
+          jp: "難易度(上/中/下)・世界地図サイト選択・複数サイト保存"
+        },
+        items: {
+          ko: [
+            "상/중/하 난이도와 5개 기본 세계지도 부지, 계정별 다중 부지 저장 슬롯을 추가했습니다.",
+            "1일 1회 일일 보상과 10분 체류마다 +250 CR 보너스를 추가했습니다."
+          ],
+          en: [
+            "Added High/Mid/Low difficulty, world map site selection, and per-profile multi-site save slots.",
+            "Added once-daily rewards and +250 CR bonus every 10 minutes of active play."
+          ],
+          jp: [
+            "上/中/下の難易度、世界地図サイト選択、プロフィール別複数保存スロットを追加しました。",
+            "1日1回のデイリー報酬と10分滞在ごとの+250 CRボーナスを追加しました。"
           ]
         }
       }
@@ -1587,7 +1636,7 @@
     /* ==================== REAL THREE.JS 3D ENGINE ==================== */
     const Three3D = {
       ready: false,
-      coreScene: null, coreCamera: null, coreRenderer: null, coreGroup: null, rodsGroup: null, coreSphere: null, coreMat: null,
+      coreScene: null, coreCamera: null, coreRenderer: null, coreGroup: null, rodsGroup: null, coreSphere: null, coreMat: null, loopMat: null,
       aerialScene: null, aerialCamera: null, aerialRenderer: null, aerialGroup: null, blastMesh: null, shockMesh: null, domeMat: null,
       init() {
         if (!window.THREE || this.ready) return;
@@ -1596,12 +1645,11 @@
         if (!coreBox || !aerialBox) return;
 
         try {
-          // 1. 3D Reactor Core Scene
           this.coreScene = new THREE.Scene();
           const cw = Math.max(280, coreBox.clientWidth || 420);
           const ch = Math.max(180, coreBox.clientHeight || 245);
           this.coreCamera = new THREE.PerspectiveCamera(42, cw / ch, 0.1, 100);
-          this.coreCamera.position.set(0, 1.4, 5.4);
+          this.coreCamera.position.set(0, 1.35, 5.5);
           this.coreCamera.lookAt(0, 0, 0);
 
           this.coreRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -1609,43 +1657,68 @@
           this.coreRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           coreBox.appendChild(this.coreRenderer.domElement);
 
-          const amb1 = new THREE.AmbientLight(0x93c5fd, 1.1);
-          const dir1 = new THREE.DirectionalLight(0xffffff, 1.8);
+          const amb1 = new THREE.AmbientLight(0x93c5fd, 1.15);
+          const dir1 = new THREE.DirectionalLight(0xffffff, 1.85);
           dir1.position.set(4, 6, 5);
-          const pt1 = new THREE.PointLight(0x22d3ee, 2.2, 8);
-          pt1.position.set(0, -0.3, 0);
+          const pt1 = new THREE.PointLight(0x22d3ee, 2.3, 8);
+          pt1.position.set(0, -0.25, 0);
           this.coreScene.add(amb1, dir1, pt1);
 
           this.coreGroup = new THREE.Group();
-          const vesselGeo = new THREE.CylinderGeometry(1.15, 1.15, 2.5, 32);
-          const vesselMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, metalness: 0.65, roughness: 0.28, transparent: true, opacity: 0.45 });
-          const vesselMesh = new THREE.Mesh(vesselGeo, vesselMat);
-          this.coreGroup.add(vesselMesh);
 
-          const capGeo = new THREE.CylinderGeometry(1.2, 1.2, 0.22, 32);
-          const capMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.25 });
+          // Natural pressure vessel shell + support base
+          const vesselGeo = new THREE.CylinderGeometry(1.12, 1.12, 2.45, 36, 1, true);
+          const vesselMat = new THREE.MeshStandardMaterial({ color: 0x3b6998, metalness: 0.72, roughness: 0.24, side: THREE.DoubleSide, transparent: true, opacity: 0.36 });
+          this.coreGroup.add(new THREE.Mesh(vesselGeo, vesselMat));
+
+          const flangeGeo = new THREE.TorusGeometry(1.14, 0.045, 14, 36);
+          const flangeMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.22 });
+          const topFlange = new THREE.Mesh(flangeGeo, flangeMat); topFlange.rotation.x = Math.PI / 2; topFlange.position.y = 1.22;
+          const botFlange = new THREE.Mesh(flangeGeo, flangeMat); botFlange.rotation.x = Math.PI / 2; botFlange.position.y = -1.22;
+          this.coreGroup.add(topFlange, botFlange);
+
+          const capGeo = new THREE.CylinderGeometry(1.18, 1.18, 0.2, 36);
+          const capMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.75, roughness: 0.25 });
           const topCap = new THREE.Mesh(capGeo, capMat); topCap.position.y = 1.32;
           const botCap = new THREE.Mesh(capGeo, capMat); botCap.position.y = -1.32;
           this.coreGroup.add(topCap, botCap);
 
-          const coreGeo = new THREE.SphereGeometry(0.68, 28, 28);
+          // Cooling loop ring & vertical coolant risers
+          this.loopMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.5, metalness: 0.4, roughness: 0.25 });
+          const coolRing = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.055, 14, 36), this.loopMat);
+          coolRing.rotation.x = Math.PI / 2;
+          coolRing.position.y = -0.25;
+          this.coreGroup.add(coolRing);
+
+          [-0.86, 0.86].forEach((xRiser) => {
+            const riser = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 12), this.loopMat);
+            riser.position.set(xRiser, 0, -0.25);
+            this.coreGroup.add(riser);
+          });
+
+          // Reactor fuel core assembly
+          const coreGeo = new THREE.SphereGeometry(0.64, 32, 32);
           this.coreMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.85, roughness: 0.2 });
           this.coreSphere = new THREE.Mesh(coreGeo, this.coreMat);
           this.coreSphere.position.y = -0.25;
           this.coreGroup.add(this.coreSphere);
 
+          // Control rods with guide collars
           this.rodsGroup = new THREE.Group();
-          const rodGeo = new THREE.CylinderGeometry(0.09, 0.09, 1.3, 16);
-          const rodMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.5, roughness: 0.3 });
-          [-0.42, 0, 0.42].forEach((xPos) => {
+          const rodGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.25, 16);
+          const rodMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.65, roughness: 0.25 });
+          const collarGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.08, 16);
+          const collarMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.7, roughness: 0.3 });
+          [-0.4, 0, 0.4].forEach((xPos) => {
             const rod = new THREE.Mesh(rodGeo, rodMat);
             rod.position.set(xPos, 0.45, 0);
-            this.rodsGroup.add(rod);
+            const collar = new THREE.Mesh(collarGeo, collarMat);
+            collar.position.set(xPos, 0.92, 0);
+            this.rodsGroup.add(rod, collar);
           });
           this.coreGroup.add(this.rodsGroup);
           this.coreScene.add(this.coreGroup);
 
-          // 2. 3D Aerial View Scene
           this.aerialScene = new THREE.Scene();
           const aw = Math.max(280, aerialBox.clientWidth || 440);
           const ah = Math.max(180, aerialBox.clientHeight || 255);
@@ -1678,7 +1751,6 @@
           riverMesh.position.set(2.3, -0.11, 0);
           this.aerialGroup.add(riverMesh);
 
-          // Town blocks
           const bldgMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.5 });
           [[-2.5, -1.2, 0.65, 0.55], [-1.7, -1.0, 0.55, 0.7], [-2.3, -0.3, 0.7, 0.5], [-1.5, -0.2, 0.6, 0.6]].forEach(([x, z, h, d]) => {
             const b = new THREE.Mesh(new THREE.BoxGeometry(0.65, h, d), bldgMat);
@@ -1686,7 +1758,6 @@
             this.aerialGroup.add(b);
           });
 
-          // SMR Containment Dome + Turbine Hall
           this.domeMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0e7490, emissiveIntensity: 0.45, roughness: 0.3 });
           const domeMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), this.domeMat);
           domeMesh.position.set(0.7, 0, 0.2);
@@ -1699,7 +1770,6 @@
           hallMesh.position.set(-0.45, 0.375, 0.2);
           this.aerialGroup.add(hallMesh);
 
-          // Blast sphere & shock ring
           this.blastMesh = new THREE.Mesh(
             new THREE.SphereGeometry(0.7, 20, 20),
             new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0 })
@@ -1746,6 +1816,13 @@
         this.coreMat.color.set(activeHex);
         this.coreMat.emissive.set(activeHex);
         this.coreMat.emissiveIntensity = 0.45 + (state.outPct / 120) * 1.1;
+
+        if (this.loopMat) {
+          const coolHex = state.coolPct >= 65 ? "#38bdf8" : "#f59e0b";
+          this.loopMat.color.set(coolHex);
+          this.loopMat.emissive.set(coolHex);
+          this.loopMat.emissiveIntensity = 0.25 + (state.coolPct / 100) * 0.65;
+        }
 
         const scalePulse = 0.78 + (state.outPct / 120) * 0.42;
         this.coreSphere.scale.setScalar(scalePulse);
